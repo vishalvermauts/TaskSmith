@@ -1,0 +1,30 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..773ff62 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -280,17 +280,24 @@ class NoSuchCommand(UsageError):
+         message: str | None = None,
+         possibilities: cabc.Iterable[str] | None = None,
+         ctx: Context | None = None,
++        cutoff: float = 0.6,
+     ) -> None:
++        if not 0.0 <= cutoff <= 1.0:
++            raise ValueError("cutoff must be in [0.0, 1.0]")
++
+         if message is None:
+             message = _("No such command {name!r}.").format(name=command_name)
+ 
+         super().__init__(message, ctx)
+         self.command_name = command_name
++        self.cutoff = cutoff
+ 
+         if possibilities:
+             from difflib import get_close_matches
+ 
+-            possibilities_ = get_close_matches(command_name, possibilities)
++            possibilities_ = get_close_matches(
++                command_name, possibilities, cutoff=cutoff
++            )
+         else:
+             possibilities_ = None
+         self.possibilities = possibilities_

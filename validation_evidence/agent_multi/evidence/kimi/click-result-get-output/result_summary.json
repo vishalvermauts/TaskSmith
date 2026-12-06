@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-result-get-output",
+  "trial_name": "click-result-get-output__HWzGvUV",
+  "started_at": "2026-12-06T05:12:03.428988Z",
+  "finished_at": "2026-12-06T05:14:41.157912Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 282935,
+    "n_cache_tokens": 262679,
+    "n_output_tokens": 8637,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

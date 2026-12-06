@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-formatting-multiline-table-support",
+  "trial_name": "click-formatting-multiline-table__KPeswu8",
+  "started_at": "2026-12-06T04:49:02.953755Z",
+  "finished_at": "2026-12-06T04:53:03.764780Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 285427,
+    "n_cache_tokens": 263247,
+    "n_output_tokens": 18420,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796533214.1400998,
+            "stop": 1796533214.1592147
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_false",
+                "status": "passed",
+                "duration": 0.00039729000127408653,
+                "start": 1796533214.1557117,
+                "stop": 1796533214.156319,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_formatter_section_omit_empty.py"
+            },
+            {
+                "name": "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_true_when_empty",
+                "status": "passed",
+                "duration": 0.00033739999344106764,
+                "start": 1796533214.1565115,
+                "stop": 1796533214.1569853,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_formatter_section_omit_empty.py"
+            },
+            {
+                "name": "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_true_with_content",
+                "status": "passed",
+                "duration": 0.0005619399962597527,
+                "start": 1796533214.1571567,
+                "stop": 1796533214.1578496,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_formatter_section_omit_empty.py"
+            },
+            {
+                "name": "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_nested_both_empty",
+                "status": "passed",
+                "duration": 0.0003352999992785044,
+                "start": 1796533214.1580203,
+                "stop": 1796533214.1584804,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_formatter_section_omit_empty.py"
+            },
+            {
+                "name": "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_nested_with_content",
+                "status": "passed",
+                "duration": 0.0003248499924666248,
+                "start": 1796533214.1586442,
+                "stop": 1796533214.1590827,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_formatter_section_omit_empty.py"
+            }
+        ]
+    }
+}

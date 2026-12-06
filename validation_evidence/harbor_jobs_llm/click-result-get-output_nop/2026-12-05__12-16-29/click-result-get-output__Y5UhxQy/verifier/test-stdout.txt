@@ -1,0 +1,83 @@
+.................................s...........                            [100%]
+44 passed, 1 skipped in 0.13s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+tests/test_feature_result_get_output.py FFFF                             [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_get_output_strip_ansi_false _______________________
+
+    def test_get_output_strip_ansi_false():
+        runner = CliRunner()
+    
+        @click.command()
+        def cmd():
+            click.echo(click.style("Hello Styled World", fg="red", bold=True), color=True)
+    
+        result = runner.invoke(cmd, color=True)
+>       output_with_ansi = result.get_output(strip_ansi=False)
+                           ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'get_output'
+
+tests/test_feature_result_get_output.py:14: AttributeError
+_______________________ test_get_output_strip_ansi_true ________________________
+
+    def test_get_output_strip_ansi_true():
+        runner = CliRunner()
+    
+        @click.command()
+        def cmd():
+            click.echo(click.style("Green Alert", fg="green"), color=True)
+    
+        result = runner.invoke(cmd, color=True)
+        assert "\x1b[" in result.output
+>       stripped = result.get_output(strip_ansi=True)
+                   ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'get_output'
+
+tests/test_feature_result_get_output.py:29: AttributeError
+_______________________ test_get_output_errors_handling ________________________
+
+    def test_get_output_errors_handling():
+        runner = CliRunner()
+    
+        @click.command()
+        def cmd():
+            click.echo("initial")
+    
+        result = runner.invoke(cmd)
+        result.output_bytes = b"Data: \xff\xfe end\r\n"
+    
+        # Default / replace mode
+>       replaced = result.get_output(strip_ansi=False, errors="replace")
+                   ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'get_output'
+
+tests/test_feature_result_get_output.py:45: AttributeError
+_______________________ test_get_output_combined_options _______________________
+
+    def test_get_output_combined_options():
+        runner = CliRunner()
+    
+        @click.command()
+        def cmd():
+            click.echo("initial")
+    
+        result = runner.invoke(cmd)
+        result.output_bytes = b"\x1b[34mStatus: \x1b[0mOK \x80\r\n"
+    
+>       cleaned = result.get_output(strip_ansi=True, errors="ignore")
+                  ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'get_output'
+
+tests/test_feature_result_get_output.py:69: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_result_get_output.py::test_get_output_strip_ansi_false
+FAILED tests/test_feature_result_get_output.py::test_get_output_strip_ansi_true
+FAILED tests/test_feature_result_get_output.py::test_get_output_errors_handling
+FAILED tests/test_feature_result_get_output.py::test_get_output_combined_options
+============================== 4 failed in 0.04s ===============================

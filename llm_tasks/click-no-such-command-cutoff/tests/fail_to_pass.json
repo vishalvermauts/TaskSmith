@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_default_cutoff",
+  "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_strict_cutoff",
+  "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_cutoff_no_matches",
+  "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_invalid_cutoff",
+  "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_cutoff_without_possibilities",
+  "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_boundary_cutoffs"
+]

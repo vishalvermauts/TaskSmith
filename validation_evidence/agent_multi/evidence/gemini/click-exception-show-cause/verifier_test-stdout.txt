@@ -1,0 +1,451 @@
+/app/tests/conftest.py
+........................................................................ [ 66%]
+.....................................                                    [100%]
+109 passed in 0.14s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: ../tests/pytest.ini
+plugins: json-ctrf-0.3.5
+collected 19 items
+
+tests/test_feature_exception_show_cause.py FFFFFFFFFFFFFFFFFFF           [100%]
+
+=================================== FAILURES ===================================
+___________________ test_click_exception_show_cause_disabled ___________________
+
+    def test_click_exception_show_cause_disabled():
+        out = io.StringIO()
+        exc = click.ClickException("operation failed")
+        exc.__cause__ = ValueError("bad value")
+>       exc.show(file=out, show_cause=False)
+E       TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:10: TypeError
+___________________ test_click_exception_show_cause_enabled ____________________
+
+    def test_click_exception_show_cause_enabled():
+        out = io.StringIO()
+        exc = click.ClickException("operation failed")
+        exc.__cause__ = ValueError("bad value")
+>       exc.show(file=out, show_cause=True)
+E       TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:18: TypeError
+________________ test_click_exception_show_cause_empty_message _________________
+
+    def test_click_exception_show_cause_empty_message():
+        out = io.StringIO()
+        exc = click.ClickException("failed")
+        exc.__cause__ = RuntimeError()
+>       exc.show(file=out, show_cause=True)
+E       TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:26: TypeError
+_______________ test_click_exception_show_cause_type_error[true] _______________
+
+invalid = 'true'
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_click_exception_show_cause_type_error(invalid):
+        exc = click.ClickException("failed")
+        with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+>           exc.show(show_cause=invalid)
+E           TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:34: TypeError
+
+During handling of the above exception, another exception occurred:
+
+invalid = 'true'
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_click_exception_show_cause_type_error(invalid):
+        exc = click.ClickException("failed")
+>       with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'show_cause' must be a bool"
+E        Input: "ClickException.show() got an unexpected keyword argument 'show_cause'"
+
+tests/test_feature_exception_show_cause.py:33: AssertionError
+________________ test_click_exception_show_cause_type_error[1] _________________
+
+invalid = 1
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_click_exception_show_cause_type_error(invalid):
+        exc = click.ClickException("failed")
+        with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+>           exc.show(show_cause=invalid)
+E           TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:34: TypeError
+
+During handling of the above exception, another exception occurred:
+
+invalid = 1
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_click_exception_show_cause_type_error(invalid):
+        exc = click.ClickException("failed")
+>       with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'show_cause' must be a bool"
+E        Input: "ClickException.show() got an unexpected keyword argument 'show_cause'"
+
+tests/test_feature_exception_show_cause.py:33: AssertionError
+_______________ test_click_exception_show_cause_type_error[None] _______________
+
+invalid = None
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_click_exception_show_cause_type_error(invalid):
+        exc = click.ClickException("failed")
+        with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+>           exc.show(show_cause=invalid)
+E           TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:34: TypeError
+
+During handling of the above exception, another exception occurred:
+
+invalid = None
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_click_exception_show_cause_type_error(invalid):
+        exc = click.ClickException("failed")
+>       with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'show_cause' must be a bool"
+E        Input: "ClickException.show() got an unexpected keyword argument 'show_cause'"
+
+tests/test_feature_exception_show_cause.py:33: AssertionError
+_____________ test_click_exception_show_cause_type_error[invalid3] _____________
+
+invalid = []
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_click_exception_show_cause_type_error(invalid):
+        exc = click.ClickException("failed")
+        with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+>           exc.show(show_cause=invalid)
+E           TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:34: TypeError
+
+During handling of the above exception, another exception occurred:
+
+invalid = []
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_click_exception_show_cause_type_error(invalid):
+        exc = click.ClickException("failed")
+>       with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'show_cause' must be a bool"
+E        Input: "ClickException.show() got an unexpected keyword argument 'show_cause'"
+
+tests/test_feature_exception_show_cause.py:33: AssertionError
+________________ test_click_exception_show_cause_type_error[0] _________________
+
+invalid = 0
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_click_exception_show_cause_type_error(invalid):
+        exc = click.ClickException("failed")
+        with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+>           exc.show(show_cause=invalid)
+E           TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:34: TypeError
+
+During handling of the above exception, another exception occurred:
+
+invalid = 0
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_click_exception_show_cause_type_error(invalid):
+        exc = click.ClickException("failed")
+>       with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'show_cause' must be a bool"
+E        Input: "ClickException.show() got an unexpected keyword argument 'show_cause'"
+
+tests/test_feature_exception_show_cause.py:33: AssertionError
+_______________ test_click_exception_show_cause_suppress_context _______________
+
+    def test_click_exception_show_cause_suppress_context():
+        out = io.StringIO()
+        try:
+            try:
+                raise ValueError("original error")
+            except ValueError:
+>               raise click.ClickException("suppressed") from None
+E               click.exceptions.ClickException: suppressed
+
+tests/test_feature_exception_show_cause.py:43: ClickException
+
+During handling of the above exception, another exception occurred:
+
+    def test_click_exception_show_cause_suppress_context():
+        out = io.StringIO()
+        try:
+            try:
+                raise ValueError("original error")
+            except ValueError:
+                raise click.ClickException("suppressed") from None
+        except click.ClickException as exc:
+>           exc.show(file=out, show_cause=True)
+E           TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:45: TypeError
+________________ test_click_exception_show_cause_chain_ordering ________________
+
+    def test_click_exception_show_cause_chain_ordering():
+        out = io.StringIO()
+        root = click.ClickException("root click failure")
+        intermediate = RuntimeError("intermediate error")
+        intermediate.__cause__ = root
+        top = click.ClickException("top level error")
+        top.__cause__ = intermediate
+    
+>       top.show(file=out, show_cause=True)
+E       TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:57: TypeError
+_______________ test_click_exception_show_cause_cycle_detection ________________
+
+    def test_click_exception_show_cause_cycle_detection():
+        out = io.StringIO()
+        e1 = click.ClickException("e1")
+        e2 = click.ClickException("e2")
+        e1.__cause__ = e2
+        e2.__cause__ = e1
+    
+>       e1.show(file=out, show_cause=True)
+E       TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:73: TypeError
+_______________ test_usage_error_show_cause_enabled_with_context _______________
+
+    def test_usage_error_show_cause_enabled_with_context():
+        out = io.StringIO()
+        cmd = click.Command("deploy")
+        ctx = click.Context(cmd, info_name="deploy")
+        err = click.UsageError("invalid target environment", ctx=ctx)
+        err.__cause__ = KeyError("env")
+>       err.show(file=out, show_cause=True)
+E       TypeError: UsageError.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:83: TypeError
+_____________________ test_usage_error_show_cause_disabled _____________________
+
+    def test_usage_error_show_cause_disabled():
+        out = io.StringIO()
+        cmd = click.Command("deploy")
+        ctx = click.Context(cmd, info_name="deploy")
+        err = click.UsageError("invalid target environment", ctx=ctx)
+        err.__cause__ = KeyError("env")
+>       err.show(file=out, show_cause=False)
+E       TypeError: UsageError.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:96: TypeError
+_________________ test_usage_error_show_cause_type_error[true] _________________
+
+invalid = 'true'
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_usage_error_show_cause_type_error(invalid):
+        err = click.UsageError("failed")
+        with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+>           err.show(show_cause=invalid)
+E           TypeError: UsageError.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:107: TypeError
+
+During handling of the above exception, another exception occurred:
+
+invalid = 'true'
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_usage_error_show_cause_type_error(invalid):
+        err = click.UsageError("failed")
+>       with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'show_cause' must be a bool"
+E        Input: "UsageError.show() got an unexpected keyword argument 'show_cause'"
+
+tests/test_feature_exception_show_cause.py:106: AssertionError
+__________________ test_usage_error_show_cause_type_error[1] ___________________
+
+invalid = 1
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_usage_error_show_cause_type_error(invalid):
+        err = click.UsageError("failed")
+        with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+>           err.show(show_cause=invalid)
+E           TypeError: UsageError.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:107: TypeError
+
+During handling of the above exception, another exception occurred:
+
+invalid = 1
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_usage_error_show_cause_type_error(invalid):
+        err = click.UsageError("failed")
+>       with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'show_cause' must be a bool"
+E        Input: "UsageError.show() got an unexpected keyword argument 'show_cause'"
+
+tests/test_feature_exception_show_cause.py:106: AssertionError
+_________________ test_usage_error_show_cause_type_error[None] _________________
+
+invalid = None
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_usage_error_show_cause_type_error(invalid):
+        err = click.UsageError("failed")
+        with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+>           err.show(show_cause=invalid)
+E           TypeError: UsageError.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:107: TypeError
+
+During handling of the above exception, another exception occurred:
+
+invalid = None
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_usage_error_show_cause_type_error(invalid):
+        err = click.UsageError("failed")
+>       with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'show_cause' must be a bool"
+E        Input: "UsageError.show() got an unexpected keyword argument 'show_cause'"
+
+tests/test_feature_exception_show_cause.py:106: AssertionError
+_______________ test_usage_error_show_cause_type_error[invalid3] _______________
+
+invalid = []
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_usage_error_show_cause_type_error(invalid):
+        err = click.UsageError("failed")
+        with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+>           err.show(show_cause=invalid)
+E           TypeError: UsageError.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:107: TypeError
+
+During handling of the above exception, another exception occurred:
+
+invalid = []
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_usage_error_show_cause_type_error(invalid):
+        err = click.UsageError("failed")
+>       with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'show_cause' must be a bool"
+E        Input: "UsageError.show() got an unexpected keyword argument 'show_cause'"
+
+tests/test_feature_exception_show_cause.py:106: AssertionError
+__________________ test_usage_error_show_cause_type_error[0] ___________________
+
+invalid = 0
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_usage_error_show_cause_type_error(invalid):
+        err = click.UsageError("failed")
+        with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+>           err.show(show_cause=invalid)
+E           TypeError: UsageError.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:107: TypeError
+
+During handling of the above exception, another exception occurred:
+
+invalid = 0
+
+    @pytest.mark.parametrize("invalid", ["true", 1, None, [], 0])
+    def test_usage_error_show_cause_type_error(invalid):
+        err = click.UsageError("failed")
+>       with pytest.raises(TypeError, match="'show_cause' must be a bool"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'show_cause' must be a bool"
+E        Input: "UsageError.show() got an unexpected keyword argument 'show_cause'"
+
+tests/test_feature_exception_show_cause.py:106: AssertionError
+_______________ test_click_exception_show_cause_implicit_context _______________
+
+    def test_click_exception_show_cause_implicit_context():
+        out = io.StringIO()
+        try:
+            try:
+>               raise ValueError("context error")
+E               ValueError: context error
+
+tests/test_feature_exception_show_cause.py:114: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_click_exception_show_cause_implicit_context():
+        out = io.StringIO()
+        try:
+            try:
+                raise ValueError("context error")
+            except ValueError:
+>               raise click.ClickException("re-raised")
+E               click.exceptions.ClickException: re-raised
+
+tests/test_feature_exception_show_cause.py:116: ClickException
+
+During handling of the above exception, another exception occurred:
+
+    def test_click_exception_show_cause_implicit_context():
+        out = io.StringIO()
+        try:
+            try:
+                raise ValueError("context error")
+            except ValueError:
+                raise click.ClickException("re-raised")
+        except click.ClickException as exc:
+>           exc.show(file=out, show_cause=True)
+E           TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'
+
+tests/test_feature_exception_show_cause.py:118: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_disabled
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_enabled
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_empty_message
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[true]
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[1]
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[None]
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[invalid3]
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[0]
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_suppress_context
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_chain_ordering
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_cycle_detection
+FAILED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_enabled_with_context
+FAILED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_disabled
+FAILED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[true]
+FAILED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[1]
+FAILED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[None]
+FAILED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[invalid3]
+FAILED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[0]
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_implicit_context
+============================== 19 failed in 0.10s ==============================

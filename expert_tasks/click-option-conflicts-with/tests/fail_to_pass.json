@@ -1,0 +1,20 @@
+[
+  "tests/test_feature_option_conflicts_with.py::test_conflict_raises_usage_error",
+  "tests/test_feature_option_conflicts_with.py::test_single_options_work",
+  "tests/test_feature_option_conflicts_with.py::test_declared_on_one_side_is_symmetric_and_order_follows_command_line",
+  "tests/test_feature_option_conflicts_with.py::test_sequence_and_string_forms_are_normalised",
+  "tests/test_feature_option_conflicts_with.py::test_environment_value_does_not_conflict",
+  "tests/test_feature_option_conflicts_with.py::test_default_value_does_not_conflict",
+  "tests/test_feature_option_conflicts_with.py::test_prompted_value_does_not_conflict",
+  "tests/test_feature_option_conflicts_with.py::test_repeated_multiple_option_counts_once",
+  "tests/test_feature_option_conflicts_with.py::test_first_conflicting_pair_is_reported",
+  "tests/test_feature_option_conflicts_with.py::test_boolean_flag_is_named_by_first_declared_opt",
+  "tests/test_feature_option_conflicts_with.py::test_unknown_name_raises_runtime_error_even_when_unused",
+  "tests/test_feature_option_conflicts_with.py::test_self_conflict_raises_type_error",
+  "tests/test_feature_option_conflicts_with.py::test_resilient_parsing_never_raises",
+  "tests/test_feature_option_conflicts_with.py::test_help_lists_conflicts_after_required",
+  "tests/test_feature_option_conflicts_with.py::test_help_with_default_and_only_declaring_side",
+  "tests/test_feature_option_conflicts_with.py::test_help_omits_item_when_nothing_to_list",
+  "tests/test_feature_option_conflicts_with.py::test_help_skips_unknown_names_without_parsing",
+  "tests/test_feature_option_conflicts_with.py::test_info_dict_has_key_only_when_non_empty"
+]

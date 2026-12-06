@@ -1,0 +1,35 @@
+/app/tests/conftest.py
+........................................................................ [ 66%]
+.....................................                                    [100%]
+109 passed in 0.14s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: ../tests/pytest.ini
+plugins: json-ctrf-0.3.5
+collected 19 items
+
+tests/test_feature_exception_show_cause.py ...................           [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_disabled
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_enabled
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_empty_message
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[true]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[1]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[None]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[invalid3]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[0]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_suppress_context
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_chain_ordering
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_cycle_detection
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_enabled_with_context
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_disabled
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[true]
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[1]
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[None]
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[invalid3]
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[0]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_implicit_context
+============================== 19 passed in 0.03s ==============================

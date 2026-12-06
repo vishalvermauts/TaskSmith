@@ -1,0 +1,22 @@
+/app/tests/conftest.py
+........................................................................ [ 66%]
+.....................................                                    [100%]
+109 passed in 0.15s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: ../tests/pytest.ini
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+tests/test_feature_help_option_sections.py ......                        [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_feature_help_option_sections.py::test_help_option_sections_validation
+PASSED tests/test_feature_help_option_sections.py::test_help_option_sections_usage_only
+PASSED tests/test_feature_help_option_sections.py::test_help_option_sections_options_only
+PASSED tests/test_feature_help_option_sections.py::test_help_option_sections_group_commands_only
+PASSED tests/test_feature_help_option_sections.py::test_help_option_sections_epilog_and_help_text
+PASSED tests/test_feature_help_option_sections.py::test_help_option_sections_none_explicit
+============================== 6 passed in 0.03s ===============================

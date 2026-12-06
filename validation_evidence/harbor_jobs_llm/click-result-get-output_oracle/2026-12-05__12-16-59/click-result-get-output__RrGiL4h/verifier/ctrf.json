@@ -1,0 +1,56 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796473035.0094404,
+            "stop": 1796473035.0303695
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_result_get_output.py::test_get_output_strip_ansi_false",
+                "status": "passed",
+                "duration": 0.0007449600016116165,
+                "start": 1796473035.0265744,
+                "stop": 1796473035.0275133,
+                "retries": 0,
+                "file_path": "tests/test_feature_result_get_output.py"
+            },
+            {
+                "name": "tests/test_feature_result_get_output.py::test_get_output_strip_ansi_true",
+                "status": "passed",
+                "duration": 0.0006166000021039508,
+                "start": 1796473035.0277052,
+                "stop": 1796473035.0284655,
+                "retries": 0,
+                "file_path": "tests/test_feature_result_get_output.py"
+            },
+            {
+                "name": "tests/test_feature_result_get_output.py::test_get_output_errors_handling",
+                "status": "passed",
+                "duration": 0.0005540999991353601,
+                "start": 1796473035.0286329,
+                "stop": 1796473035.0293155,
+                "retries": 0,
+                "file_path": "tests/test_feature_result_get_output.py"
+            },
+            {
+                "name": "tests/test_feature_result_get_output.py::test_get_output_combined_options",
+                "status": "passed",
+                "duration": 0.0006353099997795653,
+                "start": 1796473035.0294795,
+                "stop": 1796473035.0302324,
+                "retries": 0,
+                "file_path": "tests/test_feature_result_get_output.py"
+            }
+        ]
+    }
+}

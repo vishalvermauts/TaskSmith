@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-formatting-multiline-table-support",
+  "trial_name": "click-formatting-multiline-table__gJUmeJS",
+  "started_at": "2026-12-06T04:51:58.303286Z",
+  "finished_at": "2026-12-06T04:57:01.691985Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 363254,
+    "n_cache_tokens": 339259,
+    "n_output_tokens": 11110,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

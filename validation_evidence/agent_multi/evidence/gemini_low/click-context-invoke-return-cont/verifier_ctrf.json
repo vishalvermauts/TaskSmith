@@ -1,0 +1,65 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796536806.5843914,
+            "stop": 1796536806.6068747
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_false_command",
+                "status": "passed",
+                "duration": 0.00040328998875338584,
+                "start": 1796536806.6035526,
+                "stop": 1796536806.6041481,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_invoke_return_context.py"
+            },
+            {
+                "name": "tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_false_callable",
+                "status": "passed",
+                "duration": 0.00032694899709895253,
+                "start": 1796536806.604395,
+                "stop": 1796536806.6048577,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_invoke_return_context.py"
+            },
+            {
+                "name": "tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_true_command",
+                "status": "passed",
+                "duration": 0.0003957310036639683,
+                "start": 1796536806.6050277,
+                "stop": 1796536806.6055462,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_invoke_return_context.py"
+            },
+            {
+                "name": "tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_true_command_with_defaults",
+                "status": "passed",
+                "duration": 0.000354417999915313,
+                "start": 1796536806.605714,
+                "stop": 1796536806.6061876,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_invoke_return_context.py"
+            },
+            {
+                "name": "tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_true_callable",
+                "status": "passed",
+                "duration": 0.00028215999918757007,
+                "start": 1796536806.6063526,
+                "stop": 1796536806.6067433,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_invoke_return_context.py"
+            }
+        ]
+    }
+}

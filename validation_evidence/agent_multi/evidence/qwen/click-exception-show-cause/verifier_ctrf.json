@@ -1,0 +1,131 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 11,
+            "passed": 9,
+            "failed": 2,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796534367.2978985,
+            "stop": 1796534367.345773
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_disabled",
+                "status": "passed",
+                "duration": 0.0005431600075098686,
+                "start": 1796534367.3196974,
+                "stop": 1796534367.3204384,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_enabled",
+                "status": "passed",
+                "duration": 0.00038116000359877944,
+                "start": 1796534367.3206336,
+                "stop": 1796534367.3211517,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_empty_message",
+                "status": "passed",
+                "duration": 0.0003419799977564253,
+                "start": 1796534367.321323,
+                "stop": 1796534367.321788,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error",
+                "status": "passed",
+                "duration": 0.00040636999619891867,
+                "start": 1796534367.3219533,
+                "stop": 1796534367.322483,
+                "retries": 4,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "tags": [
+                    "parametrize::invalid::['true', 1, None, [], 0]"
+                ]
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_suppress_context",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005649699960486032,
+                "start": 1796534367.3251104,
+                "stop": 1796534367.3358514,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_click_exception_show_cause_suppress_context():\n        out = io.StringIO()\n        try:\n            try:\n                raise ValueError(\"original error\")\n            except ValueError:\n                raise click.ClickException(\"suppressed\") from None\n        except click.ClickException as exc:\n            exc.show(file=out, show_cause=True)\n>       assert out.getvalue() == \"Error: suppressed\\n\"\nE       AssertionError: assert 'Error: suppr...ginal error\\n' == 'Error: suppressed\\n'\nE         \nE           Error: suppressed\nE         + Caused by: ValueError: original error\n\ntests/test_feature_exception_show_cause.py:46: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_chain_ordering",
+                "status": "passed",
+                "duration": 0.00037166000402066857,
+                "start": 1796534367.3360379,
+                "stop": 1796534367.3365657,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_cycle_detection",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005226309949648567,
+                "start": 1796534367.3367324,
+                "stop": 1796534367.339811,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_click_exception_show_cause_cycle_detection():\n        out = io.StringIO()\n        e1 = click.ClickException(\"e1\")\n        e2 = click.ClickException(\"e2\")\n        e1.__cause__ = e2\n        e2.__cause__ = e1\n    \n        e1.show(file=out, show_cause=True)\n>       assert out.getvalue() == \"Error: e1\\nCaused by: ClickException: e2\\n\"\nE       AssertionError: assert 'Error: e1\\nC...ception: e1\\n' == 'Error: e1\\nC...ception: e2\\n'\nE         \nE           Error: e1\nE           Caused by: ClickException: e2\nE         + Caused by: ClickException: e1\n\ntests/test_feature_exception_show_cause.py:74: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_enabled_with_context",
+                "status": "passed",
+                "duration": 0.0009087599974009208,
+                "start": 1796534367.3399928,
+                "stop": 1796534367.3410451,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_disabled",
+                "status": "passed",
+                "duration": 0.0005287910025799647,
+                "start": 1796534367.3412216,
+                "stop": 1796534367.3418984,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error",
+                "status": "passed",
+                "duration": 0.0003407600015634671,
+                "start": 1796534367.3420684,
+                "stop": 1796534367.3425345,
+                "retries": 4,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "tags": [
+                    "parametrize::invalid::['true', 1, None, [], 0]"
+                ]
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_implicit_context",
+                "status": "passed",
+                "duration": 0.00033816000359365717,
+                "start": 1796534367.3451858,
+                "stop": 1796534367.3456376,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            }
+        ]
+    }
+}

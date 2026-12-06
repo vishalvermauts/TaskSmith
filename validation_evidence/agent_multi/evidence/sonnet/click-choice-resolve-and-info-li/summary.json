@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "task": "click-choice-resolve-and-info-li",
+  "reward": 1.0,
+  "minutes": 4.8,
+  "tests_passed": 4,
+  "tests_total": 4,
+  "hint": "",
+  "finished_at": "2026-12-06 04:34:09 UTC"
+}

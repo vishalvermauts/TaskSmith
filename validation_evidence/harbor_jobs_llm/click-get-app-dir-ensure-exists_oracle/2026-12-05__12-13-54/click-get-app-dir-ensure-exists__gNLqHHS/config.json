@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "llm_tasks/click-get-app-dir-ensure-exists"
+    },
+    "trial_name": "click-get-app-dir-ensure-exists__gNLqHHS",
+    "trials_dir": "llm_hj/click-get-app-dir-ensure-exists_oracle/2026-12-05__12-13-54",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8c2d2639-d4a1-4445-b872-caa6a1b9d241"
+}

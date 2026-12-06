@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "llm_hj/click-get-app-dir-ensure-exists_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "llm_tasks/click-get-app-dir-ensure-exists"
+        }
+    ]
+}

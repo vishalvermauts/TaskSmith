@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-no-such-command-cutoff",
+  "trial_name": "click-no-such-command-cutoff__q47mmrw",
+  "started_at": "2026-12-06T05:09:50.593544Z",
+  "finished_at": "2026-12-06T05:11:58.153682Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 75690,
+    "n_cache_tokens": 65618,
+    "n_output_tokens": 3917,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

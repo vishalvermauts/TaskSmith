@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_sensitive",
+  "tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_insensitive",
+  "tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_non_string",
+  "tests/test_feature_choice_resolve_and_info_list.py::test_choice_to_info_dict_returns_list"
+]

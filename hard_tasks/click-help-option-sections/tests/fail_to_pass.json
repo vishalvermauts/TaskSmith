@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_help_option_sections.py::test_help_option_sections_validation",
+  "tests/test_feature_help_option_sections.py::test_help_option_sections_usage_only",
+  "tests/test_feature_help_option_sections.py::test_help_option_sections_options_only",
+  "tests/test_feature_help_option_sections.py::test_help_option_sections_group_commands_only",
+  "tests/test_feature_help_option_sections.py::test_help_option_sections_epilog_and_help_text",
+  "tests/test_feature_help_option_sections.py::test_help_option_sections_none_explicit"
+]

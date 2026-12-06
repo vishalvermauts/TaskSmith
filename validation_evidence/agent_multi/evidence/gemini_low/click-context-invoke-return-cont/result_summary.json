@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-context-invoke-return-context",
+  "trial_name": "click-context-invoke-return-cont__iMQFT4A",
+  "started_at": "2026-12-06T05:53:16.970453Z",
+  "finished_at": "2026-12-06T06:00:17.584639Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 1596353,
+    "n_cache_tokens": 1359074,
+    "n_output_tokens": 26771,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

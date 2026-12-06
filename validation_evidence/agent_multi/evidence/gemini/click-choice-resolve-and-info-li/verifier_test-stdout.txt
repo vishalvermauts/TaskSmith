@@ -1,0 +1,57 @@
+/app/tests/conftest.py
+........................................................................ [ 66%]
+.....................................                                    [100%]
+109 passed in 0.20s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: ../tests/pytest.ini
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+tests/test_feature_choice_resolve_and_info_list.py FFFF                  [100%]
+
+=================================== FAILURES ===================================
+______________________ test_choice_resolve_case_sensitive ______________________
+
+    def test_choice_resolve_case_sensitive():
+        choice = click.Choice(["apple", "Banana", "CHERRY"], case_sensitive=True)
+>       assert choice.resolve_choice("apple") == "apple"
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Choice' object has no attribute 'resolve_choice'
+
+tests/test_feature_choice_resolve_and_info_list.py:7: AttributeError
+_____________________ test_choice_resolve_case_insensitive _____________________
+
+    def test_choice_resolve_case_insensitive():
+        choice = click.Choice(["apple", "Banana", "CHERRY"], case_sensitive=False)
+>       assert choice.resolve_choice("apple") == "apple"
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Choice' object has no attribute 'resolve_choice'
+
+tests/test_feature_choice_resolve_and_info_list.py:18: AttributeError
+________________________ test_choice_resolve_non_string ________________________
+
+    def test_choice_resolve_non_string():
+        choice = click.Choice([1, 2, 3], case_sensitive=True)
+>       assert choice.resolve_choice(1) == 1
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Choice' object has no attribute 'resolve_choice'
+
+tests/test_feature_choice_resolve_and_info_list.py:30: AttributeError
+____________________ test_choice_to_info_dict_returns_list _____________________
+
+    def test_choice_to_info_dict_returns_list():
+        choice_tuple = click.Choice(("a", "b", "c"))
+        info = choice_tuple.to_info_dict()
+>       assert type(info["choices"]) is list
+E       AssertionError: assert <class 'tuple'> is list
+E        +  where <class 'tuple'> = type(('a', 'b', 'c'))
+
+tests/test_feature_choice_resolve_and_info_list.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_sensitive
+FAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_insensitive
+FAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_non_string
+FAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_to_info_dict_returns_list
+============================== 4 failed in 0.05s ===============================

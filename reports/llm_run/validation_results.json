@@ -1,0 +1,57 @@
+[
+  {
+    "task_id": "click-context-invoke-return-context",
+    "lint_passed": true,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "mutation_killed": true,
+    "mutation_details": "KILLED (Negated condition at line 26: if return_context:)",
+    "errors": [],
+    "extra": {},
+    "passed_all": true
+  },
+  {
+    "task_id": "click-get-app-dir-ensure-exists",
+    "lint_passed": true,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "mutation_killed": true,
+    "mutation_details": "KILLED (Negated condition at line 45: if ensure_exists:)",
+    "errors": [],
+    "extra": {},
+    "passed_all": true
+  },
+  {
+    "task_id": "click-help-formatter-section-omit-empty",
+    "lint_passed": true,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "mutation_killed": true,
+    "mutation_details": "KILLED (Negated condition at line 29: if omit_empty and len(self.buffer) == heading_len:)",
+    "errors": [],
+    "extra": {},
+    "passed_all": true
+  },
+  {
+    "task_id": "click-no-such-command-cutoff",
+    "lint_passed": true,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "mutation_killed": true,
+    "mutation_details": "KILLED (Negated condition at line 11: if not 0.0 <= cutoff <= 1.0:)",
+    "errors": [],
+    "extra": {},
+    "passed_all": true
+  },
+  {
+    "task_id": "click-result-get-output",
+    "lint_passed": true,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "mutation_killed": true,
+    "mutation_details": "KILLED (Replaced return value with None at line 10: return self.get_output())",
+    "errors": [],
+    "extra": {},
+    "passed_all": true
+  }
+]

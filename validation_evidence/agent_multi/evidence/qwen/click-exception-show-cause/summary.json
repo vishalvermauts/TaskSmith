@@ -1,0 +1,10 @@
+{
+  "model": "qwen",
+  "task": "click-exception-show-cause",
+  "reward": 0.8182,
+  "minutes": 11.3,
+  "tests_passed": 9,
+  "tests_total": 11,
+  "hint": "FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_suppress_context | FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_cycle_detection",
+  "finished_at": "2026-12-06 05:19:40 UTC"
+}

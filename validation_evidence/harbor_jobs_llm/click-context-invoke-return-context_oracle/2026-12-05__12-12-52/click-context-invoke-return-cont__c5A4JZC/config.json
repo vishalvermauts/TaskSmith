@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "llm_tasks/click-context-invoke-return-context"
+    },
+    "trial_name": "click-context-invoke-return-cont__c5A4JZC",
+    "trials_dir": "llm_hj/click-context-invoke-return-context_oracle/2026-12-05__12-12-52",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "488aed94-f7ef-43bd-96f4-a1ba5e97f453"
+}

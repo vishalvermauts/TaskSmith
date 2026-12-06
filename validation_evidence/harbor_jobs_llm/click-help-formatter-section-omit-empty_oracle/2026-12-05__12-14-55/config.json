@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "llm_hj/click-help-formatter-section-omit-empty_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "llm_tasks/click-help-formatter-section-omit-empty"
+        }
+    ]
+}

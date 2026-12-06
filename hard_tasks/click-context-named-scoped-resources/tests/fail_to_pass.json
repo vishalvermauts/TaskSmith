@@ -1,0 +1,7 @@
+[
+  "tests/test_feature_context_named_scoped_resources.py::test_named_resource_registration_and_lookup",
+  "tests/test_feature_context_named_scoped_resources.py::test_named_resource_deduplication",
+  "tests/test_feature_context_named_scoped_resources.py::test_resource_scoping_parent_and_root",
+  "tests/test_feature_context_named_scoped_resources.py::test_unnamed_resource_backward_compatibility",
+  "tests/test_feature_context_named_scoped_resources.py::test_get_resource_docstring"
+]

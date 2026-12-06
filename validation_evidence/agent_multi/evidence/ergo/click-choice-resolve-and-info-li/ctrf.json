@@ -1,0 +1,56 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796531651.9127035,
+            "stop": 1796531651.954248
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_sensitive",
+                "status": "passed",
+                "duration": 0.0005078100002720021,
+                "start": 1796531651.9511056,
+                "stop": 1796531651.9518836,
+                "retries": 0,
+                "file_path": "tests/test_feature_choice_resolve_and_info_list.py"
+            },
+            {
+                "name": "tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_insensitive",
+                "status": "passed",
+                "duration": 0.0006258100038394332,
+                "start": 1796531651.9521089,
+                "stop": 1796531651.9529154,
+                "retries": 0,
+                "file_path": "tests/test_feature_choice_resolve_and_info_list.py"
+            },
+            {
+                "name": "tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_non_string",
+                "status": "passed",
+                "duration": 0.0002947000102722086,
+                "start": 1796531651.9531064,
+                "stop": 1796531651.9535265,
+                "retries": 0,
+                "file_path": "tests/test_feature_choice_resolve_and_info_list.py"
+            },
+            {
+                "name": "tests/test_feature_choice_resolve_and_info_list.py::test_choice_to_info_dict_returns_list",
+                "status": "passed",
+                "duration": 0.00028343000303721055,
+                "start": 1796531651.9536932,
+                "stop": 1796531651.954085,
+                "retries": 0,
+                "file_path": "tests/test_feature_choice_resolve_and_info_list.py"
+            }
+        ]
+    }
+}

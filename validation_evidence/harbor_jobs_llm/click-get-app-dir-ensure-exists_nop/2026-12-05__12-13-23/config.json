@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__12-13-23",
+    "jobs_dir": "llm_hj/click-get-app-dir-ensure-exists_nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "llm_tasks/click-get-app-dir-ensure-exists"
+        }
+    ]
+}

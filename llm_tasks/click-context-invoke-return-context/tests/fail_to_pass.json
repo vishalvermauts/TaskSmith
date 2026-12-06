@@ -1,0 +1,7 @@
+[
+  "tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_false_command",
+  "tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_false_callable",
+  "tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_true_command",
+  "tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_true_command_with_defaults",
+  "tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_true_callable"
+]

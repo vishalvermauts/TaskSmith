@@ -1,0 +1,10 @@
+{
+  "model": "gemini",
+  "task": "click-choice-resolve-and-info-li",
+  "reward": 0.0,
+  "minutes": null,
+  "tests_passed": 0,
+  "tests_total": 4,
+  "hint": "FAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_sensitive | FAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_insensitive | FAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_non_string",
+  "finished_at": "2026-12-06 04:42:41 UTC"
+}

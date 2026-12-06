@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-context-named-scoped-resources",
+  "trial_name": "click-context-named-scoped-resou__nyECbiJ",
+  "started_at": "2026-12-06T04:41:28.715582Z",
+  "finished_at": "2026-12-06T04:45:36.478260Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 325665,
+    "n_cache_tokens": 306969,
+    "n_output_tokens": 7483,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

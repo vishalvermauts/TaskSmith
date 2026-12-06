@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 0,
+            "failed": 4,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796473004.7056053,
+            "stop": 1796473004.7464275
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_result_get_output.py::test_get_output_strip_ansi_false",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000867070000822423,
+                "start": 1796473004.7228096,
+                "stop": 1796473004.734655,
+                "retries": 0,
+                "file_path": "tests/test_feature_result_get_output.py",
+                "trace": "def test_get_output_strip_ansi_false():\n        runner = CliRunner()\n    \n        @click.command()\n        def cmd():\n            click.echo(click.style(\"Hello Styled World\", fg=\"red\", bold=True), color=True)\n    \n        result = runner.invoke(cmd, color=True)\n>       output_with_ansi = result.get_output(strip_ansi=False)\n                           ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Result' object has no attribute 'get_output'\n\ntests/test_feature_result_get_output.py:14: AttributeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_result_get_output.py::test_get_output_strip_ansi_true",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006551200003741542,
+                "start": 1796473004.7348552,
+                "stop": 1796473004.7386944,
+                "retries": 0,
+                "file_path": "tests/test_feature_result_get_output.py",
+                "trace": "def test_get_output_strip_ansi_true():\n        runner = CliRunner()\n    \n        @click.command()\n        def cmd():\n            click.echo(click.style(\"Green Alert\", fg=\"green\"), color=True)\n    \n        result = runner.invoke(cmd, color=True)\n        assert \"\\x1b[\" in result.output\n>       stripped = result.get_output(strip_ansi=True)\n                   ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Result' object has no attribute 'get_output'\n\ntests/test_feature_result_get_output.py:29: AttributeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_result_get_output.py::test_get_output_errors_handling",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000560622000193689,
+                "start": 1796473004.7388775,
+                "stop": 1796473004.7424824,
+                "retries": 0,
+                "file_path": "tests/test_feature_result_get_output.py",
+                "trace": "def test_get_output_errors_handling():\n        runner = CliRunner()\n    \n        @click.command()\n        def cmd():\n            click.echo(\"initial\")\n    \n        result = runner.invoke(cmd)\n        result.output_bytes = b\"Data: \\xff\\xfe end\\r\\n\"\n    \n        # Default / replace mode\n>       replaced = result.get_output(strip_ansi=False, errors=\"replace\")\n                   ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Result' object has no attribute 'get_output'\n\ntests/test_feature_result_get_output.py:45: AttributeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_result_get_output.py::test_get_output_combined_options",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005610419993899995,
+                "start": 1796473004.742655,
+                "stop": 1796473004.746267,
+                "retries": 0,
+                "file_path": "tests/test_feature_result_get_output.py",
+                "trace": "def test_get_output_combined_options():\n        runner = CliRunner()\n    \n        @click.command()\n        def cmd():\n            click.echo(\"initial\")\n    \n        result = runner.invoke(cmd)\n        result.output_bytes = b\"\\x1b[34mStatus: \\x1b[0mOK \\x80\\r\\n\"\n    \n>       cleaned = result.get_output(strip_ansi=True, errors=\"ignore\")\n                  ^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Result' object has no attribute 'get_output'\n\ntests/test_feature_result_get_output.py:69: AttributeError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

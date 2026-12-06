@@ -1,0 +1,65 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796472849.8041756,
+            "stop": 1796472849.828596
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_false_does_not_create",
+                "status": "passed",
+                "duration": 0.002084669999021571,
+                "start": 1796472849.820663,
+                "stop": 1796472849.8229473,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_creates_dir",
+                "status": "passed",
+                "duration": 0.0010934799993265187,
+                "start": 1796472849.823142,
+                "stop": 1796472849.8243873,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_is_idempotent",
+                "status": "passed",
+                "duration": 0.001052429997798754,
+                "start": 1796472849.824563,
+                "stop": 1796472849.8257506,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_force_posix",
+                "status": "passed",
+                "duration": 0.0009274599997297628,
+                "start": 1796472849.825916,
+                "stop": 1796472849.826977,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_raises_on_file_conflict",
+                "status": "passed",
+                "duration": 0.0011777900017477805,
+                "start": 1796472849.8271449,
+                "stop": 1796472849.8284552,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            }
+        ]
+    }
+}

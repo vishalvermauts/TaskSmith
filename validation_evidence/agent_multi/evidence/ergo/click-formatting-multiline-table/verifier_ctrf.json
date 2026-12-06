@@ -1,0 +1,74 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796532772.7522643,
+            "stop": 1796532772.7791455
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_formatting_multiline_table_support.py::test_measure_table_multiline",
+                "status": "passed",
+                "duration": 0.0005734200094593689,
+                "start": 1796532772.7749624,
+                "stop": 1796532772.775775,
+                "retries": 0,
+                "file_path": "tests/test_feature_formatting_multiline_table_support.py"
+            },
+            {
+                "name": "tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows",
+                "status": "passed",
+                "duration": 0.0004227899917168543,
+                "start": 1796532772.775982,
+                "stop": 1796532772.776544,
+                "retries": 0,
+                "file_path": "tests/test_feature_formatting_multiline_table_support.py"
+            },
+            {
+                "name": "tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows_multiple_columns_multiline",
+                "status": "passed",
+                "duration": 0.0003386899916222319,
+                "start": 1796532772.7767212,
+                "stop": 1796532772.7771869,
+                "retries": 0,
+                "file_path": "tests/test_feature_formatting_multiline_table_support.py"
+            },
+            {
+                "name": "tests/test_feature_formatting_multiline_table_support.py::test_measure_table_empty_cells",
+                "status": "passed",
+                "duration": 0.00031633000617148355,
+                "start": 1796532772.7773535,
+                "stop": 1796532772.7778027,
+                "retries": 0,
+                "file_path": "tests/test_feature_formatting_multiline_table_support.py"
+            },
+            {
+                "name": "tests/test_feature_formatting_multiline_table_support.py::test_measure_table_multiline_empty_lines",
+                "status": "passed",
+                "duration": 0.00033121000160463154,
+                "start": 1796532772.77799,
+                "stop": 1796532772.7784536,
+                "retries": 0,
+                "file_path": "tests/test_feature_formatting_multiline_table_support.py"
+            },
+            {
+                "name": "tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows_empty_row_zero_columns",
+                "status": "passed",
+                "duration": 0.0002759100025286898,
+                "start": 1796532772.7786138,
+                "stop": 1796532772.7789965,
+                "retries": 0,
+                "file_path": "tests/test_feature_formatting_multiline_table_support.py"
+            }
+        ]
+    }
+}

@@ -1,0 +1,7 @@
+[
+  "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_false",
+  "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_true_when_empty",
+  "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_true_with_content",
+  "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_nested_both_empty",
+  "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_nested_with_content"
+]

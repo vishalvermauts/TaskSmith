@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-choice-resolve-and-info-list",
+  "trial_name": "click-choice-resolve-and-info-li__WCcf62D",
+  "started_at": "2026-12-06T04:29:12.622018Z",
+  "finished_at": "2026-12-06T04:34:01.946890Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 252119,
+    "n_cache_tokens": 232016,
+    "n_output_tokens": 4899,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

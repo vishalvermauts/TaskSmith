@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-get-app-dir-ensure-exists",
+  "trial_name": "click-get-app-dir-ensure-exists__8fNFxn7",
+  "started_at": "2026-12-06T04:57:08.431023Z",
+  "finished_at": "2026-12-06T05:01:58.136576Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 87197,
+    "n_cache_tokens": 76396,
+    "n_output_tokens": 4415,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

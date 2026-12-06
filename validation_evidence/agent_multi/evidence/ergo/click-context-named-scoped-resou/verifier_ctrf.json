@@ -1,0 +1,65 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796532154.6835184,
+            "stop": 1796532154.7148912
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_context_named_scoped_resources.py::test_named_resource_registration_and_lookup",
+                "status": "passed",
+                "duration": 0.0004276200052117929,
+                "start": 1796532154.7114532,
+                "stop": 1796532154.7120876,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_named_scoped_resources.py"
+            },
+            {
+                "name": "tests/test_feature_context_named_scoped_resources.py::test_named_resource_deduplication",
+                "status": "passed",
+                "duration": 0.0003374699954292737,
+                "start": 1796532154.7123098,
+                "stop": 1796532154.712783,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_named_scoped_resources.py"
+            },
+            {
+                "name": "tests/test_feature_context_named_scoped_resources.py::test_resource_scoping_parent_and_root",
+                "status": "passed",
+                "duration": 0.0005236299984971993,
+                "start": 1796532154.7129521,
+                "stop": 1796532154.713608,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_named_scoped_resources.py"
+            },
+            {
+                "name": "tests/test_feature_context_named_scoped_resources.py::test_unnamed_resource_backward_compatibility",
+                "status": "passed",
+                "duration": 0.0002974399976665154,
+                "start": 1796532154.7137792,
+                "stop": 1796532154.7142007,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_named_scoped_resources.py"
+            },
+            {
+                "name": "tests/test_feature_context_named_scoped_resources.py::test_get_resource_docstring",
+                "status": "passed",
+                "duration": 0.00027769000735133886,
+                "start": 1796532154.7143636,
+                "stop": 1796532154.7147524,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_named_scoped_resources.py"
+            }
+        ]
+    }
+}

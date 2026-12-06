@@ -1,0 +1,74 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796536876.95976,
+            "stop": 1796536876.9906046
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_help_option_sections.py::test_help_option_sections_validation",
+                "status": "passed",
+                "duration": 0.000854970006912481,
+                "start": 1796536876.9830608,
+                "stop": 1796536876.9843378,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_option_sections.py"
+            },
+            {
+                "name": "tests/test_feature_help_option_sections.py::test_help_option_sections_usage_only",
+                "status": "passed",
+                "duration": 0.0011600599973462522,
+                "start": 1796536876.9845357,
+                "stop": 1796536876.9858449,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_option_sections.py"
+            },
+            {
+                "name": "tests/test_feature_help_option_sections.py::test_help_option_sections_options_only",
+                "status": "passed",
+                "duration": 0.0011469200035207905,
+                "start": 1796536876.986033,
+                "stop": 1796536876.98734,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_option_sections.py"
+            },
+            {
+                "name": "tests/test_feature_help_option_sections.py::test_help_option_sections_group_commands_only",
+                "status": "passed",
+                "duration": 0.0006704900006297976,
+                "start": 1796536876.9875267,
+                "stop": 1796536876.9883552,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_option_sections.py"
+            },
+            {
+                "name": "tests/test_feature_help_option_sections.py::test_help_option_sections_epilog_and_help_text",
+                "status": "passed",
+                "duration": 0.0006497799986391328,
+                "start": 1796536876.988539,
+                "stop": 1796536876.9893312,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_option_sections.py"
+            },
+            {
+                "name": "tests/test_feature_help_option_sections.py::test_help_option_sections_none_explicit",
+                "status": "passed",
+                "duration": 0.0008173499954864383,
+                "start": 1796536876.9895027,
+                "stop": 1796536876.9904659,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_option_sections.py"
+            }
+        ]
+    }
+}

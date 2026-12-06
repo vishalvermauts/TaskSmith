@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 0,
+            "failed": 4,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796532153.9225774,
+            "stop": 1796532153.975244
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_sensitive",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0007331109954975545,
+                "start": 1796532153.9479945,
+                "stop": 1796532153.961514,
+                "retries": 0,
+                "file_path": "tests/test_feature_choice_resolve_and_info_list.py",
+                "trace": "def test_choice_resolve_case_sensitive():\n        choice = click.Choice([\"apple\", \"Banana\", \"CHERRY\"], case_sensitive=True)\n>       assert choice.resolve_choice(\"apple\") == \"apple\"\n               ^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Choice' object has no attribute 'resolve_choice'\n\ntests/test_feature_choice_resolve_and_info_list.py:7: AttributeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_insensitive",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006529199963551946,
+                "start": 1796532153.9619224,
+                "stop": 1796532153.9676998,
+                "retries": 0,
+                "file_path": "tests/test_feature_choice_resolve_and_info_list.py",
+                "trace": "def test_choice_resolve_case_insensitive():\n        choice = click.Choice([\"apple\", \"Banana\", \"CHERRY\"], case_sensitive=False)\n>       assert choice.resolve_choice(\"apple\") == \"apple\"\n               ^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Choice' object has no attribute 'resolve_choice'\n\ntests/test_feature_choice_resolve_and_info_list.py:18: AttributeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_non_string",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00041767000220716,
+                "start": 1796532153.9679525,
+                "stop": 1796532153.9726737,
+                "retries": 0,
+                "file_path": "tests/test_feature_choice_resolve_and_info_list.py",
+                "trace": "def test_choice_resolve_non_string():\n        choice = click.Choice([1, 2, 3], case_sensitive=True)\n>       assert choice.resolve_choice(1) == 1\n               ^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'Choice' object has no attribute 'resolve_choice'\n\ntests/test_feature_choice_resolve_and_info_list.py:30: AttributeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_choice_resolve_and_info_list.py::test_choice_to_info_dict_returns_list",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000521760004630778,
+                "start": 1796532153.9728885,
+                "stop": 1796532153.9750538,
+                "retries": 0,
+                "file_path": "tests/test_feature_choice_resolve_and_info_list.py",
+                "trace": "def test_choice_to_info_dict_returns_list():\n        choice_tuple = click.Choice((\"a\", \"b\", \"c\"))\n        info = choice_tuple.to_info_dict()\n>       assert type(info[\"choices\"]) is list\nE       AssertionError: assert <class 'tuple'> is list\nE        +  where <class 'tuple'> = type(('a', 'b', 'c'))\n\ntests/test_feature_choice_resolve_and_info_list.py:38: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

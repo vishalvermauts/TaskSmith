@@ -1,0 +1,53 @@
+.................................................................        [100%]
+65 passed in 0.07s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+tests/test_feature_formatting_multiline_table_support.py ....F.          [100%]
+
+=================================== FAILURES ===================================
+___________________ test_measure_table_multiline_empty_lines ___________________
+
+    def test_measure_table_multiline_empty_lines():
+        class EmptyLinesStr(str):
+            def splitlines(self, keepends: bool = False) -> list[str]:
+                return []
+    
+        rows = [(EmptyLinesStr("text"),)]
+>       assert click.formatting.measure_table(rows, multiline=True) == (0,)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_formatting_multiline_table_support.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [('text',)], multiline = True
+
+    def measure_table(
+        rows: cabc.Iterable[tuple[str, ...]], multiline: bool = False
+    ) -> tuple[int, ...]:
+        if not isinstance(multiline, bool):
+            raise TypeError("'multiline' must be a boolean.")
+    
+        widths: dict[int, int] = {}
+    
+        for row in rows:
+            for idx, col in enumerate(row):
+                if multiline:
+                    lines = col.splitlines() if col else [""]
+>                   col_len = max(term_len(line) for line in lines)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   ValueError: max() iterable argument is empty
+
+src/click/formatting.py:26: ValueError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_measure_table_multiline
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows_multiple_columns_multiline
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_measure_table_empty_cells
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows_empty_row_zero_columns
+FAILED tests/test_feature_formatting_multiline_table_support.py::test_measure_table_multiline_empty_lines
+========================= 1 failed, 5 passed in 0.04s ==========================

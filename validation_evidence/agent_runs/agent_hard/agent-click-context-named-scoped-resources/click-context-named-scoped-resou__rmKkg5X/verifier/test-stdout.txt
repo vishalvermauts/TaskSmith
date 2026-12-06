@@ -1,0 +1,20 @@
+........................................................................ [ 33%]
+........................................................................ [ 67%]
+.....................................................................    [100%]
+213 passed in 0.25s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+tests/test_feature_context_named_scoped_resources.py .....               [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_feature_context_named_scoped_resources.py::test_named_resource_registration_and_lookup
+PASSED tests/test_feature_context_named_scoped_resources.py::test_named_resource_deduplication
+PASSED tests/test_feature_context_named_scoped_resources.py::test_resource_scoping_parent_and_root
+PASSED tests/test_feature_context_named_scoped_resources.py::test_unnamed_resource_backward_compatibility
+PASSED tests/test_feature_context_named_scoped_resources.py::test_get_resource_docstring
+============================== 5 passed in 0.03s ===============================

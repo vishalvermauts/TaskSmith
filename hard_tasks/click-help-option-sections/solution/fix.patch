@@ -1,0 +1,68 @@
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..6545539 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -598,19 +598,61 @@ def custom_version_option(
+     return option(*param_decls, **kwargs)
+ 
+ 
+-def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
++_VALID_HELP_SECTIONS: t.FrozenSet[str] = frozenset(
++    {"commands", "epilog", "help_text", "options", "usage"}
++)
++
++
++def help_option(
++    *param_decls: str,
++    sections: t.Sequence[str] | str | None = None,
++    **kwargs: t.Any,
++) -> t.Callable[[FC], FC]:
+     """Pre-configured ``--help`` option which immediately prints the help page
+     and exits the program.
+ 
+     :param param_decls: One or more option names. Defaults to the single
+         value ``"--help"``.
++    :param sections: Which help sections to display.
+     :param kwargs: Extra arguments are passed to :func:`option`.
+     """
++    validated_sections: t.Sequence[str] | None = None
++    if sections is not None:
++        if isinstance(sections, str):
++            validated_sections = (sections,)
++        else:
++            validated_sections = tuple(sections)
++        if not validated_sections:
++            raise ValueError("At least one section must be specified.")
++        for s in validated_sections:
++            if s not in _VALID_HELP_SECTIONS:
++                raise ValueError(
++                    f"Unknown help section {s!r}. Valid sections are: 'commands', 'epilog', 'help_text', 'options', 'usage'."
++                )
+ 
+     def show_help(ctx: Context, param: Parameter, value: bool) -> None:
+         """Callback that print the help page on ``<stdout>`` and exits."""
+         if value and not ctx.resilient_parsing:
+-            echo(ctx.get_help(), color=ctx.color)
++            if validated_sections is None:
++                echo(ctx.get_help(), color=ctx.color)
++            else:
++                formatter = ctx.make_formatter()
++                cmd = ctx.command
++                if "usage" in validated_sections:
++                    cmd.format_usage(ctx, formatter)
++                if "help_text" in validated_sections:
++                    cmd.format_help_text(ctx, formatter)
++                if hasattr(cmd, "format_commands"):
++                    if "options" in validated_sections:
++                        Command.format_options(cmd, ctx, formatter)
++                    if "commands" in validated_sections:
++                        cmd.format_commands(ctx, formatter)
++                else:
++                    if "options" in validated_sections:
++                        cmd.format_options(ctx, formatter)
++                if "epilog" in validated_sections:
++                    cmd.format_epilog(ctx, formatter)
++                echo(formatter.getvalue().rstrip("\b\n \t"), color=ctx.color)
+             ctx.exit()
+ 
+     if not param_decls:

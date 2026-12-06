@@ -1,0 +1,146 @@
+.....................................                                    [100%]
+37 passed in 0.07s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+tests/test_feature_help_formatter_section_omit_empty.py FFFFF            [100%]
+
+=================================== FAILURES ===================================
+________________________ test_section_omit_empty_false _________________________
+
+    def test_section_omit_empty_false():
+        formatter = click.formatting.HelpFormatter()
+>       with formatter.section("Test Section", omit_empty=False):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_help_formatter_section_omit_empty.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x7f53b74ce510>
+func = <function HelpFormatter.section at 0x7f53b729d3a0>
+args = (<click.formatting.HelpFormatter object at 0x7f53b74cd430>, 'Test Section')
+kwds = {'omit_empty': False}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+___________________ test_section_omit_empty_true_when_empty ____________________
+
+    def test_section_omit_empty_true_when_empty():
+        formatter = click.formatting.HelpFormatter()
+>       with formatter.section("Empty Section", omit_empty=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_help_formatter_section_omit_empty.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x7f53b74d9a90>
+func = <function HelpFormatter.section at 0x7f53b729d3a0>
+args = (<click.formatting.HelpFormatter object at 0x7f53b74da630>, 'Empty Section')
+kwds = {'omit_empty': True}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+__________________ test_section_omit_empty_true_with_content ___________________
+
+    def test_section_omit_empty_true_with_content():
+        formatter = click.formatting.HelpFormatter()
+>       with formatter.section("Non-Empty Section", omit_empty=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_help_formatter_section_omit_empty.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x7f53b72e3a70>
+func = <function HelpFormatter.section at 0x7f53b729d3a0>
+args = (<click.formatting.HelpFormatter object at 0x7f53b72e3a40>, 'Non-Empty Section')
+kwds = {'omit_empty': True}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+__________________ test_section_omit_empty_nested_both_empty ___________________
+
+    def test_section_omit_empty_nested_both_empty():
+        formatter = click.formatting.HelpFormatter()
+        formatter.write_text("Initial preamble")
+        initial_output = formatter.getvalue()
+    
+>       with formatter.section("Outer Empty", omit_empty=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_help_formatter_section_omit_empty.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x7f53b74cfdd0>
+func = <function HelpFormatter.section at 0x7f53b729d3a0>
+args = (<click.formatting.HelpFormatter object at 0x7f53b7218110>, 'Outer Empty')
+kwds = {'omit_empty': True}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+_________________ test_section_omit_empty_nested_with_content __________________
+
+    def test_section_omit_empty_nested_with_content():
+        formatter = click.formatting.HelpFormatter()
+>       with formatter.section("Outer Section", omit_empty=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_help_formatter_section_omit_empty.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x7f53b721a390>
+func = <function HelpFormatter.section at 0x7f53b729d3a0>
+args = (<click.formatting.HelpFormatter object at 0x7f53b721a360>, 'Outer Section')
+kwds = {'omit_empty': True}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_false
+FAILED tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_true_when_empty
+FAILED tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_true_with_content
+FAILED tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_nested_both_empty
+FAILED tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_nested_with_content
+============================== 5 failed in 0.07s ===============================

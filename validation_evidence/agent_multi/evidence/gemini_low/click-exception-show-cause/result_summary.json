@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-exception-show-cause",
+  "trial_name": "click-exception-show-cause__fPPUXvm",
+  "started_at": "2026-12-06T06:03:31.119455Z",
+  "finished_at": "2026-12-06T06:10:44.600357Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 1257217,
+    "n_cache_tokens": 1074160,
+    "n_output_tokens": 31915,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

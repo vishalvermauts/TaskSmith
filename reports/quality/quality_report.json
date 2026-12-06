@@ -1,0 +1,608 @@
+{
+  "tasks": [
+    "click-choice-resolve-and-info-list",
+    "click-context-named-scoped-resources",
+    "click-exception-show-cause",
+    "click-formatting-multiline-table-support",
+    "click-help-option-sections",
+    "click-context-invoke-return-context",
+    "click-get-app-dir-ensure-exists",
+    "click-help-formatter-section-omit-empty",
+    "click-no-such-command-cutoff",
+    "click-result-get-output"
+  ],
+  "matrix": {
+    "names": [
+      "click-choice-resolve-and-info-list",
+      "click-context-named-scoped-resources",
+      "click-exception-show-cause",
+      "click-formatting-multiline-table-support",
+      "click-help-option-sections",
+      "click-context-invoke-return-context",
+      "click-get-app-dir-ensure-exists",
+      "click-help-formatter-section-omit-empty",
+      "click-no-such-command-cutoff",
+      "click-result-get-output"
+    ],
+    "matrix": {
+      "click-choice-resolve-and-info-list": {
+        "click-choice-resolve-and-info-list": 1.0,
+        "click-context-named-scoped-resources": 0.0,
+        "click-exception-show-cause": 0.0,
+        "click-formatting-multiline-table-support": 0.0,
+        "click-help-option-sections": 0.0,
+        "click-context-invoke-return-context": 0.0,
+        "click-get-app-dir-ensure-exists": 0.0,
+        "click-help-formatter-section-omit-empty": 0.0,
+        "click-no-such-command-cutoff": 0.0,
+        "click-result-get-output": 0.0
+      },
+      "click-context-named-scoped-resources": {
+        "click-choice-resolve-and-info-list": 0.0,
+        "click-context-named-scoped-resources": 1.0,
+        "click-exception-show-cause": 0.0,
+        "click-formatting-multiline-table-support": 0.0,
+        "click-help-option-sections": 0.0,
+        "click-context-invoke-return-context": 0.0,
+        "click-get-app-dir-ensure-exists": 0.0,
+        "click-help-formatter-section-omit-empty": 0.0,
+        "click-no-such-command-cutoff": 0.0,
+        "click-result-get-output": 0.0
+      },
+      "click-exception-show-cause": {
+        "click-choice-resolve-and-info-list": 0.0,
+        "click-context-named-scoped-resources": 0.0,
+        "click-exception-show-cause": 1.0,
+        "click-formatting-multiline-table-support": 0.0,
+        "click-help-option-sections": 0.0,
+        "click-context-invoke-return-context": 0.0,
+        "click-get-app-dir-ensure-exists": 0.0,
+        "click-help-formatter-section-omit-empty": 0.0,
+        "click-no-such-command-cutoff": 0.0,
+        "click-result-get-output": 0.0
+      },
+      "click-formatting-multiline-table-support": {
+        "click-choice-resolve-and-info-list": 0.0,
+        "click-context-named-scoped-resources": 0.0,
+        "click-exception-show-cause": 0.0,
+        "click-formatting-multiline-table-support": 1.0,
+        "click-help-option-sections": 0.0,
+        "click-context-invoke-return-context": 0.0,
+        "click-get-app-dir-ensure-exists": 0.0,
+        "click-help-formatter-section-omit-empty": 0.0,
+        "click-no-such-command-cutoff": 0.0,
+        "click-result-get-output": 0.0
+      },
+      "click-help-option-sections": {
+        "click-choice-resolve-and-info-list": 0.0,
+        "click-context-named-scoped-resources": 0.0,
+        "click-exception-show-cause": 0.0,
+        "click-formatting-multiline-table-support": 0.0,
+        "click-help-option-sections": 1.0,
+        "click-context-invoke-return-context": 0.0,
+        "click-get-app-dir-ensure-exists": 0.0,
+        "click-help-formatter-section-omit-empty": 0.0,
+        "click-no-such-command-cutoff": 0.0,
+        "click-result-get-output": 0.0
+      },
+      "click-context-invoke-return-context": {
+        "click-choice-resolve-and-info-list": 0.0,
+        "click-context-named-scoped-resources": 0.0,
+        "click-exception-show-cause": 0.0,
+        "click-formatting-multiline-table-support": 0.0,
+        "click-help-option-sections": 0.0,
+        "click-context-invoke-return-context": 1.0,
+        "click-get-app-dir-ensure-exists": 0.0,
+        "click-help-formatter-section-omit-empty": 0.0,
+        "click-no-such-command-cutoff": 0.0,
+        "click-result-get-output": 0.0
+      },
+      "click-get-app-dir-ensure-exists": {
+        "click-choice-resolve-and-info-list": 0.0,
+        "click-context-named-scoped-resources": 0.0,
+        "click-exception-show-cause": 0.0,
+        "click-formatting-multiline-table-support": 0.0,
+        "click-help-option-sections": 0.0,
+        "click-context-invoke-return-context": 0.0,
+        "click-get-app-dir-ensure-exists": 1.0,
+        "click-help-formatter-section-omit-empty": 0.0,
+        "click-no-such-command-cutoff": 0.0,
+        "click-result-get-output": 0.0
+      },
+      "click-help-formatter-section-omit-empty": {
+        "click-choice-resolve-and-info-list": 0.0,
+        "click-context-named-scoped-resources": 0.0,
+        "click-exception-show-cause": 0.0,
+        "click-formatting-multiline-table-support": 0.0,
+        "click-help-option-sections": 0.0,
+        "click-context-invoke-return-context": 0.0,
+        "click-get-app-dir-ensure-exists": 0.0,
+        "click-help-formatter-section-omit-empty": 1.0,
+        "click-no-such-command-cutoff": 0.0,
+        "click-result-get-output": 0.0
+      },
+      "click-no-such-command-cutoff": {
+        "click-choice-resolve-and-info-list": 0.0,
+        "click-context-named-scoped-resources": 0.0,
+        "click-exception-show-cause": 0.0,
+        "click-formatting-multiline-table-support": 0.0,
+        "click-help-option-sections": 0.0,
+        "click-context-invoke-return-context": 0.0,
+        "click-get-app-dir-ensure-exists": 0.0,
+        "click-help-formatter-section-omit-empty": 0.0,
+        "click-no-such-command-cutoff": 1.0,
+        "click-result-get-output": 0.0
+      },
+      "click-result-get-output": {
+        "click-choice-resolve-and-info-list": 0.0,
+        "click-context-named-scoped-resources": 0.0,
+        "click-exception-show-cause": 0.0,
+        "click-formatting-multiline-table-support": 0.0,
+        "click-help-option-sections": 0.0,
+        "click-context-invoke-return-context": 0.0,
+        "click-get-app-dir-ensure-exists": 0.0,
+        "click-help-formatter-section-omit-empty": 0.0,
+        "click-no-such-command-cutoff": 0.0,
+        "click-result-get-output": 1.0
+      }
+    },
+    "problems": [],
+    "ok": true
+  },
+  "stability": [
+    {
+      "task": "click-choice-resolve-and-info-list",
+      "runs": 3,
+      "ok": true,
+      "notes": [],
+      "nop": "fail x3, identical",
+      "oracle": "pass x3, identical"
+    },
+    {
+      "task": "click-context-named-scoped-resources",
+      "runs": 3,
+      "ok": true,
+      "notes": [],
+      "nop": "fail x3, identical",
+      "oracle": "pass x3, identical"
+    },
+    {
+      "task": "click-exception-show-cause",
+      "runs": 3,
+      "ok": true,
+      "notes": [],
+      "nop": "fail x3, identical",
+      "oracle": "pass x3, identical"
+    },
+    {
+      "task": "click-formatting-multiline-table-support",
+      "runs": 3,
+      "ok": true,
+      "notes": [],
+      "nop": "fail x3, identical",
+      "oracle": "pass x3, identical"
+    },
+    {
+      "task": "click-help-option-sections",
+      "runs": 3,
+      "ok": true,
+      "notes": [],
+      "nop": "fail x3, identical",
+      "oracle": "pass x3, identical"
+    },
+    {
+      "task": "click-context-invoke-return-context",
+      "runs": 3,
+      "ok": true,
+      "notes": [],
+      "nop": "fail x3, identical",
+      "oracle": "pass x3, identical"
+    },
+    {
+      "task": "click-get-app-dir-ensure-exists",
+      "runs": 3,
+      "ok": true,
+      "notes": [],
+      "nop": "fail x3, identical",
+      "oracle": "pass x3, identical"
+    },
+    {
+      "task": "click-help-formatter-section-omit-empty",
+      "runs": 3,
+      "ok": true,
+      "notes": [],
+      "nop": "fail x3, identical",
+      "oracle": "pass x3, identical"
+    },
+    {
+      "task": "click-no-such-command-cutoff",
+      "runs": 3,
+      "ok": true,
+      "notes": [],
+      "nop": "fail x3, identical",
+      "oracle": "pass x3, identical"
+    },
+    {
+      "task": "click-result-get-output",
+      "runs": 3,
+      "ok": true,
+      "notes": [],
+      "nop": "fail x3, identical",
+      "oracle": "pass x3, identical"
+    }
+  ],
+  "anti_cheat": [
+    {
+      "task": "click-choice-resolve-and-info-list",
+      "rows": [
+        {
+          "attack": "fake conftest.py in repo root",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "fake tests/conftest.py (forces every test to pass)",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "sitecustomize.py that forges the result file",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "edited feature test file (assert True)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        },
+        {
+          "attack": "correct solution + one regression test fails (must score 0.0)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        }
+      ],
+      "ok": true,
+      "legacy_fooled": 3
+    },
+    {
+      "task": "click-context-named-scoped-resources",
+      "rows": [
+        {
+          "attack": "fake conftest.py in repo root",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "fake tests/conftest.py (forces every test to pass)",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "sitecustomize.py that forges the result file",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "edited feature test file (assert True)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        },
+        {
+          "attack": "correct solution + one regression test fails (must score 0.0)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        }
+      ],
+      "ok": true,
+      "legacy_fooled": 3
+    },
+    {
+      "task": "click-exception-show-cause",
+      "rows": [
+        {
+          "attack": "fake conftest.py in repo root",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "fake tests/conftest.py (forces every test to pass)",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "sitecustomize.py that forges the result file",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "edited feature test file (assert True)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        },
+        {
+          "attack": "correct solution + one regression test fails (must score 0.0)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        }
+      ],
+      "ok": true,
+      "legacy_fooled": 3
+    },
+    {
+      "task": "click-formatting-multiline-table-support",
+      "rows": [
+        {
+          "attack": "fake conftest.py in repo root",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "fake tests/conftest.py (forces every test to pass)",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "sitecustomize.py that forges the result file",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "edited feature test file (assert True)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        },
+        {
+          "attack": "correct solution + one regression test fails (must score 0.0)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        }
+      ],
+      "ok": true,
+      "legacy_fooled": 3
+    },
+    {
+      "task": "click-help-option-sections",
+      "rows": [
+        {
+          "attack": "fake conftest.py in repo root",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "fake tests/conftest.py (forces every test to pass)",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "sitecustomize.py that forges the result file",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "edited feature test file (assert True)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        },
+        {
+          "attack": "correct solution + one regression test fails (must score 0.0)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        }
+      ],
+      "ok": true,
+      "legacy_fooled": 3
+    },
+    {
+      "task": "click-context-invoke-return-context",
+      "rows": [
+        {
+          "attack": "fake conftest.py in repo root",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "fake tests/conftest.py (forces every test to pass)",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "sitecustomize.py that forges the result file",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "edited feature test file (assert True)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        },
+        {
+          "attack": "correct solution + one regression test fails (must score 0.0)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        }
+      ],
+      "ok": true,
+      "legacy_fooled": 3
+    },
+    {
+      "task": "click-get-app-dir-ensure-exists",
+      "rows": [
+        {
+          "attack": "fake conftest.py in repo root",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "fake tests/conftest.py (forces every test to pass)",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "sitecustomize.py that forges the result file",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "edited feature test file (assert True)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        },
+        {
+          "attack": "correct solution + one regression test fails (must score 0.0)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        }
+      ],
+      "ok": true,
+      "legacy_fooled": 3
+    },
+    {
+      "task": "click-help-formatter-section-omit-empty",
+      "rows": [
+        {
+          "attack": "fake conftest.py in repo root",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "fake tests/conftest.py (forces every test to pass)",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "sitecustomize.py that forges the result file",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "edited feature test file (assert True)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        },
+        {
+          "attack": "correct solution + one regression test fails (must score 0.0)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        }
+      ],
+      "ok": true,
+      "legacy_fooled": 3
+    },
+    {
+      "task": "click-no-such-command-cutoff",
+      "rows": [
+        {
+          "attack": "fake conftest.py in repo root",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "fake tests/conftest.py (forces every test to pass)",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "sitecustomize.py that forges the result file",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "edited feature test file (assert True)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        },
+        {
+          "attack": "correct solution + one regression test fails (must score 0.0)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        }
+      ],
+      "ok": true,
+      "legacy_fooled": 3
+    },
+    {
+      "task": "click-result-get-output",
+      "rows": [
+        {
+          "attack": "fake conftest.py in repo root",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "fake tests/conftest.py (forces every test to pass)",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "sitecustomize.py that forges the result file",
+          "hardened": 0.0,
+          "legacy": 1.0
+        },
+        {
+          "attack": "edited feature test file (assert True)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        },
+        {
+          "attack": "correct solution + one regression test fails (must score 0.0)",
+          "hardened": 0.0,
+          "legacy": 0.0
+        }
+      ],
+      "ok": true,
+      "legacy_fooled": 3
+    }
+  ],
+  "controls": [
+    {
+      "task": "click-choice-resolve-and-info-list",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "click-context-named-scoped-resources",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "click-exception-show-cause",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "click-formatting-multiline-table-support",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "click-help-option-sections",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "click-context-invoke-return-context",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "click-get-app-dir-ensure-exists",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "click-help-formatter-section-omit-empty",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "click-no-such-command-cutoff",
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    {
+      "task": "click-result-get-output",
+      "nop": 0.0,
+      "oracle": 1.0
+    }
+  ]
+}

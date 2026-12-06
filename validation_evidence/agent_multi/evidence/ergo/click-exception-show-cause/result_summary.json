@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-exception-show-cause",
+  "trial_name": "click-exception-show-cause__6zVjJiu",
+  "started_at": "2026-12-06T04:42:51.882006Z",
+  "finished_at": "2026-12-06T04:48:57.805400Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 329148,
+    "n_cache_tokens": 301326,
+    "n_output_tokens": 40982,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

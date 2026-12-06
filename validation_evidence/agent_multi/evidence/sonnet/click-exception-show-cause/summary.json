@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "task": "click-exception-show-cause",
+  "reward": 1.0,
+  "minutes": 5.3,
+  "tests_passed": 11,
+  "tests_total": 11,
+  "hint": "",
+  "finished_at": "2026-12-06 04:45:42 UTC"
+}

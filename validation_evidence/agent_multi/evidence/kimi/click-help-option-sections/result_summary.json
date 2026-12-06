@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-help-option-sections",
+  "trial_name": "click-help-option-sections__ej4CDyb",
+  "started_at": "2026-12-06T05:06:36.496179Z",
+  "finished_at": "2026-12-06T05:09:45.248745Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 182238,
+    "n_cache_tokens": 167818,
+    "n_output_tokens": 5996,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796533608.8098338,
+            "stop": 1796533608.8345969
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_default_cutoff",
+                "status": "passed",
+                "duration": 0.0005586999905062839,
+                "start": 1796533608.8282702,
+                "stop": 1796533608.8290274,
+                "retries": 0,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py"
+            },
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_strict_cutoff",
+                "status": "passed",
+                "duration": 0.0004809399979421869,
+                "start": 1796533608.8292227,
+                "stop": 1796533608.8298495,
+                "retries": 0,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py"
+            },
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_cutoff_no_matches",
+                "status": "passed",
+                "duration": 0.0003553299975465052,
+                "start": 1796533608.8300238,
+                "stop": 1796533608.8305104,
+                "retries": 0,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py"
+            },
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_invalid_cutoff",
+                "status": "passed",
+                "duration": 0.00041821999911917374,
+                "start": 1796533608.830675,
+                "stop": 1796533608.8312223,
+                "retries": 3,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py",
+                "tags": [
+                    "parametrize::invalid_cutoff::[-0.5, -0.01, 1.01, 2.0]"
+                ]
+            },
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_cutoff_without_possibilities",
+                "status": "passed",
+                "duration": 0.00033119000727310777,
+                "start": 1796533608.833316,
+                "stop": 1796533608.8338194,
+                "retries": 0,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py"
+            },
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_boundary_cutoffs",
+                "status": "passed",
+                "duration": 0.0003550100009306334,
+                "start": 1796533608.8339849,
+                "stop": 1796533608.8344553,
+                "retries": 0,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py"
+            }
+        ]
+    }
+}

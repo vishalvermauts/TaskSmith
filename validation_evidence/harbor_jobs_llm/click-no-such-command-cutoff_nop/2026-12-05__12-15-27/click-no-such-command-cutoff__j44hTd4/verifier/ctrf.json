@@ -1,0 +1,83 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 0,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796472942.4736357,
+            "stop": 1796472942.5154097
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_default_cutoff",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00040611999975226354,
+                "start": 1796472942.4907687,
+                "stop": 1796472942.5004468,
+                "retries": 0,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py",
+                "trace": "def test_no_such_command_default_cutoff():\n>       exc = click.exceptions.NoSuchCommand(\n            \"stat\",\n            possibilities=[\"stage\", \"start\", \"status\"],\n            cutoff=0.6,\n        )\nE       TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'\n\ntests/test_feature_no_such_command_cutoff.py:6: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_strict_cutoff",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003561100002116291,
+                "start": 1796472942.5006402,
+                "stop": 1796472942.502564,
+                "retries": 0,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py",
+                "trace": "def test_no_such_command_strict_cutoff():\n>       exc = click.exceptions.NoSuchCommand(\n            \"stat\",\n            possibilities=[\"stage\", \"start\", \"status\"],\n            cutoff=0.85,\n        )\nE       TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'\n\ntests/test_feature_no_such_command_cutoff.py:18: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_cutoff_no_matches",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003353100000822451,
+                "start": 1796472942.5027375,
+                "stop": 1796472942.5046139,
+                "retries": 0,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py",
+                "trace": "def test_no_such_command_cutoff_no_matches():\n>       exc = click.exceptions.NoSuchCommand(\n            \"stat\",\n            possibilities=[\"stage\", \"start\", \"status\"],\n            cutoff=0.95,\n        )\nE       TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'\n\ntests/test_feature_no_such_command_cutoff.py:30: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_invalid_cutoff",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0004525399999693036,
+                "start": 1796472942.5047839,
+                "stop": 1796472942.5069077,
+                "retries": 3,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py",
+                "tags": [
+                    "parametrize::invalid_cutoff::[-0.5, -0.01, 1.01, 2.0]"
+                ],
+                "trace": "invalid_cutoff = 2.0\n\n    @pytest.mark.parametrize(\"invalid_cutoff\", [-0.5, -0.01, 1.01, 2.0])\n    def test_no_such_command_invalid_cutoff(invalid_cutoff):\n        with pytest.raises(ValueError, match=r\"cutoff must be in \\[0\\.0, 1\\.0\\]\"):\n>           click.exceptions.NoSuchCommand(\"cmd\", cutoff=invalid_cutoff)\nE           TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'\n\ntests/test_feature_no_such_command_cutoff.py:43: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_no_such_command_cutoff.py::test_no_such_command_cutoff_without_possibilities",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00031913000020722393,
+                "start": 1796472942.513526,
+                "stop": 1796472942.5152683,
+                "retries": 0,
+                "file_path": "tests/test_feature_no_such_command_cutoff.py",
+                "trace": "def test_no_such_command_cutoff_without_possibilities():\n>       exc = click.exceptions.NoSuchCommand(\"deploy\", possibilities=None, cutoff=0.75)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'\n\ntests/test_feature_no_such_command_cutoff.py:47: TypeError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

@@ -1,0 +1,48 @@
+Skipping image OS validation for hb__09b030e39b43d36977df34bfe196890b: docker inspect returned 1
+Running command: apt-get update && apt-get install -y curl build-essential
+Command outputs captured
+Running command: set -euo pipefail; if ! command -v uv >/dev/null 2>&1; then  curl -LsSf https://astral.sh/uv/install.sh | sh; fi && if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' "$HOME/.bashrc" 2>/dev/null; then  echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"; fi && if [ -f "$HOME/.local/bin/env" ]; then source "$HOME/.local/bin/env"; fi && export PATH="$HOME/.local/bin:$PATH" && uv python install 3.12 && uv tool install --python 3.12 mini-swe-agent --with litellm --with orjson --with fastapi && mini-swe-agent --help
+Command outputs captured
+Running command: if [ -f "$HOME/.local/bin/env" ]; then . "$HOME/.local/bin/env"; else export PATH="$HOME/.local/bin:$PATH"; fi; mini-swe-agent --yolo --model=openai/gemini-3.8-flash --task='Add a `sections` parameter to `click.help_option` in `src/click/decorators.py` to allow filtering which help sections are displayed when the help option is invoked.
+
+### Specifications
+
+1. **`help_option` signature**:
+   ```python
+   def help_option(
+       *param_decls: str,
+       sections: t.Sequence[str] | str | None = None,
+       **kwargs: t.Any,
+   ) -> t.Callable[[FC], FC]:
+   ```
+   The parameter `sections` defaults to `None`.
+
+2. **Valid section names**:
+   Define `_VALID_HELP_SECTIONS: t.FrozenSet[str] = frozenset({"commands", "epilog", "help_text", "options", "usage"})`.
+
+3. **Validation**:
+   - If `sections` is passed as a `str`, normalize it to a 1-tuple `(sections,)`. If it is a sequence, normalize it to a tuple.
+   - If specified and empty (e.g. `sections=[]`), raise `ValueError("At least one section must be specified.")`.
+   - If any section name is not one of the five valid names, raise:
+     ```python
+     ValueError(f"Unknown help section {s!r}. Valid sections are: '"'"'commands'"'"', '"'"'epilog'"'"', '"'"'help_text'"'"', '"'"'options'"'"', '"'"'usage'"'"'.")
+     ```
+     Validation must happen when `help_option` is called (at decorator creation time).
+
+4. **Runtime behavior in `show_help` callback**:
+   - If `sections` is `None`, standard behavior is preserved: call `echo(ctx.get_help(), color=ctx.color)`.
+   - If `sections` is provided, format only the requested sections using `formatter = ctx.make_formatter()` and `cmd = ctx.command`:
+     - If `"usage" in validated_sections`: call `cmd.format_usage(ctx, formatter)`.
+     - If `"help_text" in validated_sections`: call `cmd.format_help_text(ctx, formatter)`.
+     - If `hasattr(cmd, "format_commands")` (e.g. `MultiCommand` / `Group`):
+       - If `"options" in validated_sections`: call `Command.format_options(cmd, ctx, formatter)`.
+       - If `"commands" in validated_sections`: call `cmd.format_commands(ctx, formatter)`.
+     - Otherwise (single `Command`):
+       - If `"options" in validated_sections`: call `cmd.format_options(ctx, formatter)`.
+     - If `"epilog" in validated_sections`: call `cmd.format_epilog(ctx, formatter)`.
+     - Output the resulting help text with `echo(formatter.getvalue().rstrip("\b\n \t"), color=ctx.color)`.
+   - Exit with `ctx.exit()` as usual.
+' --output=/logs/agent/mini-swe-agent.trajectory.json --cost-limit 0 -c mini -c model.model_kwargs.timeout=3600 -c model.model_kwargs.extra_headers.X-Session-ID=click-help-option-sections__eBgQHS7__agent -c model.model_kwargs.reasoning_effort=low -c model.model_kwargs.api_base=https://router.helixengine.app/v1 --exit-immediately 2>&1 </dev/null | tee /logs/agent/mini-swe-agent.txt
+Command outputs captured
+Collecting main service artifacts
+Skipping image OS validation for hb__67aa3734c4cf134fb2e13f6bd5eecb2d: docker inspect returned 1

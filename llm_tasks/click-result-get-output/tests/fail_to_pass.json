@@ -1,0 +1,6 @@
+[
+  "tests/test_feature_result_get_output.py::test_get_output_strip_ansi_false",
+  "tests/test_feature_result_get_output.py::test_get_output_strip_ansi_true",
+  "tests/test_feature_result_get_output.py::test_get_output_errors_handling",
+  "tests/test_feature_result_get_output.py::test_get_output_combined_options"
+]

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "llm_tasks/click-no-such-command-cutoff"
+    },
+    "trial_name": "click-no-such-command-cutoff__j44hTd4",
+    "trials_dir": "llm_hj/click-no-such-command-cutoff_nop/2026-12-05__12-15-27",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f79c974c-a7be-46ad-aa0d-a015194a92f4"
+}

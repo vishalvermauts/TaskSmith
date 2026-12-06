@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-context-named-scoped-resources",
+  "trial_name": "click-context-named-scoped-resou__U3wUZhX",
+  "started_at": "2026-12-06T04:37:14.536484Z",
+  "finished_at": "2026-12-06T04:40:08.919965Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 336779,
+    "n_cache_tokens": 315248,
+    "n_output_tokens": 7888,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

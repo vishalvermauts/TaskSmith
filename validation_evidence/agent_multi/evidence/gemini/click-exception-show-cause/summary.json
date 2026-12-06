@@ -1,0 +1,10 @@
+{
+  "model": "gemini",
+  "task": "click-exception-show-cause",
+  "reward": 0.0,
+  "minutes": 11.1,
+  "tests_passed": 0,
+  "tests_total": 11,
+  "hint": "FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_disabled | FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_enabled | FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_empty_message",
+  "finished_at": "2026-12-06 05:14:59 UTC"
+}

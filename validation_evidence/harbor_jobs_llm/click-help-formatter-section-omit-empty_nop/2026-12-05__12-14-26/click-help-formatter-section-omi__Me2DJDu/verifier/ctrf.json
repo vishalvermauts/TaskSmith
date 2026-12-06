@@ -1,0 +1,80 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 0,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796472881.2016764,
+            "stop": 1796472881.2743437
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_false",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0004196800018689828,
+                "start": 1796472881.217032,
+                "stop": 1796472881.2349007,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_formatter_section_omit_empty.py",
+                "trace": "def test_section_omit_empty_false():\n        formatter = click.formatting.HelpFormatter()\n>       with formatter.section(\"Test Section\", omit_empty=False):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_feature_help_formatter_section_omit_empty.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/contextlib.py:301: in helper\n    return _GeneratorContextManager(func, args, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <contextlib._GeneratorContextManager object at 0x7f53b74ce510>\nfunc = <function HelpFormatter.section at 0x7f53b729d3a0>\nargs = (<click.formatting.HelpFormatter object at 0x7f53b74cd430>, 'Test Section')\nkwds = {'omit_empty': False}\n\n    def __init__(self, func, args, kwds):\n>       self.gen = func(*args, **kwds)\n                   ^^^^^^^^^^^^^^^^^^^\nE       TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'\n\n/usr/local/lib/python3.12/contextlib.py:105: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_true_when_empty",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00036375000127009116,
+                "start": 1796472881.2350924,
+                "stop": 1796472881.244777,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_formatter_section_omit_empty.py",
+                "trace": "def test_section_omit_empty_true_when_empty():\n        formatter = click.formatting.HelpFormatter()\n>       with formatter.section(\"Empty Section\", omit_empty=True):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_feature_help_formatter_section_omit_empty.py:15: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/contextlib.py:301: in helper\n    return _GeneratorContextManager(func, args, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <contextlib._GeneratorContextManager object at 0x7f53b74d9a90>\nfunc = <function HelpFormatter.section at 0x7f53b729d3a0>\nargs = (<click.formatting.HelpFormatter object at 0x7f53b74da630>, 'Empty Section')\nkwds = {'omit_empty': True}\n\n    def __init__(self, func, args, kwds):\n>       self.gen = func(*args, **kwds)\n                   ^^^^^^^^^^^^^^^^^^^\nE       TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'\n\n/usr/local/lib/python3.12/contextlib.py:105: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_true_with_content",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003293900008429773,
+                "start": 1796472881.2449565,
+                "stop": 1796472881.2544935,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_formatter_section_omit_empty.py",
+                "trace": "def test_section_omit_empty_true_with_content():\n        formatter = click.formatting.HelpFormatter()\n>       with formatter.section(\"Non-Empty Section\", omit_empty=True):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_feature_help_formatter_section_omit_empty.py:22: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/contextlib.py:301: in helper\n    return _GeneratorContextManager(func, args, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <contextlib._GeneratorContextManager object at 0x7f53b72e3a70>\nfunc = <function HelpFormatter.section at 0x7f53b729d3a0>\nargs = (<click.formatting.HelpFormatter object at 0x7f53b72e3a40>, 'Non-Empty Section')\nkwds = {'omit_empty': True}\n\n    def __init__(self, func, args, kwds):\n>       self.gen = func(*args, **kwds)\n                   ^^^^^^^^^^^^^^^^^^^\nE       TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'\n\n/usr/local/lib/python3.12/contextlib.py:105: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_nested_both_empty",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000590000001466251,
+                "start": 1796472881.254669,
+                "stop": 1796472881.2645204,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_formatter_section_omit_empty.py",
+                "trace": "def test_section_omit_empty_nested_both_empty():\n        formatter = click.formatting.HelpFormatter()\n        formatter.write_text(\"Initial preamble\")\n        initial_output = formatter.getvalue()\n    \n>       with formatter.section(\"Outer Empty\", omit_empty=True):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_feature_help_formatter_section_omit_empty.py:34: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/contextlib.py:301: in helper\n    return _GeneratorContextManager(func, args, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <contextlib._GeneratorContextManager object at 0x7f53b74cfdd0>\nfunc = <function HelpFormatter.section at 0x7f53b729d3a0>\nargs = (<click.formatting.HelpFormatter object at 0x7f53b7218110>, 'Outer Empty')\nkwds = {'omit_empty': True}\n\n    def __init__(self, func, args, kwds):\n>       self.gen = func(*args, **kwds)\n                   ^^^^^^^^^^^^^^^^^^^\nE       TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'\n\n/usr/local/lib/python3.12/contextlib.py:105: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_help_formatter_section_omit_empty.py::test_section_omit_empty_nested_with_content",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003312899989396101,
+                "start": 1796472881.2646961,
+                "stop": 1796472881.2741976,
+                "retries": 0,
+                "file_path": "tests/test_feature_help_formatter_section_omit_empty.py",
+                "trace": "def test_section_omit_empty_nested_with_content():\n        formatter = click.formatting.HelpFormatter()\n>       with formatter.section(\"Outer Section\", omit_empty=True):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_feature_help_formatter_section_omit_empty.py:43: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/contextlib.py:301: in helper\n    return _GeneratorContextManager(func, args, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <contextlib._GeneratorContextManager object at 0x7f53b721a390>\nfunc = <function HelpFormatter.section at 0x7f53b729d3a0>\nargs = (<click.formatting.HelpFormatter object at 0x7f53b721a360>, 'Outer Section')\nkwds = {'omit_empty': True}\n\n    def __init__(self, func, args, kwds):\n>       self.gen = func(*args, **kwds)\n                   ^^^^^^^^^^^^^^^^^^^\nE       TypeError: HelpFormatter.section() got an unexpected keyword argument 'omit_empty'\n\n/usr/local/lib/python3.12/contextlib.py:105: TypeError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

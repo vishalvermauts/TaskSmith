@@ -1,0 +1,107 @@
+........................................................................ [ 66%]
+.....................................                                    [100%]
+109 passed in 0.20s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+plugins: json-ctrf-0.3.5
+collected 8 items
+
+tests/test_feature_no_such_command_cutoff.py FFFFFFFF                    [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_no_such_command_default_cutoff ______________________
+
+    def test_no_such_command_default_cutoff():
+>       exc = click.exceptions.NoSuchCommand(
+            "stat",
+            possibilities=["stage", "start", "status"],
+            cutoff=0.6,
+        )
+E       TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'
+
+tests/test_feature_no_such_command_cutoff.py:6: TypeError
+______________________ test_no_such_command_strict_cutoff ______________________
+
+    def test_no_such_command_strict_cutoff():
+>       exc = click.exceptions.NoSuchCommand(
+            "stat",
+            possibilities=["stage", "start", "status"],
+            cutoff=0.85,
+        )
+E       TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'
+
+tests/test_feature_no_such_command_cutoff.py:18: TypeError
+____________________ test_no_such_command_cutoff_no_matches ____________________
+
+    def test_no_such_command_cutoff_no_matches():
+>       exc = click.exceptions.NoSuchCommand(
+            "stat",
+            possibilities=["stage", "start", "status"],
+            cutoff=0.95,
+        )
+E       TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'
+
+tests/test_feature_no_such_command_cutoff.py:30: TypeError
+__________________ test_no_such_command_invalid_cutoff[-0.5] ___________________
+
+invalid_cutoff = -0.5
+
+    @pytest.mark.parametrize("invalid_cutoff", [-0.5, -0.01, 1.01, 2.0])
+    def test_no_such_command_invalid_cutoff(invalid_cutoff):
+        with pytest.raises(ValueError, match=r"cutoff must be in \[0\.0, 1\.0\]"):
+>           click.exceptions.NoSuchCommand("cmd", cutoff=invalid_cutoff)
+E           TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'
+
+tests/test_feature_no_such_command_cutoff.py:43: TypeError
+__________________ test_no_such_command_invalid_cutoff[-0.01] __________________
+
+invalid_cutoff = -0.01
+
+    @pytest.mark.parametrize("invalid_cutoff", [-0.5, -0.01, 1.01, 2.0])
+    def test_no_such_command_invalid_cutoff(invalid_cutoff):
+        with pytest.raises(ValueError, match=r"cutoff must be in \[0\.0, 1\.0\]"):
+>           click.exceptions.NoSuchCommand("cmd", cutoff=invalid_cutoff)
+E           TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'
+
+tests/test_feature_no_such_command_cutoff.py:43: TypeError
+__________________ test_no_such_command_invalid_cutoff[1.01] ___________________
+
+invalid_cutoff = 1.01
+
+    @pytest.mark.parametrize("invalid_cutoff", [-0.5, -0.01, 1.01, 2.0])
+    def test_no_such_command_invalid_cutoff(invalid_cutoff):
+        with pytest.raises(ValueError, match=r"cutoff must be in \[0\.0, 1\.0\]"):
+>           click.exceptions.NoSuchCommand("cmd", cutoff=invalid_cutoff)
+E           TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'
+
+tests/test_feature_no_such_command_cutoff.py:43: TypeError
+___________________ test_no_such_command_invalid_cutoff[2.0] ___________________
+
+invalid_cutoff = 2.0
+
+    @pytest.mark.parametrize("invalid_cutoff", [-0.5, -0.01, 1.01, 2.0])
+    def test_no_such_command_invalid_cutoff(invalid_cutoff):
+        with pytest.raises(ValueError, match=r"cutoff must be in \[0\.0, 1\.0\]"):
+>           click.exceptions.NoSuchCommand("cmd", cutoff=invalid_cutoff)
+E           TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'
+
+tests/test_feature_no_such_command_cutoff.py:43: TypeError
+______________ test_no_such_command_cutoff_without_possibilities _______________
+
+    def test_no_such_command_cutoff_without_possibilities():
+>       exc = click.exceptions.NoSuchCommand("deploy", possibilities=None, cutoff=0.75)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: NoSuchCommand.__init__() got an unexpected keyword argument 'cutoff'
+
+tests/test_feature_no_such_command_cutoff.py:47: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_default_cutoff
+FAILED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_strict_cutoff
+FAILED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_cutoff_no_matches
+FAILED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_invalid_cutoff[-0.5]
+FAILED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_invalid_cutoff[-0.01]
+FAILED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_invalid_cutoff[1.01]
+FAILED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_invalid_cutoff[2.0]
+FAILED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_cutoff_without_possibilities
+============================== 8 failed in 0.04s ===============================

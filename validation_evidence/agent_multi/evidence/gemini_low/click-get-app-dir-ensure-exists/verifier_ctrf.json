@@ -1,0 +1,83 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 7,
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796536388.690471,
+            "stop": 1796536388.7255414
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_false_does_not_create",
+                "status": "passed",
+                "duration": 0.0031140999926719815,
+                "start": 1796536388.709818,
+                "stop": 1796536388.7131371,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_creates_dir",
+                "status": "passed",
+                "duration": 0.0017587999973329715,
+                "start": 1796536388.7133377,
+                "stop": 1796536388.7152488,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_is_idempotent",
+                "status": "passed",
+                "duration": 0.0017138499970315024,
+                "start": 1796536388.7154288,
+                "stop": 1796536388.717287,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_force_posix",
+                "status": "passed",
+                "duration": 0.0014770189955015667,
+                "start": 1796536388.7174628,
+                "stop": 1796536388.7190778,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_raises_on_file_conflict",
+                "status": "passed",
+                "duration": 0.0017649709989200346,
+                "start": 1796536388.7192569,
+                "stop": 1796536388.721178,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_darwin",
+                "status": "passed",
+                "duration": 0.0018453510056133382,
+                "start": 1796536388.7213569,
+                "stop": 1796536388.7233448,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_linux",
+                "status": "passed",
+                "duration": 0.0017435510089853778,
+                "start": 1796536388.7235177,
+                "stop": 1796536388.725395,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py"
+            }
+        ]
+    }
+}

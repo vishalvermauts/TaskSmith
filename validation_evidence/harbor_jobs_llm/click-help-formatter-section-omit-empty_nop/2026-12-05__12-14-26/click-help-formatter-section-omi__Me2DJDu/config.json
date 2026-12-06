@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "llm_tasks/click-help-formatter-section-omit-empty"
+    },
+    "trial_name": "click-help-formatter-section-omi__Me2DJDu",
+    "trials_dir": "llm_hj/click-help-formatter-section-omit-empty_nop/2026-12-05__12-14-26",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b6054c20-65ab-4f4a-9039-9046c01e5f14"
+}

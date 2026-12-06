@@ -1,0 +1,8 @@
+[
+  "tests/test_feature_formatting_multiline_table_support.py::test_measure_table_multiline",
+  "tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows",
+  "tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows_multiple_columns_multiline",
+  "tests/test_feature_formatting_multiline_table_support.py::test_measure_table_empty_cells",
+  "tests/test_feature_formatting_multiline_table_support.py::test_measure_table_multiline_empty_lines",
+  "tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows_empty_row_zero_columns"
+]

@@ -1,0 +1,71 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..114a83d 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -54,7 +54,29 @@ class ClickException(Exception):
+     def __str__(self) -> str:
+         return self.message
+ 
+-    def show(self, file: t.IO[t.Any] | None = None) -> None:
++    def _echo_causes(self, file: t.IO[t.Any], color: bool | None = None) -> None:
++        seen = {id(self)}
++        cur: BaseException = self
++        while True:
++            cause = cur.__cause__
++            if cause is None and not cur.__suppress_context__:
++                cause = cur.__context__
++            if cause is None or id(cause) in seen:
++                break
++            seen.add(id(cause))
++            msg = cause.format_message() if isinstance(cause, ClickException) else str(cause)
++            cause_str = f"Caused by: {type(cause).__name__}: {msg}" if msg else f"Caused by: {type(cause).__name__}"
++            echo(cause_str, file=file, color=color)
++            cur = cause
++
++    def show(
++        self,
++        file: t.IO[t.Any] | None = None,
++        show_cause: bool = False,
++    ) -> None:
++        if not isinstance(show_cause, bool):
++            raise TypeError("'show_cause' must be a bool")
++
+         if file is None:
+             file = get_text_stderr()
+ 
+@@ -64,6 +86,9 @@ class ClickException(Exception):
+             color=self.show_color,
+         )
+ 
++        if show_cause:
++            self._echo_causes(file=file, color=self.show_color)
++
+ 
+ class UsageError(ClickException):
+     """An internal exception that signals a usage error.  This typically
+@@ -84,7 +109,14 @@ class UsageError(ClickException):
+         self.ctx = ctx
+         self.cmd = self.ctx.command if self.ctx else None
+ 
+-    def show(self, file: t.IO[t.Any] | None = None) -> None:
++    def show(
++        self,
++        file: t.IO[t.Any] | None = None,
++        show_cause: bool = False,
++    ) -> None:
++        if not isinstance(show_cause, bool):
++            raise TypeError("'show_cause' must be a bool")
++
+         if file is None:
+             file = get_text_stderr()
+         color = None
+@@ -110,6 +142,9 @@ class UsageError(ClickException):
+             color=color,
+         )
+ 
++        if show_cause:
++            self._echo_causes(file=file, color=color)
++
+ 
+ class BadParameter(UsageError):
+     """An exception that formats out a standardized error message for a

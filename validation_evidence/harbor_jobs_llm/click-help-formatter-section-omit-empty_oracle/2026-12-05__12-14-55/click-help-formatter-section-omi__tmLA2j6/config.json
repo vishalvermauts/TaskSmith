@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "llm_tasks/click-help-formatter-section-omit-empty"
+    },
+    "trial_name": "click-help-formatter-section-omi__tmLA2j6",
+    "trials_dir": "llm_hj/click-help-formatter-section-omit-empty_oracle/2026-12-05__12-14-55",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f78b36f2-fca3-4e1a-a744-143b78f963d7"
+}

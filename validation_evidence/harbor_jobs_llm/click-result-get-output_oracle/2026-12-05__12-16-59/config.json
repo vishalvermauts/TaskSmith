@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "llm_hj/click-result-get-output_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "llm_tasks/click-result-get-output"
+        }
+    ]
+}

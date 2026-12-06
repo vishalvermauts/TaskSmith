@@ -1,0 +1,10 @@
+{
+  "model": "gemini_low",
+  "task": "click-formatting-multiline-table",
+  "reward": 1.0,
+  "minutes": 3.9,
+  "tests_passed": 6,
+  "tests_total": 6,
+  "hint": "",
+  "finished_at": "2026-12-06 06:14:42 UTC"
+}

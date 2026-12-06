@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "llm_tasks/click-get-app-dir-ensure-exists"
+    },
+    "trial_name": "click-get-app-dir-ensure-exists__8xubwbs",
+    "trials_dir": "llm_hj/click-get-app-dir-ensure-exists_nop/2026-12-05__12-13-23",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "29bf7389-d831-4139-84bb-c9fff7268f9c"
+}

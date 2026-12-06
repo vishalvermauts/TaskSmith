@@ -1,0 +1,154 @@
+{
+  "model": "gemini-3.8-flash",
+  "seed": 1,
+  "records": [
+    {
+      "target": "testing.py::Result.output",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 75.47,
+          "error": "`novel_symbols` must be a non-empty list of identifiers."
+        },
+        {
+          "n": 2,
+          "stage": "oracle_feature",
+          "ok": false,
+          "seconds": 20.38,
+          "error": "[click-result-get-output] Oracle feature tests failed:\nF.FF                                                                     [100%]\n=================================== FAILURES ===================================\n_______________________ test_get_output_strip_ansi_false _______________________\n\n    def test_get_output_strip_ansi_false():\n        runner = CliRunner()\n    \n        @click.command()\n        def cmd():\n            click.echo(click.style(\"Hello Styled World\", fg=\"red\", bold=True))\n    \n        result = runner.invoke(cmd)\n        output_with_ansi = result.get_output(strip_ansi=False)\n        assert output_with_ansi == result.output\n>       assert \"\\x1b[\" in output_with_ansi\nE       AssertionError: assert '\\x1b[' in 'Hello Styled World\\n'\n\ntests/test_feature_result_get_output.py:16: AssertionError\n_______________________ test_get_output_errors_handling ________________________\n\n    def test_get_output_errors_handling():\n        runner = CliRunner()\n    \n        @click.command()\n        def cmd():\n            click.get_binary_stream(\"stdout\").write(b\"Data: \\xff\\xfe end\\n\")\n    \n        result = runner.invoke(cmd)\n    \n        # Default / replace mode\n        replaced = result.get_output(strip_ansi=False, errors=\"replace\")\n>       assert \"\\ufffd\" in replaced\nE       AssertionError: assert '\ufffd' in ''\n\ntests/test_feature_result_get_output.py:44: AssertionError\n_______________________ test_get_output_combined_options _______________________\n\n    def test_get_output_combi"
+        },
+        {
+          "n": 3,
+          "stage": "ok",
+          "ok": true,
+          "seconds": 107.73,
+          "error": ""
+        }
+      ],
+      "accepted": true,
+      "task_id": "click-result-get-output"
+    },
+    {
+      "target": "utils.py::get_app_dir",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "ok",
+          "ok": true,
+          "seconds": 82.44,
+          "error": ""
+        }
+      ],
+      "accepted": true,
+      "task_id": "click-get-app-dir-ensure-exists"
+    },
+    {
+      "target": "shell_completion.py::PowerShellComplete.get_completion_args",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "llm_error",
+          "ok": false,
+          "seconds": 374.23,
+          "error": "RuntimeError: LLM call failed after retries: The read operation timed out"
+        }
+      ],
+      "accepted": false,
+      "task_id": null
+    },
+    {
+      "target": "core.py::Context.invoke",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "oracle_feature",
+          "ok": false,
+          "seconds": 103.07,
+          "error": "[click-context-invoke-return-context] Oracle feature tests failed:\n        \"\"\"Invokes a command callback in exactly the way it expects.  There\n        are two ways to invoke this method:\n    \n        1.  the first argument can be a callback and all other arguments and\n            keyword arguments are forwarded directly to the function.\n        2.  the first argument is a click command object.  In that case all\n            arguments are forwarded as well but proper click parameters\n            (options and click arguments) must be keyword arguments and Click\n            will fill in defaults.\n    \n        .. versionchanged:: 8.0\n            All ``kwargs`` are tracked in :attr:`params` so they will be\n            passed if :meth:`forward` is called at multiple levels.\n    \n        .. versionchanged:: 3.2\n            A new context is created, and missing arguments use default values.\n        \"\"\"\n        if isinstance(callback, Command):\n            other_cmd = callback\n    \n            if other_cmd.callback is None:\n                raise TypeError(\n                    \"The given command does not have a callback that can be invoked.\"\n                )\n            else:\n                callback = t.cast(\"t.Callable[..., V]\", other_cmd.callback)\n    \n            ctx = self._make_sub_context(other_cmd)\n    \n            for param in other_cmd.params:\n                if param.name not in kwargs and param.expose_value:\n                    default_value = param.get_default(ctx)\n       "
+        },
+        {
+          "n": 2,
+          "stage": "ok",
+          "ok": true,
+          "seconds": 20.93,
+          "error": ""
+        }
+      ],
+      "accepted": true,
+      "task_id": "click-context-invoke-return-context"
+    },
+    {
+      "target": "termui.py::prompt",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "llm_error",
+          "ok": false,
+          "seconds": 374.21,
+          "error": "RuntimeError: LLM call failed after retries: The read operation timed out"
+        }
+      ],
+      "accepted": false,
+      "task_id": null
+    },
+    {
+      "target": "types.py::Path.convert",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "llm_error",
+          "ok": false,
+          "seconds": 374.28,
+          "error": "RuntimeError: LLM call failed after retries: The read operation timed out"
+        }
+      ],
+      "accepted": false,
+      "task_id": null
+    },
+    {
+      "target": "exceptions.py::NoSuchCommand.__init__",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "oracle_feature",
+          "ok": false,
+          "seconds": 101.52,
+          "error": "[click-no-such-command-cutoff] Oracle feature tests failed:\nF.......                                                                 [100%]\n=================================== FAILURES ===================================\n_____________________ test_no_such_command_default_cutoff ______________________\n\n    def test_no_such_command_default_cutoff():\n        exc = click.exceptions.NoSuchCommand(\n            \"stat\",\n            possibilities=[\"stage\", \"start\", \"status\"],\n            cutoff=0.6,\n        )\n        assert exc.cutoff == 0.6\n        assert exc.possibilities == [\"start\", \"status\", \"stage\"]\n        msg = exc.format_message()\n>       assert \"(Possible matches: stage, start, status)\" in msg\nE       assert '(Possible matches: stage, start, status)' in \"No such command 'stat'. (Did you mean one of: 'stage', 'start', 'status'?)\"\n\ntests/test_feature_no_such_command_cutoff.py:14: AssertionError\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_strict_cutoff\nPASSED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_cutoff_no_matches\nPASSED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_invalid_cutoff[-0.5]\nPASSED tests/test_feature_no_such_command_cutoff.py::test_no_such_command_invalid_cutoff[-0.01]\nPASSED tests/test_feature_no_such_command_cutoff.py::test_no"
+        },
+        {
+          "n": 2,
+          "stage": "ok",
+          "ok": true,
+          "seconds": 20.57,
+          "error": ""
+        }
+      ],
+      "accepted": true,
+      "task_id": "click-no-such-command-cutoff"
+    },
+    {
+      "target": "formatting.py::HelpFormatter.section",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "ok",
+          "ok": true,
+          "seconds": 189.48,
+          "error": ""
+        }
+      ],
+      "accepted": true,
+      "task_id": "click-help-formatter-section-omit-empty"
+    }
+  ]
+}

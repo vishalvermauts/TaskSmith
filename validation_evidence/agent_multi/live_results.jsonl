@@ -1,0 +1,49 @@
+{"model": "sonnet", "task": "click-choice-resolve-and-info-li", "reward": 1.0, "minutes": 4.8, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 04:34:09 UTC"}
+{"model": "ergo", "task": "click-choice-resolve-and-info-li", "reward": 1.0, "minutes": null, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 04:34:29 UTC"}
+{"model": "kimi", "task": "click-choice-resolve-and-info-li", "reward": 1.0, "minutes": null, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 04:35:21 UTC"}
+{"model": "sonnet", "task": "click-context-invoke-return-cont", "reward": 1.0, "minutes": null, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:36:21 UTC"}
+{"model": "ergo", "task": "click-context-invoke-return-cont", "reward": 1.0, "minutes": 3.3, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:38:41 UTC"}
+{"model": "sonnet", "task": "click-context-named-scoped-resou", "reward": 1.0, "minutes": null, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:40:01 UTC"}
+{"model": "kimi", "task": "click-context-invoke-return-cont", "reward": 1.0, "minutes": null, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:41:21 UTC"}
+{"model": "qwen", "task": "click-choice-resolve-and-info-li", "reward": 1.0, "minutes": null, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 04:42:41 UTC"}
+{"model": "gemini", "task": "click-choice-resolve-and-info-li", "reward": 0.0, "minutes": null, "tests_passed": 0, "tests_total": 4, "hint": "FAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_sensitive | FAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_insensitive | FAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_non_string", "finished_at": "2026-12-06 04:42:41 UTC"}
+{"model": "ergo", "task": "click-context-named-scoped-resou", "reward": 1.0, "minutes": null, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:42:41 UTC"}
+{"model": "kimi", "task": "click-context-named-scoped-resou", "reward": 1.0, "minutes": 4.1, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:45:42 UTC"}
+{"model": "sonnet", "task": "click-exception-show-cause", "reward": 1.0, "minutes": 5.3, "tests_passed": 11, "tests_total": 11, "hint": "", "finished_at": "2026-12-06 04:45:42 UTC"}
+{"model": "sonnet", "task": "click-formatting-multiline-table", "reward": 1.0, "minutes": 2.2, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 04:48:02 UTC"}
+{"model": "ergo", "task": "click-exception-show-cause", "reward": 1.0, "minutes": null, "tests_passed": 11, "tests_total": 11, "hint": "", "finished_at": "2026-12-06 04:48:22 UTC"}
+{"model": "sonnet", "task": "click-get-app-dir-ensure-exists", "reward": 1.0, "minutes": 2.6, "tests_passed": 7, "tests_total": 7, "hint": "", "finished_at": "2026-12-06 04:50:43 UTC"}
+{"model": "kimi", "task": "click-exception-show-cause", "reward": 1.0, "minutes": null, "tests_passed": 11, "tests_total": 11, "hint": "", "finished_at": "2026-12-06 04:51:43 UTC"}
+{"model": "ergo", "task": "click-formatting-multiline-table", "reward": 1.0, "minutes": null, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 04:52:54 UTC"}
+{"model": "sonnet", "task": "click-help-formatter-section-omi", "reward": 1.0, "minutes": 2.4, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:53:14 UTC"}
+{"model": "qwen", "task": "click-context-invoke-return-cont", "reward": 1.0, "minutes": null, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:55:14 UTC"}
+{"model": "gemini", "task": "click-context-invoke-return-cont", "reward": 1.0, "minutes": 12.3, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:55:14 UTC"}
+{"model": "ergo", "task": "click-get-app-dir-ensure-exists", "reward": 1.0, "minutes": null, "tests_passed": 7, "tests_total": 7, "hint": "", "finished_at": "2026-12-06 04:55:34 UTC"}
+{"model": "kimi", "task": "click-formatting-multiline-table", "reward": 1.0, "minutes": null, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 04:56:34 UTC"}
+{"model": "sonnet", "task": "click-help-option-sections", "reward": 1.0, "minutes": null, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 04:56:34 UTC"}
+{"model": "ergo", "task": "click-help-formatter-section-omi", "reward": 1.0, "minutes": null, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 05:00:15 UTC"}
+{"model": "kimi", "task": "click-get-app-dir-ensure-exists", "reward": 1.0, "minutes": null, "tests_passed": 7, "tests_total": 7, "hint": "", "finished_at": "2026-12-06 05:01:56 UTC"}
+{"model": "sonnet", "task": "click-no-such-command-cutoff", "reward": 1.0, "minutes": null, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:01:56 UTC"}
+{"model": "gemini", "task": "click-context-named-scoped-resou", "reward": 1.0, "minutes": null, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 05:02:36 UTC"}
+{"model": "ergo", "task": "click-help-option-sections", "reward": 1.0, "minutes": null, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:04:17 UTC"}
+{"model": "sonnet", "task": "click-result-get-output", "reward": 1.0, "minutes": null, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 05:05:58 UTC"}
+{"model": "kimi", "task": "click-help-formatter-section-omi", "reward": 1.0, "minutes": 4.5, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 05:06:38 UTC"}
+{"model": "ergo", "task": "click-no-such-command-cutoff", "reward": 1.0, "minutes": null, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:06:58 UTC"}
+{"model": "qwen", "task": "click-context-named-scoped-resou", "reward": 0.8, "minutes": 12.7, "tests_passed": 4, "tests_total": 5, "hint": "FAILED tests/test_feature_context_named_scoped_resources.py::test_resource_scoping_parent_and_root", "finished_at": "2026-12-06 05:08:19 UTC"}
+{"model": "kimi", "task": "click-help-option-sections", "reward": 1.0, "minutes": null, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:08:59 UTC"}
+{"model": "ergo", "task": "click-result-get-output", "reward": 1.0, "minutes": null, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 05:10:59 UTC"}
+{"model": "kimi", "task": "click-no-such-command-cutoff", "reward": 1.0, "minutes": 2.1, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:11:59 UTC"}
+{"model": "kimi", "task": "click-result-get-output", "reward": 1.0, "minutes": null, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 05:14:39 UTC"}
+{"model": "gemini", "task": "click-exception-show-cause", "reward": 0.0, "minutes": 11.1, "tests_passed": 0, "tests_total": 11, "hint": "FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_disabled | FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_enabled | FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_empty_message", "finished_at": "2026-12-06 05:14:59 UTC"}
+{"model": "qwen", "task": "click-exception-show-cause", "reward": 0.8182, "minutes": 11.3, "tests_passed": 9, "tests_total": 11, "hint": "FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_suppress_context | FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_cycle_detection", "finished_at": "2026-12-06 05:19:40 UTC"}
+{"model": "gemini", "task": "click-formatting-multiline-table", "reward": 1.0, "minutes": null, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:23:20 UTC"}
+{"model": "gemini_low", "task": "click-choice-resolve-and-info-li", "reward": 1.0, "minutes": 3.4, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 05:53:19 UTC"}
+{"model": "gemini_low", "task": "click-get-app-dir-ensure-exists", "reward": 1.0, "minutes": 3.5, "tests_passed": 7, "tests_total": 7, "hint": "", "finished_at": "2026-12-06 05:53:21 UTC"}
+{"model": "gemini_low", "task": "click-help-formatter-section-omi", "reward": 1.0, "minutes": 3.9, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 05:57:21 UTC"}
+{"model": "gemini_low", "task": "click-context-invoke-return-cont", "reward": 1.0, "minutes": 7.0, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 06:00:22 UTC"}
+{"model": "gemini_low", "task": "click-help-option-sections", "reward": 1.0, "minutes": null, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 06:01:22 UTC"}
+{"model": "gemini_low", "task": "click-context-named-scoped-resou", "reward": 1.0, "minutes": null, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 06:03:22 UTC"}
+{"model": "gemini_low", "task": "click-no-such-command-cutoff", "reward": 1.0, "minutes": 3.0, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 06:04:40 UTC"}
+{"model": "gemini_low", "task": "click-result-get-output", "reward": 1.0, "minutes": null, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 06:09:42 UTC"}
+{"model": "gemini_low", "task": "click-exception-show-cause", "reward": 1.0, "minutes": null, "tests_passed": 11, "tests_total": 11, "hint": "", "finished_at": "2026-12-06 06:10:42 UTC"}
+{"model": "gemini_low", "task": "click-formatting-multiline-table", "reward": 1.0, "minutes": 3.9, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 06:14:42 UTC"}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "llm_tasks/click-context-invoke-return-context"
+    },
+    "trial_name": "click-context-invoke-return-cont__8FyWVWQ",
+    "trials_dir": "llm_hj/click-context-invoke-return-context_nop/2026-12-05__12-12-21",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b6153499-ff12-430f-a52b-7f0f4de45a30"
+}

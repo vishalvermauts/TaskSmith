@@ -1,0 +1,13 @@
+[
+  "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_disabled",
+  "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_enabled",
+  "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_empty_message",
+  "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error",
+  "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_suppress_context",
+  "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_chain_ordering",
+  "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_cycle_detection",
+  "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_enabled_with_context",
+  "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_disabled",
+  "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error",
+  "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_implicit_context"
+]

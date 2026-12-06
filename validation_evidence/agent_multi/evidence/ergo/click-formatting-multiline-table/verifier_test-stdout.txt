@@ -1,0 +1,21 @@
+/app/tests/conftest.py
+.....................................                                    [100%]
+37 passed in 0.05s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: ../tests/pytest.ini
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+tests/test_feature_formatting_multiline_table_support.py ......          [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_measure_table_multiline
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows_multiple_columns_multiline
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_measure_table_empty_cells
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_measure_table_multiline_empty_lines
+PASSED tests/test_feature_formatting_multiline_table_support.py::test_expand_table_rows_empty_row_zero_columns
+============================== 6 passed in 0.03s ===============================

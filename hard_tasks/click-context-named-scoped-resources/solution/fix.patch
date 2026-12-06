@@ -1,0 +1,84 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..f39114d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -649,7 +649,13 @@ class Context:
+             width=self.terminal_width, max_width=self.max_content_width
+         )
+ 
+-    def with_resource(self, context_manager: AbstractContextManager[V]) -> V:
++    def with_resource(
++        self,
++        context_manager: AbstractContextManager[V],
++        *,
++        name: t.Optional[str] = None,
++        scope: str = "context",
++    ) -> V:
+         """Register a resource as if it were used in a ``with``
+         statement. The resource will be cleaned up when the context is
+         popped.
+@@ -672,11 +678,63 @@ class Context:
+                 ctx.obj = ctx.with_resource(connect_db(name))
+ 
+         :param context_manager: The context manager to enter.
++        :param name: Optional name to register and deduplicate the resource.
++        :param scope: The context scope owning the resource: 'context',
++            'parent', or 'root'.
+         :return: Whatever ``context_manager.__enter__()`` returns.
+ 
+         .. versionadded:: 8.0
+         """
+-        return self._exit_stack.enter_context(context_manager)
++        if scope == "context":
++            target = self
++        elif scope == "parent":
++            if self.parent is None:
++                raise RuntimeError(
++                    "Cannot register resource with scope='parent' on a root context."
++                )
++            target = self.parent
++        elif scope == "root":
++            target = self.find_root()
++        else:
++            raise ValueError(
++                f"Invalid scope: {scope!r}. Expected 'context', 'parent', or 'root'."
++            )
++
++        if not hasattr(target, "_resources"):
++            target._resources: dict[str, t.Any] = {}
++            target.call_on_close(target._resources.clear)
++
++        if name is not None and name in target._resources:
++            return target._resources[name]
++
++        rv = target._exit_stack.enter_context(context_manager)
++        if name is not None:
++            target._resources[name] = rv
++        return rv
++
++    def get_resource(self, name: str, default: t.Any = None) -> t.Any:
++        """Search for a registered resource by name starting from this
++        context and moving up parent contexts. Returns default if not found.
++        """
++        ctx: t.Optional[Context] = self
++        while ctx is not None:
++            res = getattr(ctx, "_resources", None)
++            if res is not None and name in res:
++                return res[name]
++            ctx = ctx.parent
++        return default
++
++    def has_resource(self, name: str) -> bool:
++        """Check whether a registered resource with name exists in
++        this context or any parent context.
++        """
++        ctx: t.Optional[Context] = self
++        while ctx is not None:
++            res = getattr(ctx, "_resources", None)
++            if res is not None and name in res:
++                return True
++            ctx = ctx.parent
++        return False
+ 
+     def call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+         """Register a function to be called when the context tears down.

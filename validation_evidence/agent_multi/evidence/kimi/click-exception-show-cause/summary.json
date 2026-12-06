@@ -1,0 +1,10 @@
+{
+  "model": "kimi",
+  "task": "click-exception-show-cause",
+  "reward": 1.0,
+  "minutes": null,
+  "tests_passed": 11,
+  "tests_total": 11,
+  "hint": "",
+  "finished_at": "2026-12-06 04:51:43 UTC"
+}

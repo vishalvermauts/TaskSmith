@@ -1,0 +1,80 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 0,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796472819.462997,
+            "stop": 1796472819.5019095
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_false_does_not_create",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00209675999940373,
+                "start": 1796472819.4795246,
+                "stop": 1796472819.4909291,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py",
+                "trace": "def test_ensure_exists_false_does_not_create():\n>       app_dir = click.get_app_dir(\"Test App Nonexistent\", ensure_exists=False)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: get_app_dir() got an unexpected keyword argument 'ensure_exists'\n\ntests/test_feature_get_app_dir_ensure_exists.py:22: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_creates_dir",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000923960000363877,
+                "start": 1796472819.4911225,
+                "stop": 1796472819.4936457,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py",
+                "trace": "def test_ensure_exists_true_creates_dir():\n>       app_dir = click.get_app_dir(\"Test App Created\", ensure_exists=True)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: get_app_dir() got an unexpected keyword argument 'ensure_exists'\n\ntests/test_feature_get_app_dir_ensure_exists.py:28: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_is_idempotent",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008585099985793931,
+                "start": 1796472819.4938183,
+                "stop": 1796472819.4963408,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py",
+                "trace": "def test_ensure_exists_true_is_idempotent():\n>       app_dir_1 = click.get_app_dir(\"Test App Idempotent\", ensure_exists=True)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: get_app_dir() got an unexpected keyword argument 'ensure_exists'\n\ntests/test_feature_get_app_dir_ensure_exists.py:34: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_force_posix",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008912400007830001,
+                "start": 1796472819.496508,
+                "stop": 1796472819.499067,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py",
+                "trace": "def test_ensure_exists_true_force_posix():\n>       app_dir = click.get_app_dir(\n            \"Test Posix App\", force_posix=True, ensure_exists=True\n        )\nE       TypeError: get_app_dir() got an unexpected keyword argument 'ensure_exists'\n\ntests/test_feature_get_app_dir_ensure_exists.py:42: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_raises_on_file_conflict",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008969799982878612,
+                "start": 1796472819.499243,
+                "stop": 1796472819.5017638,
+                "retries": 0,
+                "file_path": "tests/test_feature_get_app_dir_ensure_exists.py",
+                "trace": "def test_ensure_exists_raises_on_file_conflict():\n>       app_dir = click.get_app_dir(\"Test Conflict App\", ensure_exists=False)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: get_app_dir() got an unexpected keyword argument 'ensure_exists'\n\ntests/test_feature_get_app_dir_ensure_exists.py:50: TypeError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

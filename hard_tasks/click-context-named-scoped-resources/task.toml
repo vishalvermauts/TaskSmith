@@ -1,0 +1,37 @@
+schema_version = "1.4"
+artifacts = ["/app/src", "/app/tests"]
+
+[task]
+name = "innodata/click-context-named-scoped-resources"
+version = "1.0.0"
+description = "Add named resource registration, hierarchical scoping ('context', 'parent', 'root'), deduplication, and resource retrieval via get_resource and has_resource."
+authors = []
+keywords = ["core", "generated:llm", "model:gemini-3.8-flash", "difficulty:easy"]
+
+[metadata]
+difficulty = "easy (measured: solved by 4 of 4 models)"
+repo = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+tag = "8.5.1"
+subsystem = "core"
+license = "BSD-3-Clause"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

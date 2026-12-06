@@ -1,0 +1,28 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..659a4fc 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -287,9 +287,22 @@ class Result:
+             No longer a proxy for ``self.stdout``. Now has its own independent stream
+             that is mixing `<stdout>` and `<stderr>`, in the order they were written.
+         """
+-        return self.output_bytes.decode(self.runner.charset, "replace").replace(
++        return self.get_output()
++
++    def get_output(self, *, strip_ansi: bool = False, errors: str = "replace") -> str:
++        """The terminal output as unicode string, optionally stripping ANSI codes.
++
++        :param strip_ansi: Strip ANSI escape sequences if True.
++        :param errors: Error handling scheme for decoding bytes (defaults to "replace").
++        """
++        from .utils import strip_ansi as _strip_ansi
++
++        text = self.output_bytes.decode(self.runner.charset, errors).replace(
+             "\r\n", "\n"
+         )
++        if strip_ansi:
++            return _strip_ansi(text)
++        return text
+ 
+     @property
+     def stdout(self) -> str:

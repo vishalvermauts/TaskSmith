@@ -1,0 +1,31 @@
+Skipping image OS validation for hb__09b030e39b43d36977df34bfe196890b: docker inspect returned 1
+Running command: apt-get update && apt-get install -y curl build-essential
+Command outputs captured
+Running command: set -euo pipefail; if ! command -v uv >/dev/null 2>&1; then  curl -LsSf https://astral.sh/uv/install.sh | sh; fi && if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' "$HOME/.bashrc" 2>/dev/null; then  echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"; fi && if [ -f "$HOME/.local/bin/env" ]; then source "$HOME/.local/bin/env"; fi && export PATH="$HOME/.local/bin:$PATH" && uv python install 3.12 && uv tool install --python 3.12 mini-swe-agent --with litellm --with orjson --with fastapi && mini-swe-agent --help
+Command outputs captured
+Running command: if [ -f "$HOME/.local/bin/env" ]; then . "$HOME/.local/bin/env"; else export PATH="$HOME/.local/bin:$PATH"; fi; mini-swe-agent --yolo --model=openai/global.amazon.ergo-1.0 --task='In `src/click/core.py`, update `Context.invoke` to support an opt-in keyword-only parameter `return_context: bool = False`.
+
+### Updated Signature
+
+```python
+def invoke(
+    self,
+    callback: Command | t.Callable[..., V],
+    /,
+    *args: t.Any,
+    return_context: bool = False,
+    **kwargs: t.Any,
+) -> t.Any | V:
+```
+
+### Behavior
+
+- `return_context` must be accepted as a keyword-only argument placed between `*args` and `**kwargs` so that it is captured by `invoke` and NOT forwarded in `kwargs` to `callback` or added to `ctx.params`.
+- When `return_context` is `False` (the default), `invoke` preserves its existing behavior and returns only the callback'"'"'s return value.
+- When `return_context` is `True`, `invoke` returns a 2-tuple `(result, ctx)`:
+  - `result` is the value returned by `callback(*args, **kwargs)`.
+  - `ctx` is the `Context` used during invocation: if `callback` is a `Command`, `ctx` is the newly created sub-context (with `ctx.params` updated with arguments and defaults, `ctx.command` set to the command, and `ctx.parent` set to `self`); if `callback` is a plain callable, `ctx` is `self`.
+' --output=/logs/agent/mini-swe-agent.trajectory.json --cost-limit 0 -c mini -c model.model_kwargs.timeout=3600 -c model.model_kwargs.extra_headers.X-Session-ID=click-context-invoke-return-cont__6GQvKye__agent -c model.model_kwargs.api_base=https://router.helixengine.app/v1 --exit-immediately 2>&1 </dev/null | tee /logs/agent/mini-swe-agent.txt
+Command outputs captured
+Collecting main service artifacts
+Skipping image OS validation for hb__ba4aee25f7aa020261206f8b805721f4: docker inspect returned 1

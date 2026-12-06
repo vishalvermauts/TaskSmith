@@ -1,0 +1,158 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 11,
+            "passed": 0,
+            "failed": 11,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796534081.1837006,
+            "stop": 1796534081.285198
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_disabled",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005119900015415624,
+                "start": 1796534081.2045724,
+                "stop": 1796534081.2150724,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_click_exception_show_cause_disabled():\n        out = io.StringIO()\n        exc = click.ClickException(\"operation failed\")\n        exc.__cause__ = ValueError(\"bad value\")\n>       exc.show(file=out, show_cause=False)\nE       TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:10: TypeError",
+                "message": "The test failed in the call phase due to an exception"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_enabled",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003754800054593943,
+                "start": 1796534081.2152772,
+                "stop": 1796534081.2180693,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_click_exception_show_cause_enabled():\n        out = io.StringIO()\n        exc = click.ClickException(\"operation failed\")\n        exc.__cause__ = ValueError(\"bad value\")\n>       exc.show(file=out, show_cause=True)\nE       TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:18: TypeError",
+                "message": "The test failed in the call phase due to an exception"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_empty_message",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003358000030857511,
+                "start": 1796534081.2182508,
+                "stop": 1796534081.2209466,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_click_exception_show_cause_empty_message():\n        out = io.StringIO()\n        exc = click.ClickException(\"failed\")\n        exc.__cause__ = RuntimeError()\n>       exc.show(file=out, show_cause=True)\nE       TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:26: TypeError",
+                "message": "The test failed in the call phase due to an exception"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00048033998609753326,
+                "start": 1796534081.2211268,
+                "stop": 1796534081.2253542,
+                "retries": 4,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "tags": [
+                    "parametrize::invalid::['true', 1, None, [], 0]"
+                ],
+                "trace": "invalid = 0\n\n    @pytest.mark.parametrize(\"invalid\", [\"true\", 1, None, [], 0])\n    def test_click_exception_show_cause_type_error(invalid):\n        exc = click.ClickException(\"failed\")\n        with pytest.raises(TypeError, match=\"'show_cause' must be a bool\"):\n>           exc.show(show_cause=invalid)\nE           TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:34: TypeError\n\nDuring handling of the above exception, another exception occurred:\n\ninvalid = 0\n\n    @pytest.mark.parametrize(\"invalid\", [\"true\", 1, None, [], 0])\n    def test_click_exception_show_cause_type_error(invalid):\n        exc = click.ClickException(\"failed\")\n>       with pytest.raises(TypeError, match=\"'show_cause' must be a bool\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: Regex pattern did not match.\nE        Regex: \"'show_cause' must be a bool\"\nE        Input: \"ClickException.show() got an unexpected keyword argument 'show_cause'\"\n\ntests/test_feature_exception_show_cause.py:33: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_suppress_context",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003466199996182695,
+                "start": 1796534081.2428775,
+                "stop": 1796534081.2468853,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_click_exception_show_cause_suppress_context():\n        out = io.StringIO()\n        try:\n            try:\n                raise ValueError(\"original error\")\n            except ValueError:\n>               raise click.ClickException(\"suppressed\") from None\nE               click.exceptions.ClickException: suppressed\n\ntests/test_feature_exception_show_cause.py:43: ClickException\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_click_exception_show_cause_suppress_context():\n        out = io.StringIO()\n        try:\n            try:\n                raise ValueError(\"original error\")\n            except ValueError:\n                raise click.ClickException(\"suppressed\") from None\n        except click.ClickException as exc:\n>           exc.show(file=out, show_cause=True)\nE           TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:45: TypeError",
+                "message": "The test failed in the call phase due to an exception"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_chain_ordering",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003364000003784895,
+                "start": 1796534081.2470703,
+                "stop": 1796534081.2498302,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_click_exception_show_cause_chain_ordering():\n        out = io.StringIO()\n        root = click.ClickException(\"root click failure\")\n        intermediate = RuntimeError(\"intermediate error\")\n        intermediate.__cause__ = root\n        top = click.ClickException(\"top level error\")\n        top.__cause__ = intermediate\n    \n>       top.show(file=out, show_cause=True)\nE       TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:57: TypeError",
+                "message": "The test failed in the call phase due to an exception"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_cycle_detection",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003293129993835464,
+                "start": 1796534081.2500117,
+                "stop": 1796534081.252721,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_click_exception_show_cause_cycle_detection():\n        out = io.StringIO()\n        e1 = click.ClickException(\"e1\")\n        e2 = click.ClickException(\"e2\")\n        e1.__cause__ = e2\n        e2.__cause__ = e1\n    \n>       e1.show(file=out, show_cause=True)\nE       TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:73: TypeError",
+                "message": "The test failed in the call phase due to an exception"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_enabled_with_context",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003509290036163293,
+                "start": 1796534081.2529025,
+                "stop": 1796534081.2556365,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_usage_error_show_cause_enabled_with_context():\n        out = io.StringIO()\n        cmd = click.Command(\"deploy\")\n        ctx = click.Context(cmd, info_name=\"deploy\")\n        err = click.UsageError(\"invalid target environment\", ctx=ctx)\n        err.__cause__ = KeyError(\"env\")\n>       err.show(file=out, show_cause=True)\nE       TypeError: UsageError.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:83: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_disabled",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000360969002940692,
+                "start": 1796534081.2558167,
+                "stop": 1796534081.2585788,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_usage_error_show_cause_disabled():\n        out = io.StringIO()\n        cmd = click.Command(\"deploy\")\n        ctx = click.Context(cmd, info_name=\"deploy\")\n        err = click.UsageError(\"invalid target environment\", ctx=ctx)\n        err.__cause__ = KeyError(\"env\")\n>       err.show(file=out, show_cause=False)\nE       TypeError: UsageError.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:96: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00039112900412874296,
+                "start": 1796534081.2587576,
+                "stop": 1796534081.2627811,
+                "retries": 4,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "tags": [
+                    "parametrize::invalid::['true', 1, None, [], 0]"
+                ],
+                "trace": "invalid = 0\n\n    @pytest.mark.parametrize(\"invalid\", [\"true\", 1, None, [], 0])\n    def test_usage_error_show_cause_type_error(invalid):\n        err = click.UsageError(\"failed\")\n        with pytest.raises(TypeError, match=\"'show_cause' must be a bool\"):\n>           err.show(show_cause=invalid)\nE           TypeError: UsageError.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:107: TypeError\n\nDuring handling of the above exception, another exception occurred:\n\ninvalid = 0\n\n    @pytest.mark.parametrize(\"invalid\", [\"true\", 1, None, [], 0])\n    def test_usage_error_show_cause_type_error(invalid):\n        err = click.UsageError(\"failed\")\n>       with pytest.raises(TypeError, match=\"'show_cause' must be a bool\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: Regex pattern did not match.\nE        Regex: \"'show_cause' must be a bool\"\nE        Input: \"UsageError.show() got an unexpected keyword argument 'show_cause'\"\n\ntests/test_feature_exception_show_cause.py:106: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_implicit_context",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00035542000114219263,
+                "start": 1796534081.2800064,
+                "stop": 1796534081.2850509,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "trace": "def test_click_exception_show_cause_implicit_context():\n        out = io.StringIO()\n        try:\n            try:\n>               raise ValueError(\"context error\")\nE               ValueError: context error\n\ntests/test_feature_exception_show_cause.py:114: ValueError\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_click_exception_show_cause_implicit_context():\n        out = io.StringIO()\n        try:\n            try:\n                raise ValueError(\"context error\")\n            except ValueError:\n>               raise click.ClickException(\"re-raised\")\nE               click.exceptions.ClickException: re-raised\n\ntests/test_feature_exception_show_cause.py:116: ClickException\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_click_exception_show_cause_implicit_context():\n        out = io.StringIO()\n        try:\n            try:\n                raise ValueError(\"context error\")\n            except ValueError:\n                raise click.ClickException(\"re-raised\")\n        except click.ClickException as exc:\n>           exc.show(file=out, show_cause=True)\nE           TypeError: ClickException.show() got an unexpected keyword argument 'show_cause'\n\ntests/test_feature_exception_show_cause.py:118: TypeError",
+                "message": "The test failed in the call phase due to an exception"
+            }
+        ]
+    }
+}

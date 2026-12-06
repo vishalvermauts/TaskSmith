@@ -1,0 +1,351 @@
+{
+  "model": "gemini-3.8-flash",
+  "seed": 2,
+  "records": [
+    {
+      "target": "shell_completion.py::ShellComplete.__init__",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "json",
+          "ok": false,
+          "seconds": 242.69,
+          "error": "Invalid JSON: Invalid control character at: line 12 column 40 (char 4829). The reply may have been truncated; keep it compact."
+        },
+        {
+          "n": 2,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 121.49,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 3,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 106.39,
+          "error": "[click-shell-complete-deduplicate] Could not locate target snippet in src/click/shell_completion.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\n    def complete(self) -> str:\n        args, incomplete = self.get_completion_args()\n\n        with augment_usage_errors(self.cli):\n            ctx = self.cli.make_context(self.prog_name, args, **self.ctx_args)\n\n        res = self.cli.shell_complete(ctx, incomplete)\n        results = [self.format_completion(item) for item in res]\n        return \"\\n\".join(results)"
+        },
+        {
+          "n": 4,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 178.62,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 5,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 98.91,
+          "error": "[click-shell-complete-deduplicate] Could not locate target snippet in src/click/shell_completion.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\n        completions = cli.shell_complete(\n            Context(cli, info_name=self.prog_name, **args),\n            self.get_completion_args(),\n        )\n        return \"\".join(f\"{self.format_completion(item)}\\n\" for item in completions)"
+        }
+      ],
+      "accepted": false,
+      "task_id": null
+    },
+    {
+      "target": "utils.py::open_file",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 298.36,
+          "error": "[click-open-file-backup] Could not locate target snippet in src/click/utils.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\nimport os\nimport sys\nimport typing as t"
+        },
+        {
+          "n": 2,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 256.1,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 3,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 176.95,
+          "error": "[click-open-file-backup] Could not locate target snippet in src/click/types.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\n        try:\n            lazy = self.resolve_lazy_flag(value)\n            return open_file(\n                value,\n                self.mode,\n                self.encoding,\n                self.errors,\n                lazy=lazy,\n                atomic=self.atomic,\n            )\n        except OSError as e:"
+        },
+        {
+          "n": 4,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 251.8,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 5,
+          "stage": "nop_feature_passed",
+          "ok": false,
+          "seconds": 189.05,
+          "error": "[click-open-file-backup] These feature tests already PASS without the patch (every feature test must fail before the patch, e.g. pass the new keyword argument explicitly even in 'disabled' tests): ['tests/test_feature_open_file_backup.py::test_backup_default_disabled']"
+        }
+      ],
+      "accepted": false,
+      "task_id": null
+    },
+    {
+      "target": "exceptions.py::ClickException.show",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "oracle_feature",
+          "ok": false,
+          "seconds": 147.66,
+          "error": "[click-exception-show-cause] Oracle feature tests failed:\n...........FF                                                            [100%]\n=================================== FAILURES ===================================\n_______________ test_usage_error_show_cause_enabled_with_context _______________\n\n    def test_usage_error_show_cause_enabled_with_context():\n        out = io.StringIO()\n        cmd = click.Command(\"deploy\")\n        ctx = click.Context(cmd)\n        err = click.UsageError(\"invalid target environment\", ctx=ctx)\n        err.__cause__ = KeyError(\"env\")\n        err.show(file=out, show_cause=True)\n        output = out.getvalue()\n>       assert \"Usage: deploy [OPTIONS]\" in output\nE       assert 'Usage: deploy [OPTIONS]' in \"Usage:  [OPTIONS]\\nTry ' --help' for help.\\n\\nError: invalid target environment\\nCaused by: KeyError: 'env'\\n\"\n\ntests/test_feature_exception_show_cause.py:92: AssertionError\n_____________________ test_usage_error_show_cause_disabled _____________________\n\n    def test_usage_error_show_cause_disabled():\n        out = io.StringIO()\n        cmd = click.Command(\"deploy\")\n        ctx = click.Context(cmd)\n        err = click.UsageError(\"invalid target environment\", ctx=ctx)\n        err.__cause__ = KeyError(\"env\")\n        err.show(file=out, show_cause=False)\n        output = out.getvalue()\n>       assert \"Usage: deploy [OPTIONS]\" in output\nE       assert 'Usage: deploy [OPTIONS]' in \"Usage:  [OPTIONS]\\nTry ' --help' for help.\\n\\nError: invalid target envi"
+        },
+        {
+          "n": 2,
+          "stage": "ok",
+          "ok": true,
+          "seconds": 21.8,
+          "error": ""
+        }
+      ],
+      "accepted": true,
+      "task_id": "click-exception-show-cause"
+    },
+    {
+      "target": "termui.py::prompt",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 316.07,
+          "error": "[click-prompt-max-attempts] Could not locate target snippet in src/click/termui.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\n    show_default: bool | str = True,\n    err: bool = False,\n    show_choices: bool = True,\n) -> _T: ..."
+        },
+        {
+          "n": 2,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 274.49,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 3,
+          "stage": "nop_feature_passed",
+          "ok": false,
+          "seconds": 96.61,
+          "error": "[click-prompt-max-attempts] These feature tests already PASS without the patch (every feature test must fail before the patch, e.g. pass the new keyword argument explicitly even in 'disabled' tests): ['tests/test_feature_prompt_max_attempts.py::test_prompt_max_attempts_env_var', 'tests/test_feature_prompt_max_attempts.py::test_prompt_max_attempts_env_var_invalid_ignored']"
+        },
+        {
+          "n": 4,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 166.3,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 5,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 186.57,
+          "error": "[click-prompt-max-attempts] Could not locate target snippet in src/click/termui.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\n@t.overload\ndef prompt(\n    text: str,\n    default: _T | None = None,\n    hide_input: bool = False,\n    confirmation_prompt: bool | str = False,\n    type: ParamType | t.Any | None = None,\n    value_proc: t.Callable[[str], _T] | None = None,\n    prompt_suffix: str = \": \",\n    show_default: bool | str = True,\n    err: bool = False,\n    show_choices: bool = True,\n) -> _T: ..."
+        }
+      ],
+      "accepted": false,
+      "task_id": null
+    },
+    {
+      "target": "formatting.py::measure_table",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 291.12,
+          "error": "[click-formatting-multiline-table-support] Could not locate target snippet in src/click/formatting.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\ndef iter_rows(\n    rows: cabc.Iterable[tuple[str, ...]], col_count: int\n) -> cabc.Iterator[tuple[str, ...]]:\n    for row in rows:\n        row = tuple(row)\n        yield row + (\"\",) * (col_count - len(row))"
+        },
+        {
+          "n": 2,
+          "stage": "novelty",
+          "ok": false,
+          "seconds": 96.7,
+          "error": "These symbols already exist upstream: ['iter_rows']. Choose different, more specific names."
+        },
+        {
+          "n": 3,
+          "stage": "ok",
+          "ok": true,
+          "seconds": 34.07,
+          "error": ""
+        }
+      ],
+      "accepted": true,
+      "task_id": "click-formatting-multiline-table-support"
+    },
+    {
+      "target": "testing.py::Result.output",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 343.23,
+          "error": "`novel_symbols` must be a non-empty list of identifiers."
+        },
+        {
+          "n": 2,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 192.83,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 3,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 32.13,
+          "error": "[click-cli-runner-output-scrubbers] Could not locate target snippet in src/click/testing.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\n        mix_stderr: bool = True,\n    ) -> None:\n        self.charset = charset\n        self.env = {} if env is None else dict(env)\n        self.echo_stdin = echo_stdin\n        self.mix_stderr = mix_stderr"
+        },
+        {
+          "n": 4,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 256.12,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 5,
+          "stage": "oracle_feature",
+          "ok": false,
+          "seconds": 46.49,
+          "error": "[click-cli-runner-output-scrubbers] Oracle feature tests failed:\n\n==================================== ERRORS ====================================\n______ ERROR collecting tests/test_feature_cli_runner_output_scrubbers.py ______\n/home/agent/workspace/.venv/lib/python3.14/site-packages/_pytest/python.py:528: in importtestmodule\n    mod = import_path(\n/home/agent/workspace/.venv/lib/python3.14/site-packages/_pytest/pathlib.py:640: in import_path\n    importlib.import_module(module_name)\n/usr/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n/home/agent/workspace/.venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:176: in exec_module\n    source_hash, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/agent/workspace/.venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:339: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/lib/python3.14/ast.py:46: in parse\n    return compile(source, filename, mode, flags,\nE     File \"/tmp/synth_cli-runner-output-scrubbers_oerxumoz/repo/tes"
+        }
+      ],
+      "accepted": false,
+      "task_id": null
+    },
+    {
+      "target": "types.py::Choice.to_info_dict",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 239.48,
+          "error": "[click-choice-aliases] Could not locate target snippet in src/click/types.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\n    def __init__(\n        self, choices: Sequence[_ValueT_co], case_sensitive: bool = True\n    ) -> None:\n        self.choices = choices\n        self.case_sensitive = case_sensitive"
+        },
+        {
+          "n": 2,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 160.61,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 3,
+          "stage": "novelty",
+          "ok": false,
+          "seconds": 31.37,
+          "error": "These symbols already exist upstream: ['normalize_choice']. Choose different, more specific names."
+        },
+        {
+          "n": 4,
+          "stage": "oracle_feature",
+          "ok": false,
+          "seconds": 76.25,
+          "error": "[click-choice-resolve-and-info-list] Oracle feature tests failed:\n...F                                                                     [100%]\n=================================== FAILURES ===================================\n____________________ test_choice_to_info_dict_returns_list _____________________\n\n    def test_choice_to_info_dict_returns_list():\n        choice_tuple = click.Choice((\"a\", \"b\", \"c\"))\n        info = choice_tuple.to_info_dict()\n        assert type(info[\"choices\"]) is list\n        assert info[\"choices\"] == [\"a\", \"b\", \"c\"]\n        assert info[\"case_sensitive\"] is True\n>       assert info[\"param_type\"] == \"choice\"\nE       AssertionError: assert 'Choice' == 'choice'\nE         \nE         - choice\nE         ? ^\nE         + Choice\nE         ? ^\n\ntests/test_feature_choice_resolve_and_info_list.py:41: AssertionError\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_sensitive\nPASSED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_case_insensitive\nPASSED tests/test_feature_choice_resolve_and_info_list.py::test_choice_resolve_non_string\nFAILED tests/test_feature_choice_resolve_and_info_list.py::test_choice_to_info_dict_returns_list\n1 failed, 3 passed in 0.02s"
+        },
+        {
+          "n": 5,
+          "stage": "ok",
+          "ok": true,
+          "seconds": 18.88,
+          "error": ""
+        }
+      ],
+      "accepted": true,
+      "task_id": "click-choice-resolve-and-info-list"
+    },
+    {
+      "target": "decorators.py::help_option",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 217.65,
+          "error": "[click-help-option-sections] Could not locate target snippet in src/click/core.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\nclass Context:\n    \"\"\"The context is a special internal object that holds state on"
+        },
+        {
+          "n": 2,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 23.07,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 3,
+          "stage": "nop_feature_passed",
+          "ok": false,
+          "seconds": 65.1,
+          "error": "[click-help-option-sections] These feature tests already PASS without the patch (every feature test must fail before the patch, e.g. pass the new keyword argument explicitly even in 'disabled' tests): ['tests/test_feature_help_option_sections.py::test_help_option_default_unchanged']"
+        },
+        {
+          "n": 4,
+          "stage": "ok",
+          "ok": true,
+          "seconds": 69.26,
+          "error": ""
+        }
+      ],
+      "accepted": true,
+      "task_id": "click-help-option-sections"
+    },
+    {
+      "target": "core.py::Context.with_resource",
+      "model": "gemini-3.8-flash",
+      "attempts": [
+        {
+          "n": 1,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 231.58,
+          "error": "`novel_symbols` must be a non-empty list of identifiers."
+        },
+        {
+          "n": 2,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 29.75,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 3,
+          "stage": "snippet",
+          "ok": false,
+          "seconds": 64.06,
+          "error": "[click-context-named-scoped-resources] Could not locate target snippet in src/click/core.py. old_snippet must be copied VERBATIM (whitespace and indentation included) from the file. Snippet was:\n        # The stack of resources that will be cleaned up when the\n        # context is popped.\n        self._exit_stack = ExitStack()"
+        },
+        {
+          "n": 4,
+          "stage": "schema",
+          "ok": false,
+          "seconds": 122.65,
+          "error": "Missing keys in JSON: ['test_code']"
+        },
+        {
+          "n": 5,
+          "stage": "ok",
+          "ok": true,
+          "seconds": 35.71,
+          "error": ""
+        }
+      ],
+      "accepted": true,
+      "task_id": "click-context-named-scoped-resources"
+    }
+  ]
+}

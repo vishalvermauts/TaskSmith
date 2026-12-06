@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "llm_tasks/click-result-get-output"
+    },
+    "trial_name": "click-result-get-output__Y5UhxQy",
+    "trials_dir": "llm_hj/click-result-get-output_nop/2026-12-05__12-16-29",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "871a1a27-acea-4649-b87e-06c74a5b434a"
+}

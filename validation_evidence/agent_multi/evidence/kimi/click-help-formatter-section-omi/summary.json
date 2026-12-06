@@ -1,0 +1,10 @@
+{
+  "model": "kimi",
+  "task": "click-help-formatter-section-omi",
+  "reward": 1.0,
+  "minutes": 4.5,
+  "tests_passed": 5,
+  "tests_total": 5,
+  "hint": "",
+  "finished_at": "2026-12-06 05:06:38 UTC"
+}

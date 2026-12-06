@@ -1,0 +1,72 @@
+/app/tests/conftest.py
+........................................................................ [ 66%]
+.....................................                                    [100%]
+109 passed in 0.14s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: ../tests/pytest.ini
+plugins: json-ctrf-0.3.5
+collected 19 items
+
+tests/test_feature_exception_show_cause.py ........F.F........           [100%]
+
+=================================== FAILURES ===================================
+_______________ test_click_exception_show_cause_suppress_context _______________
+
+    def test_click_exception_show_cause_suppress_context():
+        out = io.StringIO()
+        try:
+            try:
+                raise ValueError("original error")
+            except ValueError:
+                raise click.ClickException("suppressed") from None
+        except click.ClickException as exc:
+            exc.show(file=out, show_cause=True)
+>       assert out.getvalue() == "Error: suppressed\n"
+E       AssertionError: assert 'Error: suppr...ginal error\n' == 'Error: suppressed\n'
+E         
+E           Error: suppressed
+E         + Caused by: ValueError: original error
+
+tests/test_feature_exception_show_cause.py:46: AssertionError
+_______________ test_click_exception_show_cause_cycle_detection ________________
+
+    def test_click_exception_show_cause_cycle_detection():
+        out = io.StringIO()
+        e1 = click.ClickException("e1")
+        e2 = click.ClickException("e2")
+        e1.__cause__ = e2
+        e2.__cause__ = e1
+    
+        e1.show(file=out, show_cause=True)
+>       assert out.getvalue() == "Error: e1\nCaused by: ClickException: e2\n"
+E       AssertionError: assert 'Error: e1\nC...ception: e1\n' == 'Error: e1\nC...ception: e2\n'
+E         
+E           Error: e1
+E           Caused by: ClickException: e2
+E         + Caused by: ClickException: e1
+
+tests/test_feature_exception_show_cause.py:74: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_disabled
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_enabled
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_empty_message
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[true]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[1]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[None]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[invalid3]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error[0]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_chain_ordering
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_enabled_with_context
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_disabled
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[true]
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[1]
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[None]
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[invalid3]
+PASSED tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error[0]
+PASSED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_implicit_context
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_suppress_context
+FAILED tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_cycle_detection
+========================= 2 failed, 17 passed in 0.05s =========================

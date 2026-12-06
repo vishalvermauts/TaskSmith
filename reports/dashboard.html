@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskSmith results</title>
+<style>
+:root{
+  --bg:#fafafa;--card:#fff;--raised:#f4f4f5;--line:rgba(23,23,23,.1);--line2:rgba(23,23,23,.06);
+  --t1:#171717;--t2:#525252;--t3:#737373;--accent:#0f766e;--accent-t:#fff;
+  --ease:cubic-bezier(.22,1,.36,1)
+}
+:root[data-theme=dark]{
+  --bg:#141415;--card:#19191b;--raised:#232325;--line:rgba(237,237,237,.1);--line2:rgba(237,237,237,.06);
+  --t1:#ededed;--t2:#a1a1a6;--t3:#85858b;--accent:#2dd4bf;--accent-t:#06201c;color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--t1);font:14px/20px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.mono,.num{font-family:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+header.top{display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid var(--line)}
+.brand{font-size:16px;font-weight:500;line-height:1}
+.meta{font-size:12px;line-height:16px;color:var(--t3)}
+header.top .right{display:flex;align-items:center;gap:16px}
+.theme{display:inline-flex;gap:2px;padding:2px;background:var(--raised);border-radius:8px}
+.theme button{all:unset;cursor:pointer;height:24px;padding:0 10px;border-radius:6px;font-size:12px;color:var(--t2)}
+.theme button:hover{color:var(--t1)}
+.theme button[aria-pressed=true]{background:var(--card);color:var(--t1);box-shadow:0 0 0 1px var(--line2)}
+.theme button:focus-visible,.tabs button:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:0 0 24px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;height:44px;display:inline-flex;align-items:center;color:var(--t3);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button:hover{color:var(--t1)}
+.tabs button[aria-selected=true]{color:var(--t1);border-bottom-color:var(--t1)}
+.tabpane[hidden]{display:none}
+h1{font-size:28px;line-height:32px;font-weight:500;margin:40px 0 8px}
+.lede{color:var(--t2);margin:0 0 32px;max-width:640px}
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:24px}
+.seg{display:inline-flex;gap:2px;padding:4px;background:var(--raised);border-radius:8px}
+.seg button{all:unset;cursor:pointer;height:28px;padding:0 12px;border-radius:4px;color:var(--t2);display:inline-flex;align-items:center;gap:8px;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg button:hover{color:var(--t1)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--t1);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--line2)}
+.seg button:focus-visible,select:focus-visible,.row:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+.seg .c{font-size:12px;color:var(--t3)}
+select{height:36px;padding:0 32px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--t1);font:inherit;cursor:pointer}
+label.f{font-size:12px;line-height:16px;color:var(--t3);margin-right:8px}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:40px}
+.fig{padding:20px 24px}.fig+.fig{border-left:1px solid var(--line)}
+.fig .n{font-size:28px;line-height:32px;font-weight:500;white-space:nowrap}
+.fig .l{font-size:12px;line-height:16px;color:var(--t3);margin-top:4px}
+h2{font-size:16px;line-height:24px;font-weight:500;margin:0 0 4px}
+.sub{color:var(--t3);font-size:13px;margin:0 0 16px;max-width:680px}
+section{margin-bottom:48px}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid{width:100%;border-collapse:collapse}
+.grid th{font-size:12px;line-height:16px;font-weight:400;color:var(--t3);text-align:left;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.grid tr{background:var(--card)}
+.grid td:first-child{white-space:nowrap}
+.stick th:first-child,.stick td:first-child{position:sticky;left:0;background:inherit;z-index:1}
+.stick tr.row:hover,.stick tr.row:hover td:first-child{background:var(--raised)}
+.grid td{padding:0 12px;height:44px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.grid tr:last-child td{border-bottom:0}
+.wrapth th{white-space:normal;vertical-align:bottom}.wrapth td{padding:0 10px}.wrapth td:first-child{white-space:normal}
+@media (max-width:720px){.wrapth th,.wrapth td{padding-left:3px;padding-right:3px}}
+.row{cursor:pointer}.row:hover{background:var(--raised)}
+.tname{font-weight:500;white-space:nowrap}.tier{font-size:12px;color:var(--t3);margin-left:8px;font-weight:400}
+.tier.easy,.tier.medium,.tier.hard{color:var(--t2)}
+.dots{display:inline-flex;flex-wrap:wrap;max-width:70px;gap:3px;vertical-align:middle}
+.dot{width:7px;height:7px;border-radius:50%;border:1px solid var(--t3);box-sizing:border-box}
+.dot.on{background:var(--accent);border-color:var(--accent)}
+.cellv{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.cellv .x{font-size:12px;color:var(--t3);min-width:28px}
+.none{color:var(--t3)}
+.empty{padding:24px 16px !important;height:auto !important}
+.detail,.detail td{background:var(--bg)}.detail td{height:auto;padding:16px 16px 20px;white-space:normal !important}.detail td:first-child{position:static !important}
+.detail p{margin:0 0 16px;color:var(--t2);max-width:720px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px 24px;margin:0}
+dt{font-size:12px;line-height:16px;color:var(--t3)}dd{margin:2px 0 0}
+.kh{font-size:12px;line-height:16px;color:var(--t3);font-weight:400;margin:20px 0 8px}
+.fbox{border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.fail{padding:12px 16px}.fail+.fail{border-top:1px solid var(--line2)}
+.fh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:13px;line-height:20px}
+.fh span:first-child{font-weight:500}
+.fail .mono{font-size:12px;line-height:16px;color:var(--t2);word-break:break-all;margin-top:4px}
+.trj{font-size:12px;line-height:16px;color:var(--t3);margin-top:8px;word-break:break-all}
+.bar{display:inline-block;width:96px;height:4px;border-radius:2px;background:var(--raised);vertical-align:middle;margin-right:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--t1)}
+.sq td,.sq th{text-align:center;padding:0 8px;height:32px;font-size:12px}
+.sq td:first-child,.sq th:first-child{text-align:left}
+.sq .d{color:var(--accent);font-weight:500}.sq .z{color:var(--t3)}
+.note{font-size:12px;line-height:16px;color:var(--t3);margin:12px 0 0;max-width:720px}
+.foot{color:var(--t3);font-size:12px;line-height:16px;padding:24px 0 48px;border-top:1px solid var(--line);max-width:720px}
+@media (max-width:900px){.hide-s{display:none}}
+@media (max-width:720px){h1{font-size:22px;line-height:28px;margin-top:24px}.fig{padding:16px}.fig .n{font-size:22px;line-height:28px}.wrap{padding:0 16px}.figures{grid-template-columns:1fr 1fr}.fig:nth-child(3){border-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}.controls{gap:12px}.seg{max-width:100%;overflow-x:auto}.meta{display:none}select{width:100%}.controls>div{max-width:100%}}
+</style></head><body>
+<div class="wrap">
+<header class="top"><div class="brand">TaskSmith</div><div class="right"><div class="meta mono">updated <span id="gen"></span></div><span class="theme" id="theme" role="group" aria-label="Theme"><button type="button" data-t="system">System</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></span></div></header>
+<h1>Which models solve which tasks</h1>
+<p class="lede" id="lede"></p>
+<div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-p="results">Results</button><button type="button" role="tab" data-p="models">Models</button><button type="button" role="tab" data-p="quality">Task quality</button></div>
+<div class="controls">
+ <div><span class="f" style="font-size:12px;line-height:16px;color:var(--t3);margin-right:8px">Difficulty</span><span class="seg" id="diffs" role="group" aria-label="Difficulty"></span></div>
+ <div><label class="f" for="model">Model</label><select id="model"></select></div>
+</div>
+<div class="figures" id="figs"></div>
+<div class="tabpane" data-p="results">
+<section><h2>Results</h2><p class="sub">Filled dot = test passed. Select a row for details and why each failed run failed. Details also show the estimated cost of the task.</p><div class="panel"><table class="grid stick" id="grid"></table></div></section>
+<section><h2 id="exph">Expert task</h2><p class="sub" id="expsub"></p><div class="panel"><table class="grid wrapth" id="expert"></table></div>
+<p class="note" id="expnote"></p></section>
+</div>
+<div class="tabpane" data-p="models" hidden>
+<section><h2>Cost and usage</h2><p class="sub" id="usesub"></p>
+<div class="figures" id="usefigs" style="margin-bottom:16px"></div>
+<div class="panel"><table class="grid wrapth" id="cost"></table></div>
+<p class="note" id="costnote"></p></section>
+<section><h2>Run health</h2><p class="sub" id="healthsub"></p><div class="panel"><table class="grid" id="health"></table></div>
+<p class="note" id="healthnote"></p></section>
+<section><h2>Models</h2><p class="sub" id="boardsub"></p><div class="panel"><table class="grid" id="board"></table></div></section>
+<section><h2>Efficiency</h2><p class="sub" id="effsub"></p><div class="panel"><table class="grid" id="eff"></table></div></section>
+<section><h2>Models by difficulty</h2><p class="sub">Fully solved runs out of finished runs, per difficulty tier. Timed-out runs are not counted. Task counts are in the column headings.</p><div class="panel"><table class="grid" id="mxd"></table></div></section>
+</div>
+<div class="tabpane" data-p="quality" hidden>
+<section><h2>Pipeline</h2><p class="sub">Task generation runs: targets tried, tasks accepted, accepted on the first attempt, and the gates that rejected attempts.</p><div class="panel"><table class="grid" id="funnel"></table></div>
+<p class="note" id="funnelnote"></p></section>
+<section><h2>Task isolation</h2><p class="sub">Share of a task's tests that pass with another task's reference solution. The diagonal is each task with its own solution. Everything else should be 0%, so no task can be passed by an unrelated change.</p><div class="panel"><table class="grid sq" id="matrix"></table></div></section>
+<section><h2>Task checks</h2><p class="sub">Harbor checks: the do-nothing run (nop) should score 0 and the reference solution (oracle) should score 1. Shows pending until the validation results exist.</p><div class="panel"><table class="grid" id="checks"></table></div></section>
+</div>
+<div class="foot" id="foot"></div>
+</div>
+<script>
+const D = {"generated": "2026-12-06 12:04 UTC", "models": ["ergo", "gemini_low", "kimi", "sonnet"], "tasks": [{"id": "click-choice-resolve-and-info-list", "short": "choice-resolve-and-info-list", "description": "Add a resolve_choice method to click.Choice to allow programmatic lookup and resolution of choice values without raising exceptions, and ensure to_info_dict always returns choices as a standard list.", "subsystem": "types", "set": "hard_tasks", "requested": "hard", "tests": 4, "stable": true, "anti_cheat": true, "cheats_blocked": 5, "cheats_total": 5, "kill_before": null, "kill_after": null, "harbor": {"nop": "0.0", "oracle": "1.0"}}, {"id": "click-context-named-scoped-resources", "short": "context-named-scoped-resources", "description": "Add named resource registration, hierarchical scoping ('context', 'parent', 'root'), deduplication, and resource retrieval via get_resource and has_resource.", "subsystem": "core", "set": "hard_tasks", "requested": "hard", "tests": 5, "stable": true, "anti_cheat": true, "cheats_blocked": 5, "cheats_total": 5, "kill_before": null, "kill_after": null, "harbor": {"nop": "0.0", "oracle": "1.0"}}, {"id": "click-exception-show-cause", "short": "exception-show-cause", "description": "Allow ClickException.show and UsageError.show to optionally display chained exception causes with cycle detection.", "subsystem": "exceptions", "set": "hard_tasks", "requested": "hard", "tests": 11, "stable": true, "anti_cheat": true, "cheats_blocked": 5, "cheats_total": 5, "kill_before": null, "kill_after": null, "harbor": {"nop": "0.0", "oracle": "1.0"}}, {"id": "click-formatting-multiline-table-support", "short": "formatting-multiline-table-support", "description": "Adds an opt-in multiline parameter to measure_table and introduces expand_table_rows to measure line-by-line cell widths and expand multiline table cells into aligned sub-rows.", "subsystem": "formatting", "set": "hard_tasks", "requested": "hard", "tests": 6, "stable": true, "anti_cheat": true, "cheats_blocked": 5, "cheats_total": 5, "kill_before": null, "kill_after": null, "harbor": {"nop": "0.0", "oracle": "1.0"}}, {"id": "click-help-option-sections", "short": "help-option-sections", "description": "Allow help_option to specify which help sections (usage, help_text, options, commands, epilog) are displayed when showing help.", "subsystem": "decorators", "set": "hard_tasks", "requested": "hard", "tests": 6, "stable": true, "anti_cheat": true, "cheats_blocked": 5, "cheats_total": 5, "kill_before": null, "kill_after": null, "harbor": {"nop": "0.0", "oracle": "1.0"}}, {"id": "click-context-invoke-return-context", "short": "context-invoke-return-context", "description": "Allow Context.invoke to optionally return the invocation context alongside the callback result.", "subsystem": "core", "set": "llm_tasks", "requested": "standard", "tests": 5, "stable": true, "anti_cheat": true, "cheats_blocked": 5, "cheats_total": 5, "kill_before": null, "kill_after": null, "harbor": {"nop": "0.0", "oracle": "1.0"}}, {"id": "click-get-app-dir-ensure-exists", "short": "get-app-dir-ensure-exists", "description": "Add an optional ensure_exists boolean parameter to click.get_app_dir to automatically create the application directory if it does not exist.", "subsystem": "utils", "set": "llm_tasks", "requested": "standard", "tests": 7, "stable": true, "anti_cheat": true, "cheats_blocked": 5, "cheats_total": 5, "kill_before": null, "kill_after": null, "harbor": {"nop": "0.0", "oracle": "1.0"}}, {"id": "click-help-formatter-section-omit-empty", "short": "help-formatter-section-omit-empty", "description": "Allows HelpFormatter.section to omit the section heading and preceding paragraph if no content was written inside the context block.", "subsystem": "formatting", "set": "llm_tasks", "requested": "standard", "tests": 5, "stable": true, "anti_cheat": true, "cheats_blocked": 5, "cheats_total": 5, "kill_before": null, "kill_after": null, "harbor": {"nop": "0.0", "oracle": "1.0"}}, {"id": "click-no-such-command-cutoff", "short": "no-such-command-cutoff", "description": "Allow configuring the similarity cutoff threshold for close command suggestions in NoSuchCommand.", "subsystem": "exceptions", "set": "llm_tasks", "requested": "standard", "tests": 6, "stable": true, "anti_cheat": true, "cheats_blocked": 5, "cheats_total": 5, "kill_before": null, "kill_after": null, "harbor": {"nop": "0.0", "oracle": "1.0"}}, {"id": "click-result-get-output", "short": "result-get-output", "description": "Add a get_output method to Result in click.testing allowing opt-in ANSI code stripping and configurable byte decode error handling.", "subsystem": "testing", "set": "llm_tasks", "requested": "standard", "tests": 4, "stable": true, "anti_cheat": true, "cheats_blocked": 5, "cheats_total": 5, "kill_before": null, "kill_after": null, "harbor": {"nop": "0.0", "oracle": "1.0"}}], "results": [{"model": "sonnet", "task": "click-choice-resolve-and-info-list", "reward": 1.0, "minutes": 4.8, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 04:34:09 UTC", "exception": null, "tokens_in": 252119, "tokens_out": 4899, "steps": 23, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/sonnet/click-choice-resolve-and-info-li/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "ergo", "task": "click-choice-resolve-and-info-list", "reward": 1.0, "minutes": 6.0, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 04:34:29 UTC", "exception": null, "tokens_in": 224138, "tokens_out": 11131, "steps": 15, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/ergo/click-choice-resolve-and-info-li/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "kimi", "task": "click-choice-resolve-and-info-list", "reward": 1.0, "minutes": 6.2, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 04:35:21 UTC", "exception": null, "tokens_in": 322810, "tokens_out": 7683, "steps": 24, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/kimi/click-choice-resolve-and-info-li/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "sonnet", "task": "click-context-invoke-return-context", "reward": 1.0, "minutes": 3.0, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:36:21 UTC", "exception": null, "tokens_in": 162862, "tokens_out": 5976, "steps": 17, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/sonnet/click-context-invoke-return-cont/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "ergo", "task": "click-context-invoke-return-context", "reward": 1.0, "minutes": 3.3, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:38:41 UTC", "exception": null, "tokens_in": 258930, "tokens_out": 20573, "steps": 18, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/ergo/click-context-invoke-return-cont/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "sonnet", "task": "click-context-named-scoped-resources", "reward": 1.0, "minutes": 2.9, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:40:01 UTC", "exception": null, "tokens_in": 336779, "tokens_out": 7888, "steps": 30, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/sonnet/click-context-named-scoped-resou/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "kimi", "task": "click-context-invoke-return-context", "reward": 1.0, "minutes": 5.9, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:41:21 UTC", "exception": null, "tokens_in": 423544, "tokens_out": 11122, "steps": 29, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/kimi/click-context-invoke-return-cont/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "ergo", "task": "click-context-named-scoped-resources", "reward": 1.0, "minutes": 4.1, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:42:41 UTC", "exception": null, "tokens_in": 431634, "tokens_out": 23435, "steps": 20, "gateway_errors": 4, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/ergo/click-context-named-scoped-resou/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "kimi", "task": "click-context-named-scoped-resources", "reward": 1.0, "minutes": 4.1, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:45:42 UTC", "exception": null, "tokens_in": 325665, "tokens_out": 7483, "steps": 29, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/kimi/click-context-named-scoped-resou/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "sonnet", "task": "click-exception-show-cause", "reward": 1.0, "minutes": 5.3, "tests_passed": 11, "tests_total": 11, "hint": "", "finished_at": "2026-12-06 04:45:42 UTC", "exception": null, "tokens_in": 215687, "tokens_out": 4916, "steps": 17, "gateway_errors": 5, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/sonnet/click-exception-show-cause/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "sonnet", "task": "click-formatting-multiline-table-support", "reward": 1.0, "minutes": 2.2, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 04:48:02 UTC", "exception": null, "tokens_in": 122638, "tokens_out": 4296, "steps": 13, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/sonnet/click-formatting-multiline-table/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "ergo", "task": "click-exception-show-cause", "reward": 1.0, "minutes": 6.1, "tests_passed": 11, "tests_total": 11, "hint": "", "finished_at": "2026-12-06 04:48:22 UTC", "exception": null, "tokens_in": 329148, "tokens_out": 40982, "steps": 21, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/ergo/click-exception-show-cause/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "sonnet", "task": "click-get-app-dir-ensure-exists", "reward": 1.0, "minutes": 2.6, "tests_passed": 7, "tests_total": 7, "hint": "", "finished_at": "2026-12-06 04:50:43 UTC", "exception": null, "tokens_in": 155244, "tokens_out": 4742, "steps": 21, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/sonnet/click-get-app-dir-ensure-exists/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "kimi", "task": "click-exception-show-cause", "reward": 1.0, "minutes": 6.2, "tests_passed": 11, "tests_total": 11, "hint": "", "finished_at": "2026-12-06 04:51:43 UTC", "exception": null, "tokens_in": 510443, "tokens_out": 14396, "steps": 27, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/kimi/click-exception-show-cause/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "ergo", "task": "click-formatting-multiline-table-support", "reward": 1.0, "minutes": 4.0, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 04:52:54 UTC", "exception": null, "tokens_in": 285427, "tokens_out": 18420, "steps": 20, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/ergo/click-formatting-multiline-table/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "sonnet", "task": "click-help-formatter-section-omit-empty", "reward": 1.0, "minutes": 2.4, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 04:53:14 UTC", "exception": null, "tokens_in": 152927, "tokens_out": 4400, "steps": 17, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/sonnet/click-help-formatter-section-omi/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "ergo", "task": "click-get-app-dir-ensure-exists", "reward": 1.0, "minutes": 2.8, "tests_passed": 7, "tests_total": 7, "hint": "", "finished_at": "2026-12-06 04:55:34 UTC", "exception": null, "tokens_in": 98269, "tokens_out": 5881, "steps": 12, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/ergo/click-get-app-dir-ensure-exists/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "kimi", "task": "click-formatting-multiline-table-support", "reward": 1.0, "minutes": 5.1, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 04:56:34 UTC", "exception": null, "tokens_in": 363254, "tokens_out": 11110, "steps": 23, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/kimi/click-formatting-multiline-table/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "sonnet", "task": "click-help-option-sections", "reward": 1.0, "minutes": 3.8, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 04:56:34 UTC", "exception": null, "tokens_in": 290200, "tokens_out": 6220, "steps": 25, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/sonnet/click-help-option-sections/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "ergo", "task": "click-help-formatter-section-omit-empty", "reward": 1.0, "minutes": 4.4, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 05:00:15 UTC", "exception": null, "tokens_in": 216452, "tokens_out": 12836, "steps": 16, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/ergo/click-help-formatter-section-omi/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "kimi", "task": "click-get-app-dir-ensure-exists", "reward": 1.0, "minutes": 4.8, "tests_passed": 7, "tests_total": 7, "hint": "", "finished_at": "2026-12-06 05:01:56 UTC", "exception": null, "tokens_in": 87197, "tokens_out": 4415, "steps": 14, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/kimi/click-get-app-dir-ensure-exists/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "sonnet", "task": "click-no-such-command-cutoff", "reward": 1.0, "minutes": 4.8, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:01:56 UTC", "exception": null, "tokens_in": 90104, "tokens_out": 2538, "steps": 13, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/sonnet/click-no-such-command-cutoff/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "ergo", "task": "click-help-option-sections", "reward": 1.0, "minutes": 4.1, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:04:17 UTC", "exception": null, "tokens_in": 372170, "tokens_out": 23849, "steps": 17, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/ergo/click-help-option-sections/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "sonnet", "task": "click-result-get-output", "reward": 1.0, "minutes": 4.0, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 05:05:58 UTC", "exception": null, "tokens_in": 372520, "tokens_out": 5361, "steps": 31, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/sonnet/click-result-get-output/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "kimi", "task": "click-help-formatter-section-omit-empty", "reward": 1.0, "minutes": 4.5, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 05:06:38 UTC", "exception": null, "tokens_in": 306245, "tokens_out": 7279, "steps": 23, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/kimi/click-help-formatter-section-omi/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "ergo", "task": "click-no-such-command-cutoff", "reward": 1.0, "minutes": 2.9, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:06:58 UTC", "exception": null, "tokens_in": 94281, "tokens_out": 8821, "steps": 10, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/ergo/click-no-such-command-cutoff/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "kimi", "task": "click-help-option-sections", "reward": 1.0, "minutes": 3.1, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:08:59 UTC", "exception": null, "tokens_in": 182238, "tokens_out": 5996, "steps": 21, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/kimi/click-help-option-sections/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "ergo", "task": "click-result-get-output", "reward": 1.0, "minutes": 3.4, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 05:10:59 UTC", "exception": null, "tokens_in": 248886, "tokens_out": 9335, "steps": 15, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/ergo/click-result-get-output/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "kimi", "task": "click-no-such-command-cutoff", "reward": 1.0, "minutes": 2.1, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 05:11:59 UTC", "exception": null, "tokens_in": 75690, "tokens_out": 3917, "steps": 13, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/kimi/click-no-such-command-cutoff/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "kimi", "task": "click-result-get-output", "reward": 1.0, "minutes": 2.6, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 05:14:39 UTC", "exception": null, "tokens_in": 282935, "tokens_out": 8637, "steps": 24, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/kimi/click-result-get-output/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "gemini_low", "task": "click-choice-resolve-and-info-list", "reward": 1.0, "minutes": 3.4, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 05:53:19 UTC", "exception": null, "tokens_in": 295512, "tokens_out": 3854, "steps": 34, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/gemini_low/click-choice-resolve-and-info-li/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "gemini_low", "task": "click-get-app-dir-ensure-exists", "reward": 1.0, "minutes": 3.5, "tests_passed": 7, "tests_total": 7, "hint": "", "finished_at": "2026-12-06 05:53:21 UTC", "exception": null, "tokens_in": 137623, "tokens_out": 3548, "steps": 21, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/gemini_low/click-get-app-dir-ensure-exists/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "gemini_low", "task": "click-help-formatter-section-omit-empty", "reward": 1.0, "minutes": 3.9, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 05:57:21 UTC", "exception": null, "tokens_in": 328862, "tokens_out": 3989, "steps": 33, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/gemini_low/click-help-formatter-section-omi/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "gemini_low", "task": "click-context-invoke-return-context", "reward": 1.0, "minutes": 7.0, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 06:00:22 UTC", "exception": null, "tokens_in": 1596353, "tokens_out": 26771, "steps": 51, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/gemini_low/click-context-invoke-return-cont/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "gemini_low", "task": "click-help-option-sections", "reward": 1.0, "minutes": 4.1, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 06:01:22 UTC", "exception": null, "tokens_in": 369122, "tokens_out": 5870, "steps": 38, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/gemini_low/click-help-option-sections/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "gemini_low", "task": "click-context-named-scoped-resources", "reward": 1.0, "minutes": 3.1, "tests_passed": 5, "tests_total": 5, "hint": "", "finished_at": "2026-12-06 06:03:22 UTC", "exception": null, "tokens_in": 418523, "tokens_out": 5070, "steps": 39, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/gemini_low/click-context-named-scoped-resou/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "gemini_low", "task": "click-no-such-command-cutoff", "reward": 1.0, "minutes": 3.0, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 06:04:40 UTC", "exception": null, "tokens_in": 309955, "tokens_out": 3152, "steps": 37, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/gemini_low/click-no-such-command-cutoff/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "gemini_low", "task": "click-result-get-output", "reward": 1.0, "minutes": 5.1, "tests_passed": 4, "tests_total": 4, "hint": "", "finished_at": "2026-12-06 06:09:42 UTC", "exception": null, "tokens_in": 756694, "tokens_out": 5043, "steps": 54, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/gemini_low/click-result-get-output/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "gemini_low", "task": "click-exception-show-cause", "reward": 1.0, "minutes": 7.2, "tests_passed": 11, "tests_total": 11, "hint": "", "finished_at": "2026-12-06 06:10:42 UTC", "exception": null, "tokens_in": 1257217, "tokens_out": 31915, "steps": 41, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/gemini_low/click-exception-show-cause/mini-swe-agent.trajectory.json", "failure_category": null}, {"model": "gemini_low", "task": "click-formatting-multiline-table-support", "reward": 1.0, "minutes": 3.9, "tests_passed": 6, "tests_total": 6, "hint": "", "finished_at": "2026-12-06 06:14:42 UTC", "exception": null, "tokens_in": 397045, "tokens_out": 3906, "steps": 42, "gateway_errors": 0, "failing_tests": [], "error_lines": [], "trajectory": "validation_evidence/agent_multi/evidence/gemini_low/click-formatting-multiline-table/mini-swe-agent.trajectory.json", "failure_category": null}], "matrix": {"names": ["click-choice-resolve-and-info-list", "click-context-invoke-return-context", "click-context-named-scoped-resources", "click-exception-show-cause", "click-formatting-multiline-table-support", "click-get-app-dir-ensure-exists", "click-help-formatter-section-omit-empty", "click-help-option-sections", "click-no-such-command-cutoff", "click-option-conflicts-with", "click-result-get-output"], "matrix": {"click-choice-resolve-and-info-list": {"click-choice-resolve-and-info-list": 1.0, "click-context-invoke-return-context": 0.0, "click-context-named-scoped-resources": 0.0, "click-exception-show-cause": 0.0, "click-formatting-multiline-table-support": 0.0, "click-get-app-dir-ensure-exists": 0.0, "click-help-formatter-section-omit-empty": 0.0, "click-help-option-sections": 0.0, "click-no-such-command-cutoff": 0.0, "click-option-conflicts-with": 0.0, "click-result-get-output": 0.0}, "click-context-invoke-return-context": {"click-choice-resolve-and-info-list": 0.0, "click-context-invoke-return-context": 1.0, "click-context-named-scoped-resources": 0.0, "click-exception-show-cause": 0.0, "click-formatting-multiline-table-support": 0.0, "click-get-app-dir-ensure-exists": 0.0, "click-help-formatter-section-omit-empty": 0.0, "click-help-option-sections": 0.0, "click-no-such-command-cutoff": 0.0, "click-option-conflicts-with": 0.0, "click-result-get-output": 0.0}, "click-context-named-scoped-resources": {"click-choice-resolve-and-info-list": 0.0, "click-context-invoke-return-context": 0.0, "click-context-named-scoped-resources": 1.0, "click-exception-show-cause": 0.0, "click-formatting-multiline-table-support": 0.0, "click-get-app-dir-ensure-exists": 0.0, "click-help-formatter-section-omit-empty": 0.0, "click-help-option-sections": 0.0, "click-no-such-command-cutoff": 0.0, "click-option-conflicts-with": 0.0, "click-result-get-output": 0.0}, "click-exception-show-cause": {"click-choice-resolve-and-info-list": 0.0, "click-context-invoke-return-context": 0.0, "click-context-named-scoped-resources": 0.0, "click-exception-show-cause": 1.0, "click-formatting-multiline-table-support": 0.0, "click-get-app-dir-ensure-exists": 0.0, "click-help-formatter-section-omit-empty": 0.0, "click-help-option-sections": 0.0, "click-no-such-command-cutoff": 0.0, "click-option-conflicts-with": 0.0, "click-result-get-output": 0.0}, "click-formatting-multiline-table-support": {"click-choice-resolve-and-info-list": 0.0, "click-context-invoke-return-context": 0.0, "click-context-named-scoped-resources": 0.0, "click-exception-show-cause": 0.0, "click-formatting-multiline-table-support": 1.0, "click-get-app-dir-ensure-exists": 0.0, "click-help-formatter-section-omit-empty": 0.0, "click-help-option-sections": 0.0, "click-no-such-command-cutoff": 0.0, "click-option-conflicts-with": 0.0, "click-result-get-output": 0.0}, "click-get-app-dir-ensure-exists": {"click-choice-resolve-and-info-list": 0.0, "click-context-invoke-return-context": 0.0, "click-context-named-scoped-resources": 0.0, "click-exception-show-cause": 0.0, "click-formatting-multiline-table-support": 0.0, "click-get-app-dir-ensure-exists": 1.0, "click-help-formatter-section-omit-empty": 0.0, "click-help-option-sections": 0.0, "click-no-such-command-cutoff": 0.0, "click-option-conflicts-with": 0.0, "click-result-get-output": 0.0}, "click-help-formatter-section-omit-empty": {"click-choice-resolve-and-info-list": 0.0, "click-context-invoke-return-context": 0.0, "click-context-named-scoped-resources": 0.0, "click-exception-show-cause": 0.0, "click-formatting-multiline-table-support": 0.0, "click-get-app-dir-ensure-exists": 0.0, "click-help-formatter-section-omit-empty": 1.0, "click-help-option-sections": 0.0, "click-no-such-command-cutoff": 0.0, "click-option-conflicts-with": 0.0, "click-result-get-output": 0.0}, "click-help-option-sections": {"click-choice-resolve-and-info-list": 0.0, "click-context-invoke-return-context": 0.0, "click-context-named-scoped-resources": 0.0, "click-exception-show-cause": 0.0, "click-formatting-multiline-table-support": 0.0, "click-get-app-dir-ensure-exists": 0.0, "click-help-formatter-section-omit-empty": 0.0, "click-help-option-sections": 1.0, "click-no-such-command-cutoff": 0.0, "click-option-conflicts-with": 0.0, "click-result-get-output": 0.0}, "click-no-such-command-cutoff": {"click-choice-resolve-and-info-list": 0.0, "click-context-invoke-return-context": 0.0, "click-context-named-scoped-resources": 0.0, "click-exception-show-cause": 0.0, "click-formatting-multiline-table-support": 0.0, "click-get-app-dir-ensure-exists": 0.0, "click-help-formatter-section-omit-empty": 0.0, "click-help-option-sections": 0.0, "click-no-such-command-cutoff": 1.0, "click-option-conflicts-with": 0.0, "click-result-get-output": 0.0}, "click-option-conflicts-with": {"click-choice-resolve-and-info-list": 0.0, "click-context-invoke-return-context": 0.0, "click-context-named-scoped-resources": 0.0, "click-exception-show-cause": 0.0, "click-formatting-multiline-table-support": 0.0, "click-get-app-dir-ensure-exists": 0.0, "click-help-formatter-section-omit-empty": 0.0, "click-help-option-sections": 0.0, "click-no-such-command-cutoff": 0.0, "click-option-conflicts-with": 1.0, "click-result-get-output": 0.0}, "click-result-get-output": {"click-choice-resolve-and-info-list": 0.0, "click-context-invoke-return-context": 0.0, "click-context-named-scoped-resources": 0.0, "click-exception-show-cause": 0.0, "click-formatting-multiline-table-support": 0.0, "click-get-app-dir-ensure-exists": 0.0, "click-help-formatter-section-omit-empty": 0.0, "click-help-option-sections": 0.0, "click-no-such-command-cutoff": 0.0, "click-option-conflicts-with": 0.0, "click-result-get-output": 1.0}}, "problems": [], "ok": true}, "funnel": [{"label": "hard_run/generation_log.json", "model": "gemini-3.8-flash", "targets": 9, "accepted": 5, "repaired": 5, "first_try": 0, "attempts": 39, "gates": [["schema", 14], ["snippet", 11], ["nop_feature_passed", 3]]}, {"label": "llm_run/generation_log.json", "model": "gemini-3.8-flash", "targets": 8, "accepted": 5, "repaired": 3, "first_try": 2, "attempts": 12, "gates": [["oracle_feature", 3], ["llm_error", 3], ["schema", 1]]}], "usage": null};
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const NAMES = {gemini:'Gemini 3.8 Flash', gemini_low:'Gemini 3.8 Flash (low reasoning)', qwen:'Qwen3 Coder Next', kimi:'Kimi K3', ergo:'Ergo 1.0', sonnet:'Sonnet 4.6'};
+const nm = m => NAMES[m] || m;
+const dash = '<span class="none mono">&ndash;</span>';
+const num = (v, d = 0) => v == null ? dash : Number(v).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+const empty = (msg, cols) => `<tr><td class="none empty" colspan="${cols}">${msg}</td></tr>`;
+const lost = r => r && r.exception && r.reward < 1;   // the agent hit the time limit or the API failed: not a model failure
+const usd = v => v == null ? dash : (v > 0 && v < 0.01 ? '&lt;$0.01' : '$' + Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
+const mln = v => v == null ? dash : (v / 1e6).toFixed(2) + 'M';
+const shortDay = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', {month:'short', day:'numeric', timeZone:'UTC'});
+const U = D.usage || null;   // cost and billing data (null when no billing summary exists)
+const expRes = r => r.outcome === 'solved' ? `Solved, ${r.tests_passed}/${r.tests_total}`
+  : (r.outcome === 'timed_out' ? '<span class="none">Timed out, no score</span>' : esc(r.outcome));
+$('gen').textContent = D.generated;
+function setTheme(t){
+  try{ localStorage.setItem('ts-theme', t); }catch(e){}
+  const dark = t==='dark' || (t==='system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.t===t));
+}
+let saved = 'system'; try{ saved = localStorage.getItem('ts-theme') || 'system'; }catch(e){}
+document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{saved=b.dataset.t;setTheme(saved);});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{ if(saved==='system') setTheme('system'); });
+setTheme(saved);
+let tab = 'results';
+function setTab(p){
+  tab = p;
+  document.querySelectorAll('.tabpane').forEach(x=>x.hidden = x.dataset.p!==p);
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.p===p));
+  document.querySelector('.controls').hidden = p==='quality';
+  $('figs').hidden = p==='quality';
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.p));
+$('lede').textContent = `${D.tasks.length} generated feature tasks for pallets/click 8.5.1. Each model ran each task once with the same agent. One dot is one test.`;
+const models = [...new Set([...(D.models||[]), ...D.results.map(r => r.model)])].sort((a,b)=>nm(a).localeCompare(nm(b)));
+const byKey = {}; D.results.forEach(r => byKey[r.model+'|'+r.task] = r);
+
+function tierOf(t){
+  const rs = D.results.filter(r => r.task === t.id && !lost(r));
+  if(!rs.length) return 'unrated';
+  const mean = rs.reduce((a,r)=>a+r.reward,0)/rs.length;
+  if(mean === 1) return 'easy';
+  return mean >= 0.5 ? 'medium' : 'hard';
+}
+D.tasks.forEach(t => t.tier = tierOf(t));
+const tierById = Object.fromEntries(D.tasks.map(t => [t.id, t.tier]));
+
+let diff = 'all', model = 'all', open = null;
+const TIERS = ['all','easy','medium','hard','unrated'];
+const pct = x => Math.round(x*100) + '%';
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+$('model').innerHTML = '<option value="all">All models</option>' + models.map(m=>`<option value="${esc(m)}">${esc(nm(m))}</option>`).join('');
+$('model').onchange = e => { model = e.target.value; draw(); };
+
+function dots(r){
+  if(!r) return dash;
+  if(lost(r)) return '<span class="none mono" title="The agent hit the time limit or the API failed; to be re-run">timed out</span>';
+  const total = r.tests_total, passed = r.tests_passed;
+  if(!total){ return `<span class="cellv"><span class="dots"><span class="dot ${r.reward===1?'on':''}"></span></span><span class="x mono">${Number(r.reward).toFixed(2)}</span></span>`; }
+  let h = ''; for(let i=0;i<total;i++) h += `<span class="dot ${i<passed?'on':''}"></span>`;
+  return `<span class="cellv"><span class="dots">${h}</span><span class="x mono">${passed}/${total}${r.exception?'&dagger;':''}</span></span>`;
+}
+
+function failBlock(r){
+  const score = r.tests_total ? `${r.tests_passed}/${r.tests_total} tests passed` : `reward ${Number(r.reward).toFixed(2)}`;
+  const names = r.failing_tests || [];
+  const body = names.length ? names.map(n=>`<div class="mono">${esc(n)}</div>`).join('')
+    : (r.hint ? `<div class="mono">${esc(r.hint)}</div>` : '<div class="none">No failing test names saved.</div>');
+  const errs = (r.error_lines || []).map(e=>`<div class="mono">${esc(e)}</div>`).join('');
+  return `<div class="fail"><div class="fh"><span>${esc(nm(r.model))}</span><span class="mono">${score}</span><span>${esc(r.failure_category || 'unclassified')}</span></div>
+    ${body}${errs}
+    <div class="trj">Trajectory: ${r.trajectory ? `<span class="mono">${esc(r.trajectory)}</span>` : '<span class="none">not saved</span>'}</div></div>`;
+}
+
+function detail(t, cols){
+  const rs = cols.map(m=>byKey[m+'|'+t.id]).filter(Boolean);
+  const costd = rs.filter(r=>r.est_cost!=null);
+  const estT = costd.reduce((a,r)=>a+r.est_cost,0);
+  const perModel = cols.map(m=>byKey[m+'|'+t.id]).filter(r=>r && r.est_cost!=null)
+    .map(r=>`<div><dt>${esc(nm(r.model))}</dt><dd class="num">${usd(r.est_cost)}</dd></div>`).join('');
+  const bad = rs.filter(r=>r.reward<1);
+  const why = bad.length ? `<h3 class="kh">Why these runs failed</h3><div class="fbox">${bad.map(failBlock).join('')}</div>`
+    : (rs.length ? '<p class="none">Every finished run passed.</p>' : '<p class="none">No finished runs yet.</p>');
+  const harbor = t.harbor ? `${esc(t.harbor.nop)} / ${esc(t.harbor.oracle)}` : '<span class="none">pending</span>';
+  return `<tr class="detail"><td colspan="${cols.length+2}"><p>${esc(t.description)}</p><dl>
+    <div><dt>Subsystem</dt><dd>${esc(t.subsystem||'core')}</dd></div>
+    <div><dt>Tests</dt><dd class="num">${t.tests}</dd></div>
+    <div><dt>Harbor nop / oracle</dt><dd class="mono">${harbor}</dd></div>
+    <div><dt>Mutants killed</dt><dd class="num">${t.kill_after?`${esc(t.kill_before)} &rarr; ${esc(t.kill_after)}`:'&ndash;'}</dd></div>
+    <div><dt>Stable over 3 runs</dt><dd>${t.stable==null?'&ndash;':(t.stable?'Yes':'No')}</dd></div>
+    <div><dt>Cheats blocked</dt><dd class="num">${t.cheats_total?`${t.cheats_blocked}/${t.cheats_total}`:'&ndash;'}</dd></div>
+    <div><dt>Requested difficulty</dt><dd>${cap(t.requested)}</dd></div>
+    <div><dt title="Exact for the 10 tasks (matched to request logs). Expert task: estimate from tokens.">Cost, this task</dt><dd class="num">${costd.length?usd(estT):dash}</dd></div>${perModel}</dl>${why}</td></tr>`;
+}
+
+function draw(){
+  $('diffs').innerHTML = TIERS.map(x=>{
+    const n = x==='all' ? D.tasks.length : D.tasks.filter(t=>t.tier===x).length;
+    return `<button type="button" aria-pressed="${x===diff}" data-d="${x}">${x==='all'?'All':cap(x)}<span class="c mono">${n}</span></button>`; }).join('');
+  document.querySelectorAll('#diffs button').forEach(b=>b.onclick=()=>{diff=b.dataset.d;open=null;draw();});
+
+  const ts = D.tasks.filter(t => diff==='all' || t.tier===diff);
+  const tsIds = new Set(ts.map(t=>t.id));
+  const scope = diff==='all' ? 'All tasks.' : `${cap(diff)} tasks only.`;
+  const cols = model==='all' ? models : [model];
+  const all = D.results.filter(r => tsIds.has(r.task) && cols.includes(r.model));
+  const rs = all.filter(r=>!lost(r)), nlost = all.length - rs.length;
+  const solved = rs.filter(r=>r.reward===1).length;
+  const mean = rs.length ? rs.reduce((a,r)=>a+r.reward,0)/rs.length : null;
+  $('figs').innerHTML = [
+    [ts.length,'tasks shown'],
+    [rs.length ? `${solved} of ${rs.length}` : '&ndash;', nlost ? `runs fully solved (${nlost} timed out, excluded)` : 'runs fully solved'],
+    [mean===null?'&ndash;':pct(mean),'mean reward'],
+    [`${ts.filter(t=>t.stable&&t.anti_cheat).length} of ${ts.length}`,'stable and cheat-proof'],
+  ].map(([n,l])=>`<div class="fig"><div class="n num">${n}</div><div class="l">${l}</div></div>`).join('');
+
+  let h = `<tr><th>Task</th><th class="hide-s">Tests</th>${cols.map(m=>`<th>${esc(nm(m))}</th>`).join('')}</tr>`;
+  ts.forEach(t=>{
+    h += `<tr class="row" tabindex="0" role="button" aria-expanded="${open===t.id}" data-id="${esc(t.id)}">
+      <td><span class="tname">${esc(t.short)}</span><span class="tier ${t.tier}">${t.tier==='unrated'?'not rated':t.tier}</span></td>
+      <td class="num hide-s">${t.tests}</td>${cols.map(m=>`<td>${dots(byKey[m+'|'+t.id])}</td>`).join('')}</tr>`;
+    if(open===t.id) h += detail(t, cols);
+  });
+  $('grid').innerHTML = ts.length ? h : empty('No tasks match this filter.', cols.length+2);
+  document.querySelectorAll('#grid .row').forEach(r=>{
+    const go = ()=>{open = open===r.dataset.id ? null : r.dataset.id; draw();};
+    r.onclick = go; r.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} };
+  });
+
+  // Cost and usage (Models tab). Estimates come from our trial tokens; billed columns cover the whole model on the export
+  if(U){
+    const T = U.team || {};
+    const ours = (U.keys||[]).find(k=>k.alias===U.our_key) || {spend:0, by_day:{}};
+    const others = (U.keys||[]).filter(k=>k.alias!==U.our_key);
+    const othersSpend = others.reduce((a,k)=>a+k.spend,0);
+    const big = others[0];   // keys are sorted by spend, biggest first
+    const dayTxt = Object.keys(ours.by_day).sort().map(d=>`${shortDay(d)} ${usd(ours.by_day[d])}`).join(', ');
+    const trialCost = (U.est_ten_total||0) + (U.est_expert_total||0);
+    $('usefigs').innerHTML = [
+      [usd(ours.spend), `Our key (${esc(U.our_key)}): ${dayTxt || 'no spend'}`],
+      [usd(othersSpend), big ? `Other keys. Largest is ${esc(big.alias)} at ${usd(big.spend)}; may not be ours` : 'Other keys'],
+      [usd(T.spend), 'Team total on the export, all models and keys'],
+      [usd(trialCost), 'Estimated cost of our trials (10 tasks and expert task)'],
+    ].map(([n,l])=>`<div class="fig"><div class="n num">${n}</div><div class="l">${l}</div></div>`).join('');
+    $('usesub').textContent = 'Estimated cost of our runs = (input + output tokens of each run) x that model\'s blended price per million tokens.';
+    const rowsC = models.map(m => {
+      const x = U.models[m] || {}, b = x.billed || null;
+      return `<tr><td class="tname">${esc(nm(m))}</td><td class="num">${usd(x.est_ten)}</td><td class="num">${usd(x.est_expert)}</td>
+        <td class="num">${usd(b && b.spend)}</td><td class="num hide-s">${num(b && b.requests)}</td><td class="num hide-s">${num(b && b.failed)}</td>
+        <td class="num">${num(b && b.prompt)}</td><td class="num hide-s">${num(b && b.completion)}</td>
+        <td class="num">${b && b.cache_share!=null ? pct(b.cache_share) : dash}</td><td class="num hide-s">${num(b && b.per_ok)}</td></tr>`;
+    }).join('');
+    const teamRow = `<tr><td class="tname">All models on the export</td><td class="num">${dash}</td><td class="num">${dash}</td>
+        <td class="num">${usd(T.spend)}</td><td class="num hide-s">${num(T.requests)}</td><td class="num hide-s">${num(T.failed)}</td>
+        <td class="num">${num(T.prompt)}</td><td class="num hide-s">${num(T.completion)}</td>
+        <td class="num">${T.cache_share!=null ? pct(T.cache_share) : dash}</td><td class="num hide-s">${num(T.per_ok)}</td></tr>`;
+    $('cost').innerHTML = '<tr><th>Model</th><th>Est. cost, 10 tasks</th><th>Est. cost, expert task</th><th>Billed spend</th><th class="hide-s">Requests</th><th class="hide-s">Failed</th><th>Prompt tokens</th><th class="hide-s">Completion tokens</th><th>Cache-read share</th><th class="hide-s">Avg prompt per request</th></tr>'
+      + (rowsC || empty('No models in this run yet.', 10)) + teamRow;
+    const prices = models.filter(m=>U.models[m] && U.models[m].per_million!=null)
+      .map(m=>`${nm(m)} $${U.models[m].per_million.toFixed(2)}`).join(', ');
+    const ties = models.filter(m=>U.models[m] && U.models[m].billed)
+      .map(m=>`${nm(m)} ${mln(U.models[m].trial_tokens)} in our trials vs ${mln(U.models[m].billed.total)} billed`).join('; ');
+    $('costnote').textContent = `Blended price per million tokens (spend divided by tokens on ${U.price_date || 'the latest day'}): ${prices}. `
+      + `Token check: ${ties}. Billed columns cover all traffic for that model on the export, not only our trials. `
+      + 'Totals are exact (billing export). Per-trial costs for the 10 tasks are exact: request logs were matched to each trial by time (overlapping trials split by token share). Expert-task runs and unmatched spend are estimates from tokens.';
+  } else {
+    $('usesub').textContent = 'No billing summary found. Run the dashboard with a billing summary file to show costs.';
+    $('cost').innerHTML = '';
+    $('usefigs').innerHTML = '';
+    $('costnote').textContent = '';
+  }
+
+  // Expert task: one task under two agent time limits. Kept out of the 10-task grid and its tier counts.
+  const ex = U && U.expert ? U.expert : null;
+  if(ex){
+    const xr = ex.runs.filter(r => cols.includes(r.model));
+    $('expsub').textContent = `${ex.task}: the same task under a 10-minute and a 30-minute agent limit. A run that hits its limit has no score; that is a time-out, not a model failure.`;
+    $('expert').innerHTML = '<tr><th>Model</th><th>Agent limit</th><th>Result</th><th>Minutes</th><th class="hide-s">Steps</th><th>Input tokens</th><th class="hide-s">Output tokens</th><th>Est. cost</th></tr>'
+      + (xr.length ? xr.map(r=>`<tr><td class="tname">${esc(nm(r.model))}</td><td class="num">${num(r.limit_min)}-minute</td><td>${expRes(r)}</td><td class="num">${num(r.minutes,1)}</td><td class="num hide-s">${num(r.steps)}</td><td class="num">${num(r.input_tokens)}</td><td class="num hide-s">${num(r.output_tokens)}</td><td class="num">${usd(r.est_cost)}</td></tr>`).join('')
+        : empty('No expert runs for these models.', 8));
+    $('expnote').textContent = ex.note || '';
+  } else {
+    $('expert').innerHTML = empty('No expert runs file found.', 8);
+    $('expnote').textContent = '';
+  }
+
+  // Run health: every finished trial, timed-out ones and router (gateway) errors from the agent logs
+  $('healthsub').textContent = scope;
+  const hrows = models.map(m=>{
+    const xs = D.results.filter(x=>x.model===m && tsIds.has(x.task));
+    const known = xs.filter(x=>x.gateway_errors!=null);
+    return {m, n: xs.length, to: xs.filter(x=>x.exception).length, known: known.length,
+      gwT: known.filter(x=>x.gateway_errors>0).length, gwL: known.reduce((a,x)=>a+x.gateway_errors,0)};
+  });
+  $('health').innerHTML = hrows.length ? '<tr><th>Model</th><th>Finished</th><th>Timed out or API error</th><th>Trials with router errors</th><th>Router error lines</th></tr>' +
+    hrows.map(x=>`<tr><td class="tname">${esc(nm(x.m))}${x.n?'':` <span class="tier">${D.results.some(r=>r.model===x.m)?'none in this view':'no finished trial yet'}</span>`}</td><td class="num">${x.n}</td><td class="num">${x.to}</td><td class="num">${x.known?x.gwT:dash}</td><td class="num">${x.known?x.gwL:dash}</td></tr>`).join('')
+    : empty('No models in this run yet.', 5);
+  $('healthnote').textContent = 'Timed out or API error: the agent hit its time limit or the model API failed, so that run has no clean score. Router errors are 502 or rate-limit responses from the model gateway; the agent retries them automatically, so a trial can show router errors and still finish.';
+
+  // Models board (unchanged measures; timed-out runs excluded)
+  const rows = models.map(m=>{
+    const r = D.results.filter(x=>x.model===m && tsIds.has(x.task) && !lost(x));
+    const s = r.filter(x=>x.reward===1).length;
+    const mn = r.length ? r.reduce((a,x)=>a+x.reward,0)/r.length : 0;
+    const ms = r.filter(x=>x.minutes!=null);
+    const tk = r.filter(x=>x.tokens_out!=null);
+    return {m, n:r.length, s, mn, avg: ms.length ? (ms.reduce((a,x)=>a+x.minutes,0)/ms.length).toFixed(1) : null, tot: ms.length ? ms.reduce((a,x)=>a+x.minutes,0).toFixed(0) : null, tok: tk.length ? tk.reduce((a,x)=>a+x.tokens_out,0) : null};
+  }).sort((a,b)=>b.mn-a.mn);
+  $('boardsub').textContent = scope + ' Timed-out runs are not counted.';
+  $('board').innerHTML = rows.length ? '<tr><th>Model</th><th>Runs</th><th>Fully solved</th><th>Mean reward</th><th>Avg minutes</th><th>Total minutes</th><th>Output tokens</th></tr>' +
+    rows.map(x=>`<tr><td class="tname">${esc(nm(x.m))}</td><td class="num">${x.n}</td><td class="num">${x.s}</td>
+      <td class="num"><span class="bar"><i style="width:${Math.round(x.mn*100)}%"></i></span>${pct(x.mn)}</td><td class="num">${x.avg??dash}</td><td class="num">${x.tot??dash}</td><td class="num">${x.tok==null?dash:x.tok.toLocaleString('en-US')}</td></tr>`).join('')
+    : empty('No agent results yet.', 7);
+
+  // Efficiency: every finished trial counts here, timed-out ones included, because they used the time
+  $('effsub').textContent = scope + ' Minutes run from the start to the finish of each trial.';
+  const erows = models.map(m=>{
+    const xs = D.results.filter(x=>x.model===m && tsIds.has(x.task));
+    const mins = xs.filter(x=>x.minutes!=null), st = xs.filter(x=>x.steps!=null);
+    const ti = xs.filter(x=>x.tokens_in!=null), to = xs.filter(x=>x.tokens_out!=null);
+    const sum = (arr,k) => arr.reduce((a,x)=>a+x[k],0);
+    const tot = sum(mins,'minutes'), sv = xs.filter(x=>x.reward===1).length;
+    return {m, n: xs.length, sv,
+      avg: mins.length ? tot/mins.length : null, tot: mins.length ? tot : null,
+      steps: st.length ? sum(st,'steps')/st.length : null,
+      tin: ti.length ? sum(ti,'tokens_in') : null, tout: to.length ? sum(to,'tokens_out') : null,
+      per10: mins.length && tot > 0 ? sv/(tot/10) : null};
+  }).sort((a,b)=>(b.per10??-1)-(a.per10??-1));
+  $('eff').innerHTML = erows.length ? '<tr><th>Model</th><th>Runs</th><th>Fully solved</th><th>Avg minutes</th><th>Total minutes</th><th>Avg steps</th><th>Input tokens</th><th>Output tokens</th><th>Solved per 10 min</th></tr>' +
+    erows.map(x=>`<tr><td class="tname">${esc(nm(x.m))}</td><td class="num">${x.n}</td><td class="num">${num(x.n?x.sv:null)}</td><td class="num">${num(x.avg,1)}</td><td class="num">${num(x.tot,1)}</td><td class="num">${num(x.steps,1)}</td><td class="num">${num(x.tin)}</td><td class="num">${num(x.tout)}</td><td class="num">${num(x.per10,2)}</td></tr>`).join('')
+    : empty('No models in this run yet.', 9);
+
+  // Models by difficulty tier (not filtered by the difficulty buttons: it shows all tiers side by side)
+  const TT = ['easy','medium','hard','unrated'];
+  const ntier = TT.map(x=>D.tasks.filter(t=>t.tier===x).length);
+  const mxrows = models.map(m => '<tr><td class="tname">'+esc(nm(m))+'</td>' + TT.map(x=>{
+      const xs = D.results.filter(r=>r.model===m && !lost(r) && tierById[r.task]===x);
+      return `<td class="num">${xs.length ? `<span class="mono">${xs.filter(r=>r.reward===1).length}/${xs.length}</span>` : dash}</td>`;
+    }).join('') + '</tr>').join('');
+  $('mxd').innerHTML = '<tr><th>Model</th>' + TT.map((x,i)=>`<th>${x==='unrated'?'Not rated':cap(x)} <span class="mono">${ntier[i]} task${ntier[i]===1?'':'s'}</span></th>`).join('') + '</tr>' +
+    (mxrows || empty('No models in this run yet.', 5));
+
+  // Pipeline funnel from the generation logs
+  const F = D.funnel || [];
+  $('funnel').innerHTML = F.length ? '<tr><th>Run</th><th>Targets tried</th><th>Accepted</th><th>Needed repairs</th><th>First try</th><th>LLM attempts</th><th>Most common failed gates</th></tr>' +
+    F.map(f=>`<tr><td class="tname">${esc(f.label)}</td><td class="num">${f.targets}</td><td class="num">${f.accepted}</td><td class="num">${f.repaired}</td><td class="num">${f.first_try}</td><td class="num">${f.attempts}</td><td class="mono">${f.gates.length ? f.gates.map(([g,c])=>`${esc(g)} ${c}`).join(', ') : dash}</td></tr>`).join('')
+    : empty('No generation reports found yet.', 7);
+  $('funnelnote').textContent = F.map(f=>`${f.label}: ${f.targets} tried, ${f.accepted} accepted, ${f.first_try} on the first try.`).join(' ');
+
+  const mx = D.matrix;
+  if(mx){ const n = mx.names, sh = x=>x.replace('click-','').slice(0,12);
+    $('matrix').innerHTML = '<tr><th>Tests of &darr; / solution of &rarr;</th>'+n.map(x=>`<th>${sh(x)}</th>`).join('')+'</tr>'+
+      n.map(a=>`<tr><td>${sh(a)}</td>`+n.map(b=>{const v=mx.matrix[a][b];return `<td class="num ${a===b?'d':(v===0?'z':'')}">${v==null?'n/a':pct(v)}</td>`}).join('')+'</tr>').join(''); }
+
+  // Task checks: Harbor nop/oracle, mutants, stability, cheats, tests
+  $('checks').innerHTML = ts.length ? '<tr><th>Task</th><th>Tests</th><th>Nop</th><th>Oracle</th><th>Mutants killed</th><th>Stable over 3 runs</th><th>Cheats blocked</th></tr>' +
+    ts.map(t=>`<tr><td class="tname">${esc(t.short)}</td><td class="num">${t.tests}</td>
+      <td class="mono">${t.harbor ? esc(t.harbor.nop) : '<span class="none">pending</span>'}</td>
+      <td class="mono">${t.harbor ? esc(t.harbor.oracle) : '<span class="none">pending</span>'}</td>
+      <td class="num">${t.kill_after ? `${esc(t.kill_before)} &rarr; ${esc(t.kill_after)}` : dash}</td>
+      <td>${t.stable==null ? dash : (t.stable ? 'Yes' : 'No')}</td>
+      <td class="num">${t.cheats_total ? `${t.cheats_blocked}/${t.cheats_total}` : dash}</td></tr>`).join('')
+    : empty('No tasks match this filter.', 7);
+
+  $('foot').textContent = 'Difficulty is measured from these runs: easy when every model solved the task fully, medium when the mean reward is 50% or more, hard below that. Timed-out runs are left out of the averages, the solved counts and the difficulty tiers. One run per model and task, so treat it as indicative, not a ranking. Solved per 10 minutes is fully solved runs divided by total agent minutes / 10. † marks a run that hit an agent error or the 600 s limit but still reached a full score (reward 1), so it is graded as it stood. Totals are exact (billing export). Per-trial costs for the 10 tasks are exact (request logs matched to each trial time window); the expert task is estimated from tokens.';
+}
+draw();
+setTab('results');
+</script></body></html>

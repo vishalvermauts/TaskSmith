@@ -1,0 +1,80 @@
+[
+  {
+    "model": "gemini-3.8-flash",
+    "latency_sec": 47.99,
+    "json_valid": true,
+    "novelty_passed": true,
+    "synth_passed": true,
+    "nop_passed": true,
+    "oracle_passed": true,
+    "mutation_killed": true,
+    "score": 96.0,
+    "task_id": "bench-gemini-3-8-flash",
+    "error": null
+  },
+  {
+    "model": "qwen.qwen3-coder-next",
+    "latency_sec": 8.73,
+    "json_valid": true,
+    "novelty_passed": true,
+    "synth_passed": false,
+    "nop_passed": false,
+    "oracle_passed": false,
+    "mutation_killed": false,
+    "score": 20.0,
+    "task_id": "bench-qwen-qwen3-coder-next",
+    "error": "[bench-qwen-qwen3-coder-next] Oracle feature tests failed:"
+  },
+  {
+    "model": "global.anthropic.claude-sonnet-4-6",
+    "latency_sec": 14.72,
+    "json_valid": true,
+    "novelty_passed": true,
+    "synth_passed": false,
+    "nop_passed": false,
+    "oracle_passed": false,
+    "mutation_killed": false,
+    "score": 20.0,
+    "task_id": "bench-global-anthropic-claude-write_heading_underline",
+    "error": "[bench-global-anthropic-claude-write_heading_underline] Oracle feature tests failed:"
+  },
+  {
+    "model": "us.moonshotai.kimi-k3",
+    "latency_sec": 0.89,
+    "json_valid": false,
+    "novelty_passed": false,
+    "synth_passed": false,
+    "nop_passed": false,
+    "oracle_passed": false,
+    "mutation_killed": false,
+    "score": 0.0,
+    "task_id": null,
+    "error": "HTTP Error 400: Bad Request"
+  },
+  {
+    "model": "global.amazon.ergo-1.0",
+    "latency_sec": 0.9,
+    "json_valid": false,
+    "novelty_passed": false,
+    "synth_passed": false,
+    "nop_passed": false,
+    "oracle_passed": false,
+    "mutation_killed": false,
+    "score": 0.0,
+    "task_id": null,
+    "error": "HTTP Error 400: Bad Request"
+  },
+  {
+    "model": "global.anthropic.claude-opus-4-6-v1",
+    "latency_sec": 12.94,
+    "json_valid": false,
+    "novelty_passed": false,
+    "synth_passed": false,
+    "nop_passed": false,
+    "oracle_passed": false,
+    "mutation_killed": false,
+    "score": 0.0,
+    "task_id": null,
+    "error": "Unterminated string starting at: line 7 column 21 (char 452)"
+  }
+]

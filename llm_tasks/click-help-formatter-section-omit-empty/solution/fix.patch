@@ -1,0 +1,33 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..8ad532c 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -271,19 +271,27 @@ class HelpFormatter:
+                 self.write("\n")
+ 
+     @contextmanager
+-    def section(self, name: str) -> cabc.Generator[None]:
++    def section(
++        self, name: str, omit_empty: bool = False
++    ) -> cabc.Generator[None]:
+         """Helpful context manager that writes a paragraph, a heading,
+         and the indents.
+ 
+         :param name: the section name that is written as heading.
++        :param omit_empty: if True, omit the section heading and preceding
++            paragraph if no content was written within the context.
+         """
++        orig_len = len(self.buffer)
+         self.write_paragraph()
+         self.write_heading(name)
++        heading_len = len(self.buffer)
+         self.indent()
+         try:
+             yield
+         finally:
+             self.dedent()
++            if omit_empty and len(self.buffer) == heading_len:
++                del self.buffer[orig_len:]
+ 
+     @contextmanager
+     def indentation(self) -> cabc.Generator[None]:

@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-help-formatter-section-omit-empty",
+  "trial_name": "click-help-formatter-section-omi__LGNRBu4",
+  "started_at": "2026-12-06T05:02:03.694162Z",
+  "finished_at": "2026-12-06T05:06:30.770938Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 306245,
+    "n_cache_tokens": 285625,
+    "n_output_tokens": 7279,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

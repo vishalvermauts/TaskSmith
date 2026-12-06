@@ -1,0 +1,51 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..179fb2e 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -469,7 +469,12 @@ def format_filename(
+     return filename
+ 
+ 
+-def get_app_dir(app_name: str, roaming: bool = True, force_posix: bool = False) -> str:
++def get_app_dir(
++    app_name: str,
++    roaming: bool = True,
++    force_posix: bool = False,
++    ensure_exists: bool = False,
++) -> str:
+     r"""Returns the config folder for the application.  The default behavior
+     is to return whatever is most appropriate for the operating system.
+ 
+@@ -505,17 +510,23 @@ def get_app_dir(app_name: str, roaming: bool = True, force_posix: bool = False)
+         folder = os.environ.get(key)
+         if folder is None:
+             folder = os.path.expanduser("~")
+-        return os.path.join(folder, app_name)
+-    if force_posix:
+-        return os.path.join(os.path.expanduser(f"~/.{_posixify(app_name)}"))
+-    if sys.platform == "darwin":
+-        return os.path.join(
++        rv = os.path.join(folder, app_name)
++    elif force_posix:
++        rv = os.path.join(os.path.expanduser(f"~/.{_posixify(app_name)}"))
++    elif sys.platform == "darwin":
++        rv = os.path.join(
+             os.path.expanduser("~/Library/Application Support"), app_name
+         )
+-    return os.path.join(
+-        os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")),
+-        _posixify(app_name),
+-    )
++    else:
++        rv = os.path.join(
++            os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")),
++            _posixify(app_name),
++        )
++
++    if ensure_exists:
++        os.makedirs(rv, exist_ok=True)
++
++    return rv
+ 
+ 
+ class _PacifyFlushWrapper:

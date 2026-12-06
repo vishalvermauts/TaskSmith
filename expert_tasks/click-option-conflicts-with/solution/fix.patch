@@ -1,0 +1,109 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7c733d7 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1371,8 +1371,34 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        params = self.get_params(ctx)
++        known_names = {p.name for p in params}
++        for p in params:
++            for other in getattr(p, "conflicts_with", ()):
++                if other not in known_names:
++                    raise RuntimeError(
++                        f"Option {p.opts[0]!r} lists unknown conflicting parameter {other!r}."
++                    )
++
++        given: list[Option] = []
++        for param in iter_params_for_processing(param_order, params):
+             _, args = param.handle_parse_result(ctx, opts, args)
++            if (
++                isinstance(param, Option)
++                and not ctx.resilient_parsing
++                and ctx.get_parameter_source(param.name) is ParameterSource.COMMANDLINE
++            ):
++                for earlier in given:
++                    if (
++                        earlier.name in param.conflicts_with
++                        or param.name in earlier.conflicts_with
++                    ):
++                        raise UsageError(
++                            f"Option {earlier.opts[0]!r} cannot be used together with"
++                            f" {param.opts[0]!r}.",
++                            ctx,
++                        )
++                given.append(param)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+@@ -2999,6 +3025,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3054,6 +3081,14 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if conflicts_with is None:
++            conflicts_with = ()
++        elif isinstance(conflicts_with, str):
++            conflicts_with = (conflicts_with,)
++        self.conflicts_with: tuple[str, ...] = tuple(conflicts_with)
++        if self.name is not None and self.name in self.conflicts_with:
++            raise TypeError(f"Option {self.name!r} cannot conflict with itself.")
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 
+@@ -3217,6 +3252,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
+         return info_dict
+ 
+     def get_default(
+@@ -3413,6 +3450,10 @@ class Option(Parameter):
+             extra_items.append(extra["range"])
+         if "required" in extra:
+             extra_items.append(_(extra["required"]))
++        if "conflicts_with" in extra:
++            extra_items.append(
++                _("conflicts with: {names}").format(names=extra["conflicts_with"])
++            )
+ 
+         if extra_items:
+             extra_str = "; ".join(extra_items)
+@@ -3501,6 +3542,16 @@ class Option(Parameter):
+         if self.required:
+             extra["required"] = "required"
+ 
++        if self.conflicts_with:
++            by_name = {p.name: p for p in ctx.command.get_params(ctx)}
++            names = [
++                by_name[n].opts[0]
++                for n in self.conflicts_with
++                if isinstance(by_name.get(n), Option) and not by_name[n].hidden
++            ]
++            if names:
++                extra["conflicts_with"] = ", ".join(names)
++
+         return extra
+ 
+     def prompt_for_value(self, ctx: Context) -> t.Any:
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..08ac81c 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,4 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++    conflicts_with: str

@@ -1,0 +1,10 @@
+{
+  "model": "qwen",
+  "task": "click-context-named-scoped-resou",
+  "reward": 0.8,
+  "minutes": 12.7,
+  "tests_passed": 4,
+  "tests_total": 5,
+  "hint": "FAILED tests/test_feature_context_named_scoped_resources.py::test_resource_scoping_parent_and_root",
+  "finished_at": "2026-12-06 05:08:19 UTC"
+}

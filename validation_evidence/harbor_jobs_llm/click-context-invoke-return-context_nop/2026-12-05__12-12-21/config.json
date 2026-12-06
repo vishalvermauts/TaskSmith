@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "llm_hj/click-context-invoke-return-context_nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "llm_tasks/click-context-invoke-return-context"
+        }
+    ]
+}

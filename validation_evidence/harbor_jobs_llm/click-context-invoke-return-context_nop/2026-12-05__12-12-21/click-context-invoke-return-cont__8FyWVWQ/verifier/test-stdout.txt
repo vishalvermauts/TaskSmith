@@ -1,0 +1,395 @@
+........................................................................ [ 33%]
+........................................................................ [ 67%]
+.....................................................................    [100%]
+213 passed in 0.35s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+tests/test_feature_context_invoke_return_context.py FFFFF                [100%]
+
+=================================== FAILURES ===================================
+___________________ test_invoke_return_context_false_command ___________________
+
+    def test_invoke_return_context_false_command():
+        @click.command()
+        def simple_cmd():
+            return "success"
+    
+        ctx = click.Context(click.Command("parent"))
+>       result = ctx.invoke(simple_cmd, return_context=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_invoke_return_context.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.core.Context object at 0x7f50f2b33da0>
+callback = <function test_invoke_return_context_false_command.<locals>.simple_cmd at 0x7f50f2971940>
+args = (), kwargs = {'return_context': False}, other_cmd = <Command simple>
+ctx = <click.core.Context object at 0x7f50f2b25f70>
+
+    def invoke(
+        self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any
+    ) -> t.Any | V:
+        """Invokes a command callback in exactly the way it expects.  There
+        are two ways to invoke this method:
+    
+        1.  the first argument can be a callback and all other arguments and
+            keyword arguments are forwarded directly to the function.
+        2.  the first argument is a click command object.  In that case all
+            arguments are forwarded as well but proper click parameters
+            (options and click arguments) must be keyword arguments and Click
+            will fill in defaults.
+    
+        .. versionchanged:: 8.0
+            All ``kwargs`` are tracked in :attr:`params` so they will be
+            passed if :meth:`forward` is called at multiple levels.
+    
+        .. versionchanged:: 3.2
+            A new context is created, and missing arguments use default values.
+        """
+        if isinstance(callback, Command):
+            other_cmd = callback
+    
+            if other_cmd.callback is None:
+                raise TypeError(
+                    "The given command does not have a callback that can be invoked."
+                )
+            else:
+                callback = t.cast("t.Callable[..., V]", other_cmd.callback)
+    
+            ctx = self._make_sub_context(other_cmd)
+    
+            for param in other_cmd.params:
+                if param.name not in kwargs and param.expose_value:
+                    default_value = param.get_default(ctx)
+                    # We explicitly hide the :attr:`UNSET` value to the user, as we
+                    # choose to make it an implementation detail. And because ``invoke``
+                    # has been designed as part of Click public API, we return ``None``
+                    # instead.
+                    if default_value is UNSET:
+                        default_value = None
+                    kwargs[param.name] = param.type_cast_value(ctx, default_value)
+    
+            # Track all kwargs as params, so that forward() will pass
+            # them on in subsequent calls.
+            ctx.params.update(kwargs)
+        else:
+            ctx = self
+    
+        with augment_usage_errors(self), ctx:
+>           return callback(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: test_invoke_return_context_false_command.<locals>.simple_cmd() got an unexpected keyword argument 'return_context'
+
+src/click/core.py:911: TypeError
+__________________ test_invoke_return_context_false_callable ___________________
+
+    def test_invoke_return_context_false_callable():
+        def func(x, y):
+            return x * y
+    
+        ctx = click.Context(click.Command("parent"))
+>       result = ctx.invoke(func, 6, 7, return_context=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_invoke_return_context.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.core.Context object at 0x7f50f2937bf0>
+callback = <function test_invoke_return_context_false_callable.<locals>.func at 0x7f50f2971da0>
+args = (6, 7), kwargs = {'return_context': False}
+ctx = <click.core.Context object at 0x7f50f2937bf0>
+
+    def invoke(
+        self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any
+    ) -> t.Any | V:
+        """Invokes a command callback in exactly the way it expects.  There
+        are two ways to invoke this method:
+    
+        1.  the first argument can be a callback and all other arguments and
+            keyword arguments are forwarded directly to the function.
+        2.  the first argument is a click command object.  In that case all
+            arguments are forwarded as well but proper click parameters
+            (options and click arguments) must be keyword arguments and Click
+            will fill in defaults.
+    
+        .. versionchanged:: 8.0
+            All ``kwargs`` are tracked in :attr:`params` so they will be
+            passed if :meth:`forward` is called at multiple levels.
+    
+        .. versionchanged:: 3.2
+            A new context is created, and missing arguments use default values.
+        """
+        if isinstance(callback, Command):
+            other_cmd = callback
+    
+            if other_cmd.callback is None:
+                raise TypeError(
+                    "The given command does not have a callback that can be invoked."
+                )
+            else:
+                callback = t.cast("t.Callable[..., V]", other_cmd.callback)
+    
+            ctx = self._make_sub_context(other_cmd)
+    
+            for param in other_cmd.params:
+                if param.name not in kwargs and param.expose_value:
+                    default_value = param.get_default(ctx)
+                    # We explicitly hide the :attr:`UNSET` value to the user, as we
+                    # choose to make it an implementation detail. And because ``invoke``
+                    # has been designed as part of Click public API, we return ``None``
+                    # instead.
+                    if default_value is UNSET:
+                        default_value = None
+                    kwargs[param.name] = param.type_cast_value(ctx, default_value)
+    
+            # Track all kwargs as params, so that forward() will pass
+            # them on in subsequent calls.
+            ctx.params.update(kwargs)
+        else:
+            ctx = self
+    
+        with augment_usage_errors(self), ctx:
+>           return callback(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: test_invoke_return_context_false_callable.<locals>.func() got an unexpected keyword argument 'return_context'
+
+src/click/core.py:911: TypeError
+___________________ test_invoke_return_context_true_command ____________________
+
+    def test_invoke_return_context_true_command():
+        @click.command()
+        @click.argument("name")
+        @click.option("--count", default=1, type=int)
+        def greet(name, count):
+            return f"{name} " * count
+    
+        ctx = click.Context(click.Command("parent"))
+>       result, sub_ctx = ctx.invoke(greet, name="Alice", count=2, return_context=True)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_invoke_return_context.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.core.Context object at 0x7f50f2b30e30>
+callback = <function test_invoke_return_context_true_command.<locals>.greet at 0x7f50f2971bc0>
+args = (), kwargs = {'count': 2, 'name': 'Alice', 'return_context': True}
+other_cmd = <Command greet>, ctx = <click.core.Context object at 0x7f50f2f8be00>
+param = <Option count>
+
+    def invoke(
+        self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any
+    ) -> t.Any | V:
+        """Invokes a command callback in exactly the way it expects.  There
+        are two ways to invoke this method:
+    
+        1.  the first argument can be a callback and all other arguments and
+            keyword arguments are forwarded directly to the function.
+        2.  the first argument is a click command object.  In that case all
+            arguments are forwarded as well but proper click parameters
+            (options and click arguments) must be keyword arguments and Click
+            will fill in defaults.
+    
+        .. versionchanged:: 8.0
+            All ``kwargs`` are tracked in :attr:`params` so they will be
+            passed if :meth:`forward` is called at multiple levels.
+    
+        .. versionchanged:: 3.2
+            A new context is created, and missing arguments use default values.
+        """
+        if isinstance(callback, Command):
+            other_cmd = callback
+    
+            if other_cmd.callback is None:
+                raise TypeError(
+                    "The given command does not have a callback that can be invoked."
+                )
+            else:
+                callback = t.cast("t.Callable[..., V]", other_cmd.callback)
+    
+            ctx = self._make_sub_context(other_cmd)
+    
+            for param in other_cmd.params:
+                if param.name not in kwargs and param.expose_value:
+                    default_value = param.get_default(ctx)
+                    # We explicitly hide the :attr:`UNSET` value to the user, as we
+                    # choose to make it an implementation detail. And because ``invoke``
+                    # has been designed as part of Click public API, we return ``None``
+                    # instead.
+                    if default_value is UNSET:
+                        default_value = None
+                    kwargs[param.name] = param.type_cast_value(ctx, default_value)
+    
+            # Track all kwargs as params, so that forward() will pass
+            # them on in subsequent calls.
+            ctx.params.update(kwargs)
+        else:
+            ctx = self
+    
+        with augment_usage_errors(self), ctx:
+>           return callback(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: test_invoke_return_context_true_command.<locals>.greet() got an unexpected keyword argument 'return_context'
+
+src/click/core.py:911: TypeError
+____________ test_invoke_return_context_true_command_with_defaults _____________
+
+    def test_invoke_return_context_true_command_with_defaults():
+        @click.command()
+        @click.option("--greeting", default="Hello")
+        @click.option("--shout/--no-shout", default=False)
+        def msg(greeting, shout):
+            return greeting.upper() if shout else greeting
+    
+        ctx = click.Context(click.Command("parent"))
+>       result, sub_ctx = ctx.invoke(msg, return_context=True)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_invoke_return_context.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.core.Context object at 0x7f50f29378c0>
+callback = <function test_invoke_return_context_true_command_with_defaults.<locals>.msg at 0x7f50f2972700>
+args = ()
+kwargs = {'greeting': 'Hello', 'return_context': True, 'shout': False}
+other_cmd = <Command msg>, ctx = <click.core.Context object at 0x7f50f2937500>
+param = <Option shout>, default_value = False
+
+    def invoke(
+        self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any
+    ) -> t.Any | V:
+        """Invokes a command callback in exactly the way it expects.  There
+        are two ways to invoke this method:
+    
+        1.  the first argument can be a callback and all other arguments and
+            keyword arguments are forwarded directly to the function.
+        2.  the first argument is a click command object.  In that case all
+            arguments are forwarded as well but proper click parameters
+            (options and click arguments) must be keyword arguments and Click
+            will fill in defaults.
+    
+        .. versionchanged:: 8.0
+            All ``kwargs`` are tracked in :attr:`params` so they will be
+            passed if :meth:`forward` is called at multiple levels.
+    
+        .. versionchanged:: 3.2
+            A new context is created, and missing arguments use default values.
+        """
+        if isinstance(callback, Command):
+            other_cmd = callback
+    
+            if other_cmd.callback is None:
+                raise TypeError(
+                    "The given command does not have a callback that can be invoked."
+                )
+            else:
+                callback = t.cast("t.Callable[..., V]", other_cmd.callback)
+    
+            ctx = self._make_sub_context(other_cmd)
+    
+            for param in other_cmd.params:
+                if param.name not in kwargs and param.expose_value:
+                    default_value = param.get_default(ctx)
+                    # We explicitly hide the :attr:`UNSET` value to the user, as we
+                    # choose to make it an implementation detail. And because ``invoke``
+                    # has been designed as part of Click public API, we return ``None``
+                    # instead.
+                    if default_value is UNSET:
+                        default_value = None
+                    kwargs[param.name] = param.type_cast_value(ctx, default_value)
+    
+            # Track all kwargs as params, so that forward() will pass
+            # them on in subsequent calls.
+            ctx.params.update(kwargs)
+        else:
+            ctx = self
+    
+        with augment_usage_errors(self), ctx:
+>           return callback(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: test_invoke_return_context_true_command_with_defaults.<locals>.msg() got an unexpected keyword argument 'return_context'
+
+src/click/core.py:911: TypeError
+___________________ test_invoke_return_context_true_callable ___________________
+
+    def test_invoke_return_context_true_callable():
+        def add(a, b):
+            return a + b
+    
+        ctx = click.Context(click.Command("parent"))
+>       result, invoked_ctx = ctx.invoke(add, 10, 20, return_context=True)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_context_invoke_return_context.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <click.core.Context object at 0x7f50f2b25a30>
+callback = <function test_invoke_return_context_true_callable.<locals>.add at 0x7f50f2971d00>
+args = (10, 20), kwargs = {'return_context': True}
+ctx = <click.core.Context object at 0x7f50f2b25a30>
+
+    def invoke(
+        self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any
+    ) -> t.Any | V:
+        """Invokes a command callback in exactly the way it expects.  There
+        are two ways to invoke this method:
+    
+        1.  the first argument can be a callback and all other arguments and
+            keyword arguments are forwarded directly to the function.
+        2.  the first argument is a click command object.  In that case all
+            arguments are forwarded as well but proper click parameters
+            (options and click arguments) must be keyword arguments and Click
+            will fill in defaults.
+    
+        .. versionchanged:: 8.0
+            All ``kwargs`` are tracked in :attr:`params` so they will be
+            passed if :meth:`forward` is called at multiple levels.
+    
+        .. versionchanged:: 3.2
+            A new context is created, and missing arguments use default values.
+        """
+        if isinstance(callback, Command):
+            other_cmd = callback
+    
+            if other_cmd.callback is None:
+                raise TypeError(
+                    "The given command does not have a callback that can be invoked."
+                )
+            else:
+                callback = t.cast("t.Callable[..., V]", other_cmd.callback)
+    
+            ctx = self._make_sub_context(other_cmd)
+    
+            for param in other_cmd.params:
+                if param.name not in kwargs and param.expose_value:
+                    default_value = param.get_default(ctx)
+                    # We explicitly hide the :attr:`UNSET` value to the user, as we
+                    # choose to make it an implementation detail. And because ``invoke``
+                    # has been designed as part of Click public API, we return ``None``
+                    # instead.
+                    if default_value is UNSET:
+                        default_value = None
+                    kwargs[param.name] = param.type_cast_value(ctx, default_value)
+    
+            # Track all kwargs as params, so that forward() will pass
+            # them on in subsequent calls.
+            ctx.params.update(kwargs)
+        else:
+            ctx = self
+    
+        with augment_usage_errors(self), ctx:
+>           return callback(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: test_invoke_return_context_true_callable.<locals>.add() got an unexpected keyword argument 'return_context'
+
+src/click/core.py:911: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_false_command
+FAILED tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_false_callable
+FAILED tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_true_command
+FAILED tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_true_command_with_defaults
+FAILED tests/test_feature_context_invoke_return_context.py::test_invoke_return_context_true_callable
+============================== 5 failed in 0.20s ===============================

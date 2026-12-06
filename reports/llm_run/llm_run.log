@@ -1,0 +1,32 @@
+Analyzed https://github.com/pallets/click @ 8.5.1 (cf19179e8e2fd54c601378cec9e0d21bb12b6fb1)
+Indexed 17 source modules, 677 symbols, 21 test files
+LLM factory: model=gemini-3.8-flash seed=1 max_attempts=4
+[1/5] target testing.py::Result.output  (subsystem: testing)
+    attempt 1: FAIL at gate `schema` (75.47s) -> `novel_symbols` must be a non-empty list of identifiers.
+    attempt 2: FAIL at gate `oracle_feature` (20.38s) -> [click-result-get-output] Oracle feature tests failed:
+    attempt 3: OK (107.73s) -> nop=0.0, oracle=1.0 on local pytest gates
+    packaged llm_tasks/click-result-get-output
+[2/5] target utils.py::get_app_dir  (subsystem: utils)
+    attempt 1: OK (82.44s) -> nop=0.0, oracle=1.0 on local pytest gates
+    packaged llm_tasks/click-get-app-dir-ensure-exists
+[3/5] target shell_completion.py::PowerShellComplete.get_completion_args  (subsystem: shell_completion)
+    attempt 1: FAIL at gate `llm_error` (374.23s) -> RuntimeError: LLM call failed after retries: The read operation timed out
+    gave up on shell_completion.py::PowerShellComplete.get_completion_args after 1 attempt(s); trying next target
+[3/5] target core.py::Context.invoke  (subsystem: core)
+    attempt 1: FAIL at gate `oracle_feature` (103.07s) -> [click-context-invoke-return-context] Oracle feature tests failed:
+    attempt 2: OK (20.93s) -> nop=0.0, oracle=1.0 on local pytest gates
+    packaged llm_tasks/click-context-invoke-return-context
+[4/5] target termui.py::prompt  (subsystem: termui)
+    attempt 1: FAIL at gate `llm_error` (374.21s) -> RuntimeError: LLM call failed after retries: The read operation timed out
+    gave up on termui.py::prompt after 1 attempt(s); trying next target
+[4/5] target types.py::Path.convert  (subsystem: types)
+    attempt 1: FAIL at gate `llm_error` (374.28s) -> RuntimeError: LLM call failed after retries: The read operation timed out
+    gave up on types.py::Path.convert after 1 attempt(s); trying next target
+[4/5] target exceptions.py::NoSuchCommand.__init__  (subsystem: exceptions)
+    attempt 1: FAIL at gate `oracle_feature` (101.52s) -> [click-no-such-command-cutoff] Oracle feature tests failed:
+    attempt 2: OK (20.57s) -> nop=0.0, oracle=1.0 on local pytest gates
+    packaged llm_tasks/click-no-such-command-cutoff
+[5/5] target formatting.py::HelpFormatter.section  (subsystem: formatting)
+    attempt 1: OK (189.48s) -> nop=0.0, oracle=1.0 on local pytest gates
+    packaged llm_tasks/click-help-formatter-section-omit-empty
+Accepted 5/5 tasks. Report: llm_reports/generation_report.md

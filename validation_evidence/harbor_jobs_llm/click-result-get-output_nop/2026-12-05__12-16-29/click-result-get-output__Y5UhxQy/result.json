@@ -1,0 +1,120 @@
+{
+    "id": "baa226e0-7fa0-4631-9025-f5e77bff042e",
+    "task_name": "innodata/click-result-get-output",
+    "trial_name": "click-result-get-output__Y5UhxQy",
+    "trial_uri": "file:///home/agent/workspace/llm_hj/click-result-get-output_nop/2026-12-05__12-16-29/click-result-get-output__Y5UhxQy",
+    "task_id": {
+        "path": "llm_tasks/click-result-get-output"
+    },
+    "source": null,
+    "task_checksum": "5e7f5df61d7f9edd02b8a53cd1ec161214b97a2512bcba8b3deac560996c9f3a",
+    "config": {
+        "task": {
+            "path": "llm_tasks/click-result-get-output",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "click-result-get-output__Y5UhxQy",
+        "trials_dir": "llm_hj/click-result-get-output_nop/2026-12-05__12-16-29",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "871a1a27-acea-4649-b87e-06c74a5b434a",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-05T12:16:29.471623Z",
+    "finished_at": "2026-12-05T12:16:55.185120Z",
+    "environment_setup": {
+        "started_at": "2026-12-05T12:16:29.511104Z",
+        "finished_at": "2026-12-05T12:16:31.059145Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-05T12:16:31.059208Z",
+        "finished_at": "2026-12-05T12:16:31.059279Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-05T12:16:31.059370Z",
+        "finished_at": "2026-12-05T12:16:31.059967Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-05T12:16:41.814762Z",
+        "finished_at": "2026-12-05T12:16:55.185067Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,57 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..fa9c1f1 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -11,16 +11,50 @@ from .parser import _split_opt
+ FORCED_WIDTH: int | None = None
+ 
+ 
+-def measure_table(rows: cabc.Iterable[tuple[str, str]]) -> tuple[int, ...]:
++def measure_table(
++    rows: cabc.Iterable[tuple[str, ...]], multiline: bool = False
++) -> tuple[int, ...]:
++    if not isinstance(multiline, bool):
++        raise TypeError("'multiline' must be a boolean.")
++
+     widths: dict[int, int] = {}
+ 
+     for row in rows:
+         for idx, col in enumerate(row):
+-            widths[idx] = max(widths.get(idx, 0), term_len(col))
++            if multiline:
++                lines = col.splitlines() if col else [""]
++                col_width = max((term_len(line) for line in lines), default=0)
++            else:
++                col_width = term_len(col)
++            widths[idx] = max(widths.get(idx, 0), col_width)
+ 
+     return tuple(y for x, y in sorted(widths.items()))
+ 
+ 
++def expand_table_rows(
++    rows: cabc.Iterable[tuple[str, ...]],
++    col_count: int,
++    multiline: bool = False,
++) -> cabc.Iterator[tuple[str, ...]]:
++    if not isinstance(multiline, bool):
++        raise TypeError("'multiline' must be a boolean.")
++
++    for row in rows:
++        row = tuple(row)
++        padded = row + ("",) * max(0, col_count - len(row))
++        if not multiline:
++            yield padded
++            continue
++
++        cell_lines = [col.splitlines() if col else [""] for col in padded]
++        num_subrows = max((len(lines) for lines in cell_lines), default=1)
++        for sub_idx in range(num_subrows):
++            yield tuple(
++                lines[sub_idx] if sub_idx < len(lines) else ""
++                for lines in cell_lines
++            )
++
++
+ def iter_rows(
+     rows: cabc.Iterable[tuple[str, str]], col_count: int
+ ) -> cabc.Iterator[tuple[str, ...]]:

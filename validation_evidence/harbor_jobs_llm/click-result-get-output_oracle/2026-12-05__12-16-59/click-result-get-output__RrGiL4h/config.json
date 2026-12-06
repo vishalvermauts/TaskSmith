@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "llm_tasks/click-result-get-output"
+    },
+    "trial_name": "click-result-get-output__RrGiL4h",
+    "trials_dir": "llm_hj/click-result-get-output_oracle/2026-12-05__12-16-59",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e9a114bb-52ed-417f-a6b7-203bd7d0a9f0"
+}

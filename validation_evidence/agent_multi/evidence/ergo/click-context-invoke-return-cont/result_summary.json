@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-context-invoke-return-context",
+  "trial_name": "click-context-invoke-return-cont__6GQvKye",
+  "started_at": "2026-12-06T04:35:15.663330Z",
+  "finished_at": "2026-12-06T04:38:32.565717Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 258930,
+    "n_cache_tokens": 233040,
+    "n_output_tokens": 20573,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

@@ -1,0 +1,60 @@
+........................................................................ [ 66%]
+.....................................                                    [100%]
+109 passed in 0.21s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+tests/test_feature_get_app_dir_ensure_exists.py FFFFF                    [100%]
+
+=================================== FAILURES ===================================
+___________________ test_ensure_exists_false_does_not_create ___________________
+
+    def test_ensure_exists_false_does_not_create():
+>       app_dir = click.get_app_dir("Test App Nonexistent", ensure_exists=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: get_app_dir() got an unexpected keyword argument 'ensure_exists'
+
+tests/test_feature_get_app_dir_ensure_exists.py:22: TypeError
+_____________________ test_ensure_exists_true_creates_dir ______________________
+
+    def test_ensure_exists_true_creates_dir():
+>       app_dir = click.get_app_dir("Test App Created", ensure_exists=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: get_app_dir() got an unexpected keyword argument 'ensure_exists'
+
+tests/test_feature_get_app_dir_ensure_exists.py:28: TypeError
+____________________ test_ensure_exists_true_is_idempotent _____________________
+
+    def test_ensure_exists_true_is_idempotent():
+>       app_dir_1 = click.get_app_dir("Test App Idempotent", ensure_exists=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: get_app_dir() got an unexpected keyword argument 'ensure_exists'
+
+tests/test_feature_get_app_dir_ensure_exists.py:34: TypeError
+_____________________ test_ensure_exists_true_force_posix ______________________
+
+    def test_ensure_exists_true_force_posix():
+>       app_dir = click.get_app_dir(
+            "Test Posix App", force_posix=True, ensure_exists=True
+        )
+E       TypeError: get_app_dir() got an unexpected keyword argument 'ensure_exists'
+
+tests/test_feature_get_app_dir_ensure_exists.py:42: TypeError
+__________________ test_ensure_exists_raises_on_file_conflict __________________
+
+    def test_ensure_exists_raises_on_file_conflict():
+>       app_dir = click.get_app_dir("Test Conflict App", ensure_exists=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: get_app_dir() got an unexpected keyword argument 'ensure_exists'
+
+tests/test_feature_get_app_dir_ensure_exists.py:50: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_false_does_not_create
+FAILED tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_creates_dir
+FAILED tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_is_idempotent
+FAILED tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_true_force_posix
+FAILED tests/test_feature_get_app_dir_ensure_exists.py::test_ensure_exists_raises_on_file_conflict
+============================== 5 failed in 0.04s ===============================

@@ -1,0 +1,10 @@
+{
+  "model": "kimi",
+  "task": "click-context-named-scoped-resou",
+  "reward": 1.0,
+  "minutes": 4.1,
+  "tests_passed": 5,
+  "tests_total": 5,
+  "hint": "",
+  "finished_at": "2026-12-06 04:45:42 UTC"
+}

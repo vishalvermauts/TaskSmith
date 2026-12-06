@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 4,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796533680.1439562,
+            "stop": 1796533680.1880114
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_context_named_scoped_resources.py::test_named_resource_registration_and_lookup",
+                "status": "passed",
+                "duration": 0.0004042900036438368,
+                "start": 1796533680.1734889,
+                "stop": 1796533680.1740916,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_named_scoped_resources.py"
+            },
+            {
+                "name": "tests/test_feature_context_named_scoped_resources.py::test_named_resource_deduplication",
+                "status": "passed",
+                "duration": 0.0003298099909443408,
+                "start": 1796533680.1742864,
+                "stop": 1796533680.1747506,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_named_scoped_resources.py"
+            },
+            {
+                "name": "tests/test_feature_context_named_scoped_resources.py::test_resource_scoping_parent_and_root",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006516000066767447,
+                "start": 1796533680.1749194,
+                "stop": 1796533680.1866937,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_named_scoped_resources.py",
+                "trace": "def test_resource_scoping_parent_and_root():\n        root_cmd = click.Group(\"root\")\n        sub_cmd = click.Group(\"sub\")\n        leaf_cmd = click.Command(\"leaf\")\n    \n        root_ctx = click.Context(root_cmd)\n        sub_ctx = click.Context(sub_cmd, parent=root_ctx)\n        leaf_ctx = click.Context(leaf_cmd, parent=sub_ctx)\n    \n        # Test invalid scope\n        with pytest.raises(ValueError, match=\"Invalid scope: 'unknown'\"):\n            leaf_ctx.with_resource(ResourceTracker(\"bad\"), scope=\"unknown\")\n    \n        # Test parent scope on root context raises RuntimeError\n        with pytest.raises(RuntimeError, match=\"Cannot register resource with scope='parent' on a root context\"):\n            root_ctx.with_resource(ResourceTracker(\"err\"), scope=\"parent\")\n    \n        # Register on parent from leaf -> should register on sub_ctx\n        res_parent = ResourceTracker(\"parent_val\")\n        ret_parent = leaf_ctx.with_resource(res_parent, name=\"sub_res\", scope=\"parent\")\n        assert ret_parent is res_parent\n        assert res_parent.entered == 1\n        assert sub_ctx.has_resource(\"sub_res\")\n        assert leaf_ctx.has_resource(\"sub_res\")\n        assert not root_ctx.has_resource(\"sub_res\")\n    \n        # Register on root from leaf -> should register on root_ctx\n        res_root = ResourceTracker(\"root_val\")\n        ret_root = leaf_ctx.with_resource(res_root, name=\"root_res\", scope=\"root\")\n        assert ret_root is res_root\n        assert res_root.entered == 1\n        assert root_ctx.has_resource(\"root_res\")\n        assert sub_ctx.has_resource(\"root_res\")\n        assert leaf_ctx.has_resource(\"root_res\")\n        assert leaf_ctx.get_resource(\"root_res\") is res_root\n    \n        # Closing leaf should not close sub or root resources\n        leaf_ctx.close()\n>       assert res_parent.exited == 0\nE       assert 1 == 0\nE        +  where 1 = <test_feature_context_named_scoped_resources.ResourceTracker object at 0x7f1e2438e930>.exited\n\ntests/test_feature_context_named_scoped_resources.py:98: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "tests/test_feature_context_named_scoped_resources.py::test_unnamed_resource_backward_compatibility",
+                "status": "passed",
+                "duration": 0.0003030399966519326,
+                "start": 1796533680.1868763,
+                "stop": 1796533680.187308,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_named_scoped_resources.py"
+            },
+            {
+                "name": "tests/test_feature_context_named_scoped_resources.py::test_get_resource_docstring",
+                "status": "passed",
+                "duration": 0.0002849000011337921,
+                "start": 1796533680.187475,
+                "stop": 1796533680.1878724,
+                "retries": 0,
+                "file_path": "tests/test_feature_context_named_scoped_resources.py"
+            }
+        ]
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "task_name": "innodata/click-choice-resolve-and-info-list",
+  "trial_name": "click-choice-resolve-and-info-li__AHrGL8x",
+  "started_at": "2026-12-06T04:29:12.582099Z",
+  "finished_at": "2026-12-06T04:35:25.056539Z",
+  "exception_info": null,
+  "agent_result": {
+    "n_input_tokens": 322810,
+    "n_cache_tokens": 299749,
+    "n_output_tokens": 7683,
+    "cost_usd": 0.0
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  }
+}

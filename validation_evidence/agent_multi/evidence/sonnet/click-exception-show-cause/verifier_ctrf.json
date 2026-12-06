@@ -1,0 +1,125 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 11,
+            "passed": 11,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796532322.725252,
+            "stop": 1796532322.7646005
+        },
+        "tests": [
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_disabled",
+                "status": "passed",
+                "duration": 0.0006721800091327168,
+                "start": 1796532322.749256,
+                "stop": 1796532322.7501972,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_enabled",
+                "status": "passed",
+                "duration": 0.00043567999091465026,
+                "start": 1796532322.7504303,
+                "stop": 1796532322.7510178,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_empty_message",
+                "status": "passed",
+                "duration": 0.0003691500096465461,
+                "start": 1796532322.7512062,
+                "stop": 1796532322.7517014,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_type_error",
+                "status": "passed",
+                "duration": 0.0004961000013281591,
+                "start": 1796532322.7518735,
+                "stop": 1796532322.752506,
+                "retries": 4,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "tags": [
+                    "parametrize::invalid::['true', 1, None, [], 0]"
+                ]
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_suppress_context",
+                "status": "passed",
+                "duration": 0.00033589000668143854,
+                "start": 1796532322.7552936,
+                "stop": 1796532322.7557447,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_chain_ordering",
+                "status": "passed",
+                "duration": 0.00036889000330120325,
+                "start": 1796532322.7559106,
+                "stop": 1796532322.7564032,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_cycle_detection",
+                "status": "passed",
+                "duration": 0.0004131400055484846,
+                "start": 1796532322.756605,
+                "stop": 1796532322.7571652,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_enabled_with_context",
+                "status": "passed",
+                "duration": 0.0013068499974906445,
+                "start": 1796532322.7573488,
+                "stop": 1796532322.758837,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_disabled",
+                "status": "passed",
+                "duration": 0.0006097899895394221,
+                "start": 1796532322.759036,
+                "stop": 1796532322.759778,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_usage_error_show_cause_type_error",
+                "status": "passed",
+                "duration": 0.0003835600073216483,
+                "start": 1796532322.7599542,
+                "stop": 1796532322.760464,
+                "retries": 4,
+                "file_path": "tests/test_feature_exception_show_cause.py",
+                "tags": [
+                    "parametrize::invalid::['true', 1, None, [], 0]"
+                ]
+            },
+            {
+                "name": "tests/test_feature_exception_show_cause.py::test_click_exception_show_cause_implicit_context",
+                "status": "passed",
+                "duration": 0.0004952700037392788,
+                "start": 1796532322.7636743,
+                "stop": 1796532322.76439,
+                "retries": 0,
+                "file_path": "tests/test_feature_exception_show_cause.py"
+            }
+        ]
+    }
+}

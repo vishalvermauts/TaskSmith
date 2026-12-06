@@ -1,0 +1,21 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Local working data (not part of the submission)
+repos/
+harbor_jobs/
+tmp_*/
+demo_out/
+
+# Logs and scratch notes
+log.md
+log_part_*.md
